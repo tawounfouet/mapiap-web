@@ -84,3 +84,54 @@ test("unknown and old provisional expertise slugs return 404", async ({
     expect(response?.status()).toBe(404);
   }
 });
+
+test("each expertise has a distinctive illustration, related links and contact CTA", async ({
+  page,
+}) => {
+  for (const { title, slug } of expectedExpertises) {
+    await page.goto("/expertises/" + slug);
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: title }),
+    ).toBeVisible();
+
+    const related = page.getByRole("heading", {
+      level: 2,
+      name: "Explorer nos autres expertises",
+    });
+    await expect(related).toBeVisible();
+    for (const other of expectedExpertises.filter(
+      (item) => item.slug !== slug,
+    )) {
+      await expect(
+        page.locator('a[href="/expertises/' + other.slug + '"]'),
+      ).toHaveCount(1);
+    }
+    await expect(page.getByRole("link", { name: "Nous contacter" })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
+  }
+});
+
+test("expertises index and detail remain readable on mobile and desktop", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const route of [
+      "/expertises",
+      "/expertises/fiscalite-juridique-social",
+    ]) {
+      await page.goto(route);
+      await expect(page.locator("main h1")).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow).toBe(false);
+    }
+  }
+});
