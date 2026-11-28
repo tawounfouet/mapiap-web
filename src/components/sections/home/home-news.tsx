@@ -19,7 +19,7 @@ export function HomeNews({ content }: HomeNewsProps) {
           </h2>
         </div>
         <Link
-          className="text-brand-teal hover:text-brand-teal-dark gap-1.5 text-[0.6875rem] no-underline"
+          className="text-brand-teal-dark hover:text-brand-navy gap-1.5 text-[0.6875rem] no-underline"
           href={content.allAction.href}
           variant="standalone"
         >
