@@ -41,6 +41,12 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Contrast-test formatting diagnostic
+        if: failure()
+        run: |
+          pnpm exec prettier --write tests/e2e/r1-contrast.spec.ts
+          node -e 'const fs=require("fs"); const p="tests/e2e/r1-contrast.spec.ts"; console.log("MAPIAP_FORMAT:"+JSON.stringify({path:p,content:fs.readFileSync(p,"utf8")}));'
+
       - name: Lint
         run: pnpm lint
 
