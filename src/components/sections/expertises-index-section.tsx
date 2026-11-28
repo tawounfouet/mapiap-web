@@ -73,7 +73,7 @@ export function ExpertisesIndexSection({ items }: ExpertisesIndexSectionProps) {
                     {expertise.shortDescription}
                   </Text>
                   <Link
-                    className="text-brand-teal mt-6 gap-2 self-start no-underline hover:underline"
+                    className="text-brand-teal-dark mt-6 gap-2 self-start no-underline hover:underline"
                     href={getExpertiseHref(expertise.slug)}
                     variant="standalone"
                   >
