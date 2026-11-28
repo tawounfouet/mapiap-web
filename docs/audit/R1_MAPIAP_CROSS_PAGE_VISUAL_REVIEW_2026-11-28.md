@@ -31,7 +31,11 @@ Les captures de référence historiques **Accueil et Cabinet** de la PR #39 ont 
 
 La nouvelle CI ajoute des captures complètes pour **toutes les pages couvertes**, stockées dans l'artefact GitHub Actions `mapiap-r1-visual-evidence` pendant 14 jours. La configuration d'archivage est ajoutée au workflow `Frontend CI` avec `actions/upload-artifact` épinglé à `ea165f8d65b6e75b540449e92b4886f43607fa02`.
 
-Les nouvelles captures sont des **preuves destinées à l'examen manuel**. Un test automatisé réussi ne signifie pas que chaque capture a reçu un verdict esthétique humain. Conserver la preuve, vérifier les images et réaliser la revue client écran par écran avant un PV.
+Les [14 captures du run initial #273](https://github.com/tawounfouet/mapiap-web/actions/runs/46119113448/artifacts/15252669093) ont été **ouvertes et examinées**. Les pages Cabinet, Expertises, Actualités, Contact et les deux fiches de détail ne présentent pas de débordement manifeste, et les photos des articles de démonstration sont bien visibles dans les prises de vue. Ces observations ne remplacent pas la validation d'Yves.
+
+**Anomalie de preuve VIS-09 :** les captures initiales de l'Accueil ont montré le lien d'évitement et l'en-tête décalés lors de la capture après un défilement automatique, contrairement aux baselines historiques intactes. Le script de capture est corrigé : retour en haut sans défilement doux, retrait du focus et attente de deux frames. La qualité des nouvelles prises de vue doit être vérifiée dans l'artefact du run final avant de considérer cette réserve levée. L'interface de production n'a pas été modifiée pour masquer ce défaut de capture.
+
+Un test automatisé réussi et une revue de captures internes ne constituent toujours **pas** un accord esthétique, métier ou juridique du client.
 
 ## 4. Constats et décisions de revue
 
