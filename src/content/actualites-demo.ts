@@ -62,7 +62,8 @@ export const demoArticles = [
     readingMinutes: 2,
     image:
       "https://images.unsplash.com/photo-1713461983836-de0a45009424?auto=format&fit=crop&w=1400&q=85",
-    imageAlt: "Tableaux de bord et documents professionnels dans un espace de travail",
+    imageAlt:
+      "Tableaux de bord et documents professionnels dans un espace de travail",
     imageCredit: "Photo : Jakub Żerdzicki / Unsplash",
     imageSourceUrl:
       "https://unsplash.com/photos/a-person-pointing-at-a-calculator-on-a-desk-eGI0aGwuE-A",
@@ -92,8 +93,7 @@ export function isEditorialDemoEnabled(): boolean {
     process.env.VERCEL_ENV === "preview" ||
     (process.env.NODE_ENV === "development" &&
       process.env.MAPIAP_NEWS_DEMO === "1") ||
-    (process.env.CI === "true" &&
-      process.env.MAPIAP_NEWS_DEMO_TEST === "1")
+    (process.env.CI === "true" && process.env.MAPIAP_NEWS_DEMO_TEST === "1")
   );
 }
 
