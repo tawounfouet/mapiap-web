@@ -6,11 +6,9 @@
 
 ## 1. Sources exactes
 
-| Origine | Branche | SHA de référence | Rôle |
-|---|---|---|---|
-| PR [#39](https://github.com/tawounfouet/mapiap-web/pull/39) | `feat/rem-03-visual-consolidation` | `726f4eda090a244b2c97e54a540fbb85f98a4685` | Base R1 : Accueil, Cabinet, quatre pages d'Expertises et index, assets, tokens, snapshots |
-| PR [#41](https://github.com/tawounfouet/mapiap-web/pull/41) | `feat/rem-07-contact-page-r1` | `ab7b27efddfb701de2dd423b671ca2454cb037ad` | Source des huit fichiers Contact, sécurité et tests |
-| `main` (non fusionnée) | `main` | `5fae2d562adc888dcb86cd2602ab494153583027` au moment de la comparaison | Dossier de recette R1 de la PR #40 et baseline publiée |
+- **PR #39 - branche `feat/rem-03-visual-consolidation`** : SHA de référence `726f4eda090a244b2c97e54a540fbb85f98a4685`. Base R1 : Accueil, Cabinet, quatre pages d'Expertises et index, assets, tokens et snapshots.
+- **PR #41 - branche `feat/rem-07-contact-page-r1`** : SHA de référence `ab7b27efddfb701de2dd423b671ca2454cb037ad`. Source des huit fichiers Contact, sécurité et tests.
+- **`main` (non fusionnée)** : SHA `5fae2d562adc888dcb86cd2602ab494153583027` au moment de la comparaison. Dossier de recette R1 de la PR #40 et baseline publiée.
 
 **Branche d'intégration** : `integration/mapiap-r1-unified`, créée directement au SHA de la PR #39 ci-dessus. Il ne s'agit **ni** d'une fusion de #41 dans #39 **ni** d'une fusion dans `main`. Les sources #39 et #41 restent inchangées.
 
@@ -40,16 +38,14 @@ Le reste des fichiers Contact est repris à l'identique depuis #41. Les fichiers
 
 La version est soumise à une PR **draft** vers `main` uniquement pour exécuter les contrôles de CI, sans autoriser sa fusion.
 
-| Contrôle | État au moment de la création du document | Preuve attendue |
-|---|---|---|
-| Format / ESLint / TypeScript | PENDING | Workflow sur SHA final |
-| Tests unitaires | PENDING | Nombre de tests et résultat sur SHA final |
-| Playwright Chromium / Firefox / WebKit | PENDING | Nombre de tests et résultat sur SHA final |
-| Captures visuelles Accueil / Cabinet | PENDING | Baselines et non-régression |
-| Parcours Contact avec formulaire invalide / webhook absent | PENDING | Assertions Playwright et Vitest |
-| Build Next.js | PENDING | Workflow et logs |
-| Déploiement Vercel Preview | PENDING | URL et SHA identiques au candidat |
-| Revue humaine des quatre familles de pages | NOT_REVIEWED | Captures et PV de recette |
+- **Format / ESLint / TypeScript** : PENDING, contrôle attendu dans le workflow sur SHA final.
+- **Tests unitaires** : PENDING, décompte et résultat attendus sur SHA final.
+- **Playwright Chromium / Firefox / WebKit** : PENDING, décompte et résultat attendus sur SHA final.
+- **Captures visuelles Accueil / Cabinet** : PENDING, baselines et non-régression à vérifier.
+- **Parcours Contact** : PENDING, assertions Playwright et Vitest pour formulaire invalide et transport absent.
+- **Build Next.js** : PENDING, workflow et logs requis.
+- **Déploiement Vercel Preview** : PENDING, URL et SHA identiques au candidat.
+- **Revue humaine des quatre familles de pages** : NOT_REVIEWED, captures et PV de recette requis.
 
 **Ne pas remplacer PENDING par PASS sans résultat vérifiable.**
 
