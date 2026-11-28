@@ -48,9 +48,7 @@ export function ArticleDetailHeroSection({
           </ol>
         </nav>
 
-        <Eyebrow tone="inverse">
-          {article.category ?? "Publication"}
-        </Eyebrow>
+        <Eyebrow tone="inverse">{article.category ?? "Publication"}</Eyebrow>
 
         {article.isDemo ? (
           <span className="mb-5 inline-flex rounded-full border border-white/40 bg-white/15 px-3 py-1.5 text-xs font-bold">
