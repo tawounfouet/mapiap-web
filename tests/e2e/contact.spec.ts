@@ -69,10 +69,7 @@ test("contact page shows guidance and links to privacy information", async ({
   await expect(
     page.getByRole("link", { name: "Consulter la page de confidentialité" }),
   ).toHaveAttribute("href", "/politique-de-confidentialite");
-  await expect(page.getByLabel("Nom complet")).toHaveAttribute(
-    "required",
-    "",
-  );
+  await expect(page.getByLabel("Nom complet")).toHaveAttribute("required", "");
 });
 
 test("contact page remains usable on large desktop", async ({ page }) => {
