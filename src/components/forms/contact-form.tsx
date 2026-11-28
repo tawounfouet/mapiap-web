@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -12,7 +13,7 @@ import { submitContactForm } from "@/features/contact/server/submit-contact";
 import { cn } from "@/lib/utils/cn";
 
 const inputClassName =
-  "border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:ring-focus-ring min-h-11 w-full rounded-md border px-3 py-2 outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
+  "border-border bg-white text-foreground placeholder:text-muted-foreground min-h-11 w-full rounded-md border px-3.5 py-2.5 outline-none transition-colors focus-visible:border-brand-teal focus-visible:ring-2 focus-visible:ring-brand-teal/25 aria-[invalid=true]:border-red-600";
 
 function firstError(state: ContactFormState, field: ContactFieldName) {
   return state.fieldErrors?.[field]?.[0];
@@ -30,9 +31,18 @@ function FieldError({
   }
 
   return (
-    <p className="mt-2 text-sm" id={id} role="alert">
+    <p className="mt-2 text-sm font-medium text-red-700" id={id} role="alert">
       {message}
     </p>
+  );
+}
+
+function RequiredMark() {
+  return (
+    <span aria-hidden="true" className="text-red-700">
+      {" "}
+      *
+    </span>
   );
 }
 
@@ -41,11 +51,12 @@ function SubmitButton() {
 
   return (
     <button
-      className="bg-foreground text-background inline-flex h-11 items-center justify-center rounded-md px-5 text-sm font-medium transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+      className="bg-brand-teal-dark inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-navy disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       disabled={pending}
       type="submit"
     >
       {pending ? "Envoi en cours…" : "Envoyer la demande"}
+      <Send aria-hidden size={16} />
     </button>
   );
 }
@@ -61,7 +72,10 @@ export function ContactForm() {
     if (state.status === "success") {
       formRef.current?.reset();
     }
-  }, [state.status]);
+    if (state.status === "invalid") {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [state]);
 
   const fullNameError = firstError(state, "fullName");
   const emailError = firstError(state, "email");
@@ -72,7 +86,7 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="space-y-6" noValidate ref={formRef}>
-      <div className="sr-only" aria-hidden="true">
+      <div aria-hidden="true" className="sr-only">
         <label htmlFor="website">Site internet</label>
         <input
           autoComplete="off"
@@ -83,44 +97,47 @@ export function ContactForm() {
         />
       </div>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium" htmlFor="fullName">
-          Nom complet
-        </label>
-        <input
-          aria-describedby={fullNameError ? "fullName-error" : undefined}
-          aria-invalid={Boolean(fullNameError)}
-          autoComplete="name"
-          className={inputClassName}
-          id="fullName"
-          name="fullName"
-          type="text"
-        />
-        <FieldError id="fullName-error" message={fullNameError} />
-      </div>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label className="mb-2 block text-sm font-semibold" htmlFor="fullName">
+            Nom complet
+            <RequiredMark />
+          </label>
+          <input
+            aria-describedby={fullNameError ? "fullName-error" : undefined}
+            aria-invalid={Boolean(fullNameError)}
+            autoComplete="name"
+            className={inputClassName}
+            id="fullName"
+            name="fullName"
+            required
+            type="text"
+          />
+          <FieldError id="fullName-error" message={fullNameError} />
+        </div>
 
-      <div>
-        <label className="mb-2 block text-sm font-medium" htmlFor="email">
-          Email
-        </label>
-        <input
-          aria-describedby={emailError ? "email-error" : undefined}
-          aria-invalid={Boolean(emailError)}
-          autoComplete="email"
-          className={inputClassName}
-          id="email"
-          name="email"
-          type="email"
-        />
-        <FieldError id="email-error" message={emailError} />
+        <div>
+          <label className="mb-2 block text-sm font-semibold" htmlFor="email">
+            Email
+            <RequiredMark />
+          </label>
+          <input
+            aria-describedby={emailError ? "email-error" : undefined}
+            aria-invalid={Boolean(emailError)}
+            autoComplete="email"
+            className={inputClassName}
+            id="email"
+            name="email"
+            required
+            type="email"
+          />
+          <FieldError id="email-error" message={emailError} />
+        </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label
-            className="mb-2 block text-sm font-medium"
-            htmlFor="organization"
-          >
+          <label className="mb-2 block text-sm font-semibold" htmlFor="organization">
             Organisation
           </label>
           <input
@@ -138,7 +155,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium" htmlFor="phone">
+          <label className="mb-2 block text-sm font-semibold" htmlFor="phone">
             Téléphone
           </label>
           <input
@@ -155,8 +172,9 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium" htmlFor="message">
+        <label className="mb-2 block text-sm font-semibold" htmlFor="message">
           Votre demande
+          <RequiredMark />
         </label>
         <textarea
           aria-describedby={messageError ? "message-error" : undefined}
@@ -164,18 +182,20 @@ export function ContactForm() {
           className={cn(inputClassName, "min-h-40 resize-y")}
           id="message"
           name="message"
+          required
         />
         <FieldError id="message-error" message={messageError} />
       </div>
 
-      <div>
-        <label className="flex items-start gap-3 text-sm" htmlFor="privacy">
+      <div className="border-border rounded-lg border bg-surface-muted p-4">
+        <label className="flex items-start gap-3 text-sm leading-6" htmlFor="privacy">
           <input
             aria-describedby={privacyError ? "privacy-error" : undefined}
             aria-invalid={Boolean(privacyError)}
-            className="mt-1 size-4"
+            className="accent-brand-teal-dark mt-1 size-4 shrink-0"
             id="privacy"
             name="privacyAccepted"
+            required
             type="checkbox"
           />
           <span>
@@ -188,7 +208,13 @@ export function ContactForm() {
 
       {state.status !== "idle" && state.message ? (
         <div
-          className="border-border bg-surface-muted rounded-md border p-4 text-sm"
+          aria-live="polite"
+          className={cn(
+            "rounded-lg border p-4 text-sm font-medium",
+            state.status === "success"
+              ? "border-green-200 bg-green-50 text-green-900"
+              : "border-red-200 bg-red-50 text-red-900",
+          )}
           role={state.status === "success" ? "status" : "alert"}
         >
           {state.message}
