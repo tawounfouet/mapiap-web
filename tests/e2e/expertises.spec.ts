@@ -107,10 +107,9 @@ test("each expertise has a distinctive illustration, related links and contact C
         page.locator('a[href="/expertises/' + other.slug + '"]'),
       ).toHaveCount(1);
     }
-    await expect(page.getByRole("link", { name: "Nous contacter" })).toHaveAttribute(
-      "href",
-      "/contact",
-    );
+    await expect(
+      page.getByRole("link", { name: "Nous contacter" }).last(),
+    ).toHaveAttribute("href", "/contact");
   }
 });
 
