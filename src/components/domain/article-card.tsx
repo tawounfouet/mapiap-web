@@ -33,7 +33,7 @@ export function ArticleCard({ article, href }: ArticleCardProps) {
       ) : null}
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="text-brand-teal mb-4 flex flex-wrap items-center gap-3 text-xs font-bold tracking-wide uppercase">
+        <div className="text-brand-teal-dark mb-4 flex flex-wrap items-center gap-3 text-xs font-bold tracking-wide uppercase">
           <span>{article.category ?? "Publication"}</span>
           {article.readingMinutes ? (
             <span className="text-brand-gray inline-flex items-center gap-1 font-medium normal-case">
@@ -52,7 +52,7 @@ export function ArticleCard({ article, href }: ArticleCardProps) {
         </Text>
 
         <Link
-          className="text-brand-teal mt-7 gap-2 self-start no-underline hover:underline"
+          className="text-brand-teal-dark mt-7 gap-2 self-start no-underline hover:underline"
           href={href}
           variant="standalone"
         >

@@ -19,7 +19,7 @@ export function Eyebrow({
       <span
         className={cn(
           "text-[0.6875rem] font-bold tracking-[0.18em] uppercase",
-          tone === "inverse" ? "text-brand-cyan" : "text-brand-teal",
+          tone === "inverse" ? "text-brand-cyan" : "text-brand-teal-dark",
         )}
       >
         {children}

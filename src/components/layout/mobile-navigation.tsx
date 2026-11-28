@@ -78,7 +78,7 @@ export function MobileNavigation({ items }: MobileNavigationProps) {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "block min-h-11 py-3",
-                      active && "text-brand-teal font-semibold",
+                      active && "text-brand-teal-dark font-semibold",
                     )}
                     href={item.href}
                     onClick={() => setOpen(false)}

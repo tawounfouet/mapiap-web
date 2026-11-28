@@ -34,7 +34,7 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)] lg:gap-10">
           <div className="border-border rounded-xl border bg-white p-5 shadow-sm sm:p-8 lg:p-10">
             <div className="mb-9">
-              <div className="text-brand-teal mb-4 flex items-center gap-2 text-sm font-semibold tracking-widest uppercase">
+              <div className="text-brand-teal-dark mb-4 flex items-center gap-2 text-sm font-semibold tracking-widest uppercase">
                 <MessageSquareText aria-hidden size={19} />
                 Formulaire de contact
               </div>
@@ -94,7 +94,7 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
             </div>
 
             <div className="border-border rounded-xl border bg-white p-6 sm:p-7">
-              <div className="text-brand-teal flex items-center gap-2">
+              <div className="text-brand-teal-dark flex items-center gap-2">
                 <LockKeyhole aria-hidden size={20} />
                 <span className="text-sm font-bold">Vos informations</span>
               </div>
@@ -103,7 +103,7 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
                 de documents confidentiels dans ce premier message.
               </Text>
               <Link
-                className="text-brand-teal mt-4 inline-flex gap-2 text-sm"
+                className="text-brand-teal-dark mt-4 inline-flex gap-2 text-sm"
                 href="/politique-de-confidentialite"
                 variant="standalone"
               >

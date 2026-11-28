@@ -23,7 +23,7 @@ export function HomeExpertises({ content }: HomeExpertisesProps) {
             </h2>
           </div>
           <Link
-            className="text-brand-teal mt-7 hidden shrink-0 gap-1.5 text-[0.6875rem] no-underline min-[380px]:inline-flex lg:hidden"
+            className="text-brand-teal-dark mt-7 hidden shrink-0 gap-1.5 text-[0.6875rem] no-underline min-[380px]:inline-flex lg:hidden"
             href={content.allAction.href}
             variant="standalone"
           >
@@ -93,7 +93,7 @@ export function HomeExpertises({ content }: HomeExpertisesProps) {
                     {item.description}
                   </p>
                   <Link
-                    className="text-brand-teal hover:text-brand-teal-dark mt-3 gap-2 text-xs no-underline"
+                    className="text-brand-teal-dark hover:text-brand-navy mt-3 gap-2 text-xs no-underline"
                     href={item.href}
                     variant="standalone"
                   >
