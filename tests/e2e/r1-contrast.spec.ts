@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/cabinet", "/expertises", "/actualites", "/contact"] as const;
+const routes = [
+  "/",
+  "/cabinet",
+  "/expertises",
+  "/actualites",
+  "/contact",
+] as const;
 
 function contrastRatio(a: number[], b: number[]): number {
   const lum = (rgb: number[]) => {
@@ -27,8 +33,9 @@ test.describe("R1 minimum text contrast on light backgrounds", () => {
     }) => {
       await page.goto(route);
 
-      const samples = await page.locator("main .text-brand-teal-dark").evaluateAll(
-        (elements) =>
+      const samples = await page
+        .locator("main .text-brand-teal-dark")
+        .evaluateAll((elements) =>
           elements
             .filter((element) => {
               const rect = element.getBoundingClientRect();
@@ -44,8 +51,11 @@ test.describe("R1 minimum text contrast on light backgrounds", () => {
               text: element.textContent?.trim().slice(0, 100) ?? "",
               color: getComputedStyle(element).color,
             })),
-      );
-      expect(samples.length, `No dark teal text sampled on ${route}`).toBeGreaterThan(0);
+        );
+      expect(
+        samples.length,
+        `No dark teal text sampled on ${route}`,
+      ).toBeGreaterThan(0);
 
       for (const sample of samples) {
         const match = sample.color.match(/rgba?\((\d+), (\d+), (\d+)/);
