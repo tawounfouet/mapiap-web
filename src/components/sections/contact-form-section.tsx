@@ -1,4 +1,9 @@
-import { ArrowUpRight, ClipboardList, LockKeyhole, MessageSquareText } from "lucide-react";
+import {
+  ArrowUpRight,
+  ClipboardList,
+  LockKeyhole,
+  MessageSquareText,
+} from "lucide-react";
 
 import { ContactForm } from "@/components/forms/contact-form";
 import { Section } from "@/components/layout/section";
@@ -29,7 +34,7 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.75fr)] lg:gap-10">
           <div className="border-border rounded-xl border bg-white p-5 shadow-sm sm:p-8 lg:p-10">
             <div className="mb-9">
-              <div className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-widest text-brand-teal uppercase">
+              <div className="text-brand-teal mb-4 flex items-center gap-2 text-sm font-semibold tracking-widest uppercase">
                 <MessageSquareText aria-hidden size={19} />
                 Formulaire de contact
               </div>
@@ -43,7 +48,10 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
             <ContactForm />
           </div>
 
-          <aside aria-label="Informations avant de nous contacter" className="space-y-5">
+          <aside
+            aria-label="Informations avant de nous contacter"
+            className="space-y-5"
+          >
             <div className="bg-brand-navy relative overflow-hidden rounded-xl p-7 text-white shadow-sm sm:p-8">
               <div className="bg-brand-teal mb-5 flex size-12 items-center justify-center rounded-lg">
                 <ClipboardList aria-hidden size={24} />
@@ -56,15 +64,21 @@ export function ContactFormSection({ content }: ContactFormSectionProps) {
               </Text>
               <ul className="mt-5 space-y-3 text-sm leading-6 text-white/90">
                 <li className="flex items-start gap-3">
-                  <span aria-hidden className="text-brand-cyan font-bold">01</span>
+                  <span aria-hidden className="text-brand-cyan font-bold">
+                    01
+                  </span>
                   Votre activité et votre organisation
                 </li>
                 <li className="flex items-start gap-3">
-                  <span aria-hidden className="text-brand-cyan font-bold">02</span>
+                  <span aria-hidden className="text-brand-cyan font-bold">
+                    02
+                  </span>
                   Le sujet sur lequel vous souhaitez être accompagné
                 </li>
                 <li className="flex items-start gap-3">
-                  <span aria-hidden className="text-brand-cyan font-bold">03</span>
+                  <span aria-hidden className="text-brand-cyan font-bold">
+                    03
+                  </span>
                   Les éléments de contexte utiles à un premier échange
                 </li>
               </ul>
