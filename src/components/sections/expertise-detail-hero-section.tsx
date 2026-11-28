@@ -1,7 +1,10 @@
+import Image from "next/image";
+
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { Link } from "@/components/ui/link";
 import { Text } from "@/components/ui/text";
+import { getExpertiseVisual } from "@/content/expertise-visuals";
 import type { ExpertiseContent } from "@/types/content";
 
 export interface ExpertiseDetailHeroSectionProps {
@@ -11,16 +14,34 @@ export interface ExpertiseDetailHeroSectionProps {
 export function ExpertiseDetailHeroSection({
   expertise,
 }: ExpertiseDetailHeroSectionProps) {
+  const visual = getExpertiseVisual(expertise.slug);
+
   return (
     <section
       aria-labelledby="expertise-detail-title"
-      className="bg-background py-20 sm:py-24 lg:py-28"
+      className="bg-brand-navy relative isolate overflow-hidden py-16 sm:py-20 lg:py-24"
     >
-      <Container size="content">
+      <Image
+        alt=""
+        className="object-cover opacity-30"
+        fill
+        priority
+        sizes="100vw"
+        src={visual.image}
+      />
+      <div
+        aria-hidden
+        className="from-brand-navy via-brand-navy/90 absolute inset-0 bg-gradient-to-r to-transparent"
+      />
+      <Container className="relative z-10" size="content">
         <nav aria-label="Fil d’Ariane" className="mb-8">
-          <ol className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-white/85">
             <li>
-              <Link href="/expertises" variant="navigation">
+              <Link
+                className="text-white underline-offset-4 hover:underline"
+                href="/expertises"
+                variant="navigation"
+              >
                 Expertises
               </Link>
             </li>
@@ -30,18 +51,22 @@ export function ExpertiseDetailHeroSection({
         </nav>
 
         <Text
-          className="mb-5 font-medium tracking-[0.18em] uppercase"
+          className="text-brand-cyan mb-5 font-semibold tracking-[0.18em] uppercase"
           size="sm"
-          tone="muted"
         >
           Notre expertise
         </Text>
 
-        <Heading as="h1" id="expertise-detail-title" size="display">
+        <Heading
+          as="h1"
+          className="max-w-4xl text-white"
+          id="expertise-detail-title"
+          size="xl"
+        >
           {expertise.title}
         </Heading>
 
-        <Text className="mt-7 max-w-3xl" size="lg" tone="muted">
+        <Text className="mt-7 max-w-3xl text-white/90" size="lg">
           {expertise.introduction}
         </Text>
       </Container>
