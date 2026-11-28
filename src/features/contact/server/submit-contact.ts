@@ -136,6 +136,7 @@ export async function submitContactForm(
 
   return {
     status: "success",
-    message: "Votre demande a été transmise au service de réception du cabinet.",
+    message:
+      "Votre demande a été transmise au service de réception du cabinet.",
   };
 }
