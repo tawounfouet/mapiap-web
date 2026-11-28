@@ -26,6 +26,7 @@ Une intégration sélective a reporté sur la branche issue de #39 les huit chem
 8. `docs/audit/REM_07_CONTACT_PAGE_R1_IMPLEMENTATION.md`
 
 **Arbitrage visuel unique** sur `contact-hero-section.tsx` :
+
 - remplace l'image externe de la PR #41 par `/media/home/hero.jpg`, asset local de la PR #39 ;
 - utilise `Eyebrow` de `src/components/ui/eyebrow.tsx`, introduit par la PR #39 et déjà utilisé dans l'Accueil ;
 - préserve les tokens bleu nuit, turquoise et le traitement de l'overlay R1.
