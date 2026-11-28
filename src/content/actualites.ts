@@ -46,10 +46,34 @@ export const actualitesIndexContent = {
 } satisfies ActualitesIndexContent;
 
 export function toArticleSummary(article: ArticleContent): ArticleSummary {
+  const {
+    slug,
+    title,
+    excerpt,
+    category,
+    readingMinutes,
+    image,
+    imageAlt,
+    imageCredit,
+    imageSourceUrl,
+    sourceLabel,
+    sourceUrl,
+    isDemo,
+  } = article;
+
   return {
-    slug: article.slug,
-    title: article.title,
-    excerpt: article.excerpt,
+    slug,
+    title,
+    excerpt,
+    ...(category ? { category } : {}),
+    ...(readingMinutes ? { readingMinutes } : {}),
+    ...(image ? { image } : {}),
+    ...(imageAlt ? { imageAlt } : {}),
+    ...(imageCredit ? { imageCredit } : {}),
+    ...(imageSourceUrl ? { imageSourceUrl } : {}),
+    ...(sourceLabel ? { sourceLabel } : {}),
+    ...(sourceUrl ? { sourceUrl } : {}),
+    ...(isDemo ? { isDemo } : {}),
   };
 }
 
