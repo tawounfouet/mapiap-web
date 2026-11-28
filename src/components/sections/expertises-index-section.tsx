@@ -1,8 +1,13 @@
-import { ExpertiseCard } from "@/components/domain/expertise-card";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+
 import { Section } from "@/components/layout/section";
+import { homeIcons } from "@/components/sections/home/home-icons";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
+import { Link } from "@/components/ui/link";
 import { Text } from "@/components/ui/text";
+import { getExpertiseVisual } from "@/content/expertise-visuals";
 import { getExpertiseHref } from "@/content/expertises";
 import type { ExpertiseSummary } from "@/types/content";
 
@@ -33,14 +38,52 @@ export function ExpertisesIndexSection({ items }: ExpertisesIndexSectionProps) {
           </Text>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {items.map((expertise) => (
-            <ExpertiseCard
-              expertise={expertise}
-              href={getExpertiseHref(expertise.slug)}
-              key={expertise.slug}
-            />
-          ))}
+        <div className="grid gap-6 md:grid-cols-2">
+          {items.map((expertise) => {
+            const visual = getExpertiseVisual(expertise.slug);
+            const Icon = homeIcons[visual.icon];
+
+            return (
+              <article
+                className="border-border group flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition-shadow hover:shadow-md"
+                key={expertise.slug}
+              >
+                <div className="relative h-40 overflow-hidden sm:h-48">
+                  <Image
+                    alt=""
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    src={visual.image}
+                  />
+                  <div
+                    aria-hidden
+                    className="from-brand-navy/40 absolute inset-0 bg-gradient-to-t to-transparent"
+                  />
+                  <span className="bg-brand-navy absolute bottom-4 left-5 flex size-11 items-center justify-center rounded-lg text-white shadow-sm">
+                    <Icon aria-hidden size={24} strokeWidth={1.7} />
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <Heading as="h3" className="text-brand-navy" size="sm">
+                    {expertise.title}
+                  </Heading>
+                  <Text className="mt-4 flex-1" tone="muted">
+                    {expertise.shortDescription}
+                  </Text>
+                  <Link
+                    className="text-brand-teal mt-6 gap-2 self-start no-underline hover:underline"
+                    href={getExpertiseHref(expertise.slug)}
+                    variant="standalone"
+                  >
+                    Découvrir cette expertise
+                    <ArrowRight aria-hidden size={18} />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </Section>
