@@ -53,7 +53,7 @@ export function CabinetFounderSection({ content }: CabinetFounderSectionProps) {
             >
               {content.person.firstName} {content.person.lastName}
             </h2>
-            <p className="text-brand-teal mt-1.5 text-sm font-semibold">
+            <p className="text-brand-teal-dark mt-1.5 text-sm font-semibold">
               {content.person.role}
             </p>
             {content.person.shortBio ? (
