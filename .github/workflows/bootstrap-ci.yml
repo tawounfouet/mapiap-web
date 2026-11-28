@@ -40,6 +40,12 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Actualites formatting diagnostic (temporary)
+        if: failure()
+        run: |
+          pnpm exec prettier --write "src/app/(website)/actualites/page.tsx" src/components/sections/article-body-section.tsx src/components/sections/article-detail-hero-section.tsx src/content/actualites-demo.ts tests/e2e/actualites.spec.ts
+          node -e 'const fs=require("fs"); for(const p of ["src/app/(website)/actualites/page.tsx","src/components/sections/article-body-section.tsx","src/components/sections/article-detail-hero-section.tsx","src/content/actualites-demo.ts","tests/e2e/actualites.spec.ts"]){console.log("MAPIAP_FORMAT:"+JSON.stringify({path:p,content:fs.readFileSync(p,"utf8")}));}'
+
       - name: Lint
         run: pnpm lint
 
