@@ -1,28 +1,7 @@
 import { founderProfile } from "@/content/cabinet";
+import { expertiseVisuals } from "@/content/expertise-visuals";
 import { expertises, getExpertiseHref } from "@/content/expertises";
-import type { HomeContent, HomeIconKey } from "@/types/content";
-
-const expertiseVisuals = {
-  "comptabilite-accompagnement-tpe-pme": {
-    image: "/media/home/expertise-strategy.jpg",
-    icon: "bar-chart",
-  },
-  "consolidation-comptes-groupe": {
-    image: "/media/home/expertise-transformation.jpg",
-    icon: "target",
-  },
-  "fiscalite-juridique-social": {
-    image: "/media/home/cabinet.jpg",
-    icon: "shield-check",
-  },
-  "audit-evaluation-conseil-financier": {
-    image: "/media/home/expertise-audit.jpg",
-    icon: "lightbulb",
-  },
-} satisfies Record<
-  (typeof expertises)[number]["slug"],
-  { image: string; icon: HomeIconKey }
->;
+import type { HomeContent } from "@/types/content";
 
 /**
  * Visual-alignment content for the homepage.
