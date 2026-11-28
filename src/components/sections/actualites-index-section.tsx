@@ -20,7 +20,7 @@ export function ActualitesIndexSection({
       <Container>
         <div className="mb-10 max-w-3xl">
           <Text
-            className="text-brand-teal mb-4 font-medium tracking-[0.18em] uppercase"
+            className="text-brand-teal-dark mb-4 font-medium tracking-[0.18em] uppercase"
             size="sm"
           >
             {demoMode ? "Sélection de démonstration" : "Publications"}
