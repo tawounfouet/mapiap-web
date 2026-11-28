@@ -39,13 +39,13 @@ Le reste des fichiers Contact est repris à l'identique depuis #41. Les fichiers
 
 La version est soumise à une PR **draft** vers `main` uniquement pour exécuter les contrôles de CI, sans autoriser sa fusion.
 
-- **Format / ESLint / TypeScript** : PENDING, contrôle attendu dans le workflow sur SHA final.
-- **Tests unitaires** : PENDING, décompte et résultat attendus sur SHA final.
-- **Playwright Chromium / Firefox / WebKit** : PENDING, décompte et résultat attendus sur SHA final.
-- **Captures visuelles Accueil / Cabinet** : PENDING, baselines et non-régression à vérifier.
-- **Parcours Contact** : PENDING, assertions Playwright et Vitest pour formulaire invalide et transport absent.
-- **Build Next.js** : PENDING, workflow et logs requis.
-- **Déploiement Vercel Preview** : PENDING, URL et SHA identiques au candidat.
+- **Format / ESLint / TypeScript** : PASS sur le SHA `0227cbf7153a846670ec6c58fc5979e18ac56dab`, workflow #248.
+- **Tests unitaires** : PASS, 71/71 tests Vitest réussis (29 fichiers) sur le SHA de la CI #248.
+- **Playwright Chromium / Firefox / WebKit** : PASS, 132 tests réussis, 18 ignorés dans la CI #248.
+- **Captures visuelles Accueil / Cabinet** : PASS sur les tests de comparaison automatisée du candidat ; revue humaine toujours NOT_REVIEWED.
+- **Parcours Contact** : PASS sur les assertions automatisées du formulaire et des états de livraison ; réception réelle PENDING.
+- **Build Next.js** : PASS, CI #248 et déploiement Vercel du même SHA.
+- **Déploiement Vercel Preview** : READY pour le SHA de la CI #248 ; authentification client et recette manuelle PENDING.
 - **Revue humaine des quatre familles de pages** : NOT_REVIEWED, captures et PV de recette requis.
 
 **Ne pas remplacer PENDING par PASS sans résultat vérifiable.**
@@ -68,8 +68,10 @@ La version est soumise à une PR **draft** vers `main` uniquement pour exécuter
 - [PR #41](https://github.com/tawounfouet/mapiap-web/pull/41) : Contact REM-07
 - [Issue #28](https://github.com/tawounfouet/mapiap-web/issues/28) : risques et contrôles formulaire
 - [Issue #33](https://github.com/tawounfouet/mapiap-web/issues/33) : release gate final
-- Le numéro de PR d'intégration, le SHA final qualifié, les décomptes de tests et l'URL Vercel sont enregistrés dans la description de la PR et ses commentaires, après observation effective.
+- [PR #42](https://github.com/tawounfouet/mapiap-web/pull/42) : candidat unifié R1 en brouillon, aucune fusion.
+- [CI #248](https://github.com/tawounfouet/mapiap-web/actions/runs/46116858469) : 71 tests unitaires, 132 E2E réussis et 18 ignorés sur le SHA `0227cbf7153a846670ec6c58fc5979e18ac56dab`.
+- [Preview Vercel R1](https://mapiap-6z38q8fd6-thomas-awounfouets-projects.vercel.app/) : déploiement READY du SHA `0227cbf7153a846670ec6c58fc5979e18ac56dab` (ID `dpl_96FuNFcDmGshFJLSBrJmEfYPbJpY`).
 
 ## Décision de ce journal
 
-**Integration technique effectuée, contrôle automatisé et recette à prouver.** Aucune décision client enregistrée par déduction. Maintenir les PRs de travail en draft et `main` non modifiée.
+**Intégration technique et contrôle automatisé réussis sur le SHA qualifié ci-dessus. Revue client toujours à réaliser.** Les logs de tests contiennent encore `NoFallbackError`, suivi dans l'issue #38, sans échec de la CI. Aucune décision client enregistrée par déduction. Conserver les PR en brouillon et `main` non modifiée. Le commit documentaire qui porte ce compte rendu est soumis à une nouvelle exécution de la CI.
