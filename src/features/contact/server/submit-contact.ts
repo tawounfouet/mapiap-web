@@ -25,21 +25,47 @@ function toCandidate(formData: FormData) {
   };
 }
 
+function getWebhookEndpoint() {
+  const configured = process.env.CONTACT_WEBHOOK_URL?.trim();
+
+  if (!configured) {
+    return null;
+  }
+
+  try {
+    const url = new URL(configured);
+    const localDevelopment =
+      process.env.NODE_ENV === "development" &&
+      url.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(url.hostname);
+
+    // Refuse unencrypted or credential-bearing URLs for personal data.
+    if (
+      (url.protocol !== "https:" && !localDevelopment) ||
+      url.username ||
+      url.password ||
+      url.hash
+    ) {
+      return null;
+    }
+
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 async function deliverContactRequest(input: ContactFormInput) {
-  const endpoint = process.env.CONTACT_WEBHOOK_URL?.trim();
+  const endpoint = getWebhookEndpoint();
 
   if (!endpoint) {
-    return {
-      status: "unavailable" as const,
-    };
+    return { status: "unavailable" as const };
   }
 
   try {
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
         source: "mapiap-web",
         submittedAt: new Date().toISOString(),
@@ -52,22 +78,16 @@ async function deliverContactRequest(input: ContactFormInput) {
         },
       }),
       cache: "no-store",
+      credentials: "omit",
+      redirect: "error",
+      referrerPolicy: "no-referrer",
       signal: AbortSignal.timeout(8000),
     });
 
-    if (!response.ok) {
-      return {
-        status: "error" as const,
-      };
-    }
-
-    return {
-      status: "success" as const,
-    };
+    return { status: response.ok ? ("success" as const) : ("error" as const) };
   } catch {
-    return {
-      status: "error" as const,
-    };
+    // No personal content or secret endpoint is written to application logs.
+    return { status: "error" as const };
   }
 }
 
@@ -75,7 +95,18 @@ export async function submitContactForm(
   _previousState: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
-  const result = contactFormSchema.safeParse(toCandidate(formData));
+  const candidate = toCandidate(formData);
+
+  // The honeypot must be checked before Zod's max(0) constraint. An
+  // automated submission is silently ignored without contacting the webhook.
+  if (candidate.website.trim().length > 0) {
+    return {
+      status: "success",
+      message: "Votre demande a été prise en compte.",
+    };
+  }
+
+  const result = contactFormSchema.safeParse(candidate);
 
   if (!result.success) {
     return {
@@ -85,20 +116,13 @@ export async function submitContactForm(
     };
   }
 
-  if (result.data.website) {
-    return {
-      status: "success",
-      message: "Votre demande a été prise en compte.",
-    };
-  }
-
   const delivery = await deliverContactRequest(result.data);
 
   if (delivery.status === "unavailable") {
     return {
       status: "unavailable",
       message:
-        "Le formulaire est validé, mais l’envoi n’est pas encore configuré. Aucun message n’a été transmis.",
+        "L’envoi n’est pas encore configuré. Aucun message n’a été transmis.",
     };
   }
 
@@ -112,6 +136,6 @@ export async function submitContactForm(
 
   return {
     status: "success",
-    message: "Votre message a bien été transmis à MAPIAP.",
+    message: "Votre demande a été transmise au service de réception du cabinet.",
   };
 }
