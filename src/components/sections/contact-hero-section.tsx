@@ -19,7 +19,7 @@ export function ContactHeroSection({ content }: ContactHeroSectionProps) {
         fill
         priority
         sizes="100vw"
-        src="/media/home/hero.jpg"
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85"
       />
       <div
         aria-hidden
