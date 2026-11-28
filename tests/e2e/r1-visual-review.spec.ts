@@ -68,9 +68,10 @@ test.describe("R1 cross-page visual qualification", () => {
           }
           window.scrollTo(0, 0);
           await new Promise<void>((resolve) =>
-            requestAnimationFrame(() =>
-              requestAnimationFrame(() => resolve()),
-            ),
+            requestAnimationFrame(() => resolve()),
+          );
+          await new Promise<void>((resolve) =>
+            requestAnimationFrame(() => resolve()),
           );
           root.style.scrollBehavior = previousBehavior;
         });
