@@ -13,15 +13,13 @@ Les textes, titres réglementés, droits du portrait, palette de marque, contenu
 
 ## 2. Matrice de couverture
 
-| Parcours | 390 px | 1440 px | Points vérifiés |
-| --- | --- | --- | --- |
-| Accueil `/` | Capturé en CI | Capturé en CI | Hero, navigation, cartes Expertises, CTA, actualités vides |
-| Cabinet `/cabinet` | Capturé en CI | Capturé en CI | Hero, présentation, piliers, dirigeant et placeholder portrait |
-| Expertises `/expertises` | Capturé en CI | Capturé en CI | Quatre offres, images, liens et grilles |
-| Actualités `/actualites` | Capturé en CI | Capturé en CI | Trois articles de démonstration marqués, images et sources |
-| Contact `/contact` | Capturé en CI | Capturé en CI | Formulaire, messages, panneau latéral, confidentialité |
-| Détail `/expertises/consolidation-comptes-groupe` | Capturé en CI | Capturé en CI | Fil d'Ariane, texte, navigation de prestations |
-| Démo `/actualites/demo-ifrs18-etats-financiers` | Capturé en CI | Capturé en CI | Marquage démo, fiche lisible, références et crédit image |
+- **Accueil `/`** : captures 390 et 1440 px. Hero, navigation, cartes Expertises, CTA, état vide des actualités.
+- **Cabinet `/cabinet`** : captures 390 et 1440 px. Hero, présentation, piliers, dirigeant et placeholder portrait.
+- **Expertises `/expertises`** : captures 390 et 1440 px. Quatre offres, images, liens et grilles.
+- **Actualités `/actualites`** : captures 390 et 1440 px. Trois articles de démonstration marqués, images et sources.
+- **Contact `/contact`** : captures 390 et 1440 px. Formulaire, messages, panneau latéral, confidentialité.
+- **Détail Expertise `/expertises/consolidation-comptes-groupe`** : captures 390 et 1440 px. Fil d'Ariane, texte, navigation de prestations.
+- **Fiche de démonstration `/actualites/demo-ifrs18-etats-financiers`** : captures 390 et 1440 px. Marquage démo, fiche lisible, références et crédit image.
 
 **14 captures automatiques** réalisées par le nouveau test `tests/e2e/r1-visual-review.spec.ts` sur Chromium. Les vérifications fonctionnelles existantes continuent de couvrir Firefox et WebKit.
 
