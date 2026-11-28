@@ -82,9 +82,10 @@ test.describe("R1 cross-page visual qualification", () => {
         });
 
         // Core visual rules shared across the full site.
-        expect(metrics.scrollWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(
-          viewport.width + 1,
-        );
+        expect(
+          metrics.scrollWidth,
+          JSON.stringify(metrics),
+        ).toBeLessThanOrEqual(viewport.width + 1);
         expect(metrics.headerHeight).toBeGreaterThanOrEqual(60);
         expect(metrics.font).toContain("Plus Jakarta Sans");
         expect(metrics.headingFont).toContain("Plus Jakarta Sans");
@@ -92,7 +93,9 @@ test.describe("R1 cross-page visual qualification", () => {
         // Validate that local imagery is present. External editorial
         // illustrations are reported as visual-review reservations if broken.
         expect(
-          metrics.broken.filter((src) => src.startsWith("/") && !src.startsWith("/_next/image")),
+          metrics.broken.filter(
+            (src) => src.startsWith("/") && !src.startsWith("/_next/image"),
+          ),
           JSON.stringify(metrics),
         ).toEqual([]);
 
@@ -142,7 +145,9 @@ test.describe("R1 cross-page visual qualification", () => {
     }
     await page.keyboard.press("Escape");
     await expect(nav).toBeHidden();
-    await expect(page.getByRole("button", { name: "Ouvrir le menu" })).toBeFocused();
+    await expect(
+      page.getByRole("button", { name: "Ouvrir le menu" }),
+    ).toBeFocused();
     await trigger.click();
     await nav.getByRole("link", { name: "Actualités" }).click();
     await expect(page).toHaveURL(/\/actualites$/);
@@ -159,7 +164,9 @@ test.describe("R1 cross-page visual qualification", () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/contact");
-    await expect(page.getByRole("button", { name: "Envoyer la demande" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Envoyer la demande" }),
+    ).toBeVisible();
     await expect(page.getByLabel("Nom complet")).toBeVisible();
     const scrollWidth = await page.evaluate(
       () => document.documentElement.scrollWidth,
