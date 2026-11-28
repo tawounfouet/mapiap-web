@@ -51,7 +51,7 @@ function SubmitButton() {
 
   return (
     <button
-      className="bg-brand-teal-dark inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-navy disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+      className="bg-brand-teal-dark hover:bg-brand-navy inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       disabled={pending}
       type="submit"
     >
@@ -73,7 +73,9 @@ export function ContactForm() {
       formRef.current?.reset();
     }
     if (state.status === "invalid") {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+        ?.focus();
     }
   }, [state]);
 
@@ -99,7 +101,10 @@ export function ContactForm() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-semibold" htmlFor="fullName">
+          <label
+            className="mb-2 block text-sm font-semibold"
+            htmlFor="fullName"
+          >
             Nom complet
             <RequiredMark />
           </label>
@@ -137,7 +142,10 @@ export function ContactForm() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label className="mb-2 block text-sm font-semibold" htmlFor="organization">
+          <label
+            className="mb-2 block text-sm font-semibold"
+            htmlFor="organization"
+          >
             Organisation
           </label>
           <input
@@ -187,8 +195,11 @@ export function ContactForm() {
         <FieldError id="message-error" message={messageError} />
       </div>
 
-      <div className="border-border rounded-lg border bg-surface-muted p-4">
-        <label className="flex items-start gap-3 text-sm leading-6" htmlFor="privacy">
+      <div className="border-border bg-surface-muted rounded-lg border p-4">
+        <label
+          className="flex items-start gap-3 text-sm leading-6"
+          htmlFor="privacy"
+        >
           <input
             aria-describedby={privacyError ? "privacy-error" : undefined}
             aria-invalid={Boolean(privacyError)}
