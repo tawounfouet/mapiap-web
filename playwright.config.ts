@@ -28,6 +28,8 @@ export default defineConfig({
   webServer: {
     command: process.env.CI ? "pnpm start" : "pnpm dev",
     env: {
+      MAPIAP_NEWS_DEMO: "1",
+      MAPIAP_NEWS_DEMO_TEST: "1",
       EDITORIAL_PREVIEW_SECRET:
         process.env.EDITORIAL_PREVIEW_SECRET ?? "playwright-preview-secret",
       EDITORIAL_REVALIDATION_SECRET:
