@@ -49,7 +49,9 @@ test.describe("R1 cross-page visual qualification", () => {
         // Walk the page to trigger native and Next/Image lazy loading.
         await page.evaluate(async () => {
           await document.fonts.ready;
-          for (const image of document.querySelectorAll<HTMLImageElement>("main img")) {
+          for (const image of document.querySelectorAll<HTMLImageElement>(
+            "main img",
+          )) {
             image.scrollIntoView({ block: "center" });
             await new Promise<void>((resolve) =>
               requestAnimationFrame(() => resolve()),
@@ -63,7 +65,9 @@ test.describe("R1 cross-page visual qualification", () => {
           const header = document.querySelector("header");
           const heading = document.querySelector("main h1");
           const hero = heading?.closest("section");
-          const images = [...document.querySelectorAll<HTMLImageElement>("main img")];
+          const images = [
+            ...document.querySelectorAll<HTMLImageElement>("main img"),
+          ];
           const broken = images
             .filter((image) => image.complete && image.naturalWidth === 0)
             .map((image) => image.getAttribute("src") ?? "unknown");
