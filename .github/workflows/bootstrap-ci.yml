@@ -63,3 +63,14 @@ jobs:
 
       - name: E2E tests
         run: pnpm test:e2e
+
+      - name: Preserve R1 visual audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 pinned
+        with:
+          name: mapiap-r1-visual-evidence
+          path: |
+            test-results/r1-visual-review/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
