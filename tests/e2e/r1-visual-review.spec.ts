@@ -142,7 +142,7 @@ test.describe("R1 cross-page visual qualification", () => {
       ["Actualités", "/actualites"],
       ["Contact", "/contact"],
     ] as const) {
-      await expect(nav.getByRole("link", { name: label })).toHaveAttribute(
+      await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute(
         "href",
         href,
       );
