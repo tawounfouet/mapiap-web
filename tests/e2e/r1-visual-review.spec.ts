@@ -46,34 +46,22 @@ test.describe("R1 cross-page visual qualification", () => {
         await expect(page.locator("main h1")).toHaveCount(1);
         await expect(page.locator("main h1")).toBeVisible();
 
-        // Walk the page to trigger native and Next/Image lazy loading.
+        // Eager-load all media without scrolling. Automatic scrolling
+        // displaced the sticky header and the skip link in full-page
+        // screenshots even when window.scrollTo was called afterwards.
         await page.evaluate(async () => {
           await document.fonts.ready;
-          for (const image of document.querySelectorAll<HTMLImageElement>(
-            "main img",
-          )) {
-            image.scrollIntoView({ block: "center" });
-            await new Promise<void>((resolve) =>
-              requestAnimationFrame(() => resolve()),
-            );
+          const images = [...document.images];
+          for (const image of images) {
+            image.loading = "eager";
           }
-          // Force an immediate return to the top. With smooth scrolling,
-          // full-page screenshots can capture the sticky header mid-scroll
-          // and reveal the keyboard skip-link in the wrong position.
-          const root = document.documentElement;
-          const previousBehavior = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-          if (document.activeElement instanceof HTMLElement) {
-            document.activeElement.blur();
+          await Promise.all(
+            images.map((image) => image.decode().catch(() => undefined)),
+          );
+          const active = document.activeElement;
+          if (active instanceof HTMLElement) {
+            active.blur();
           }
-          window.scrollTo(0, 0);
-          await new Promise<void>((resolve) =>
-            requestAnimationFrame(() => resolve()),
-          );
-          await new Promise<void>((resolve) =>
-            requestAnimationFrame(() => resolve()),
-          );
-          root.style.scrollBehavior = previousBehavior;
         });
         expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
