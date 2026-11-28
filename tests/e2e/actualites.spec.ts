@@ -21,9 +21,9 @@ test("actualites preview clearly labels three demo cards", async ({ page }) => {
   ).toBeVisible();
 
   await expect(page.getByText("Article démo")).toHaveCount(3);
-  await expect(
-    page.getByRole("link", { name: "Lire l’exemple" }),
-  ).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Lire l’exemple" })).toHaveCount(
+    3,
+  );
 
   for (const slug of expectedDemoSlugs) {
     await expect(
@@ -60,15 +60,18 @@ test("preview demo article is readable with original source and noindex", async 
     "https://www.ifrs.org/projects/completed-projects/2024/primary-financial-statements/",
   );
 
-  await expect(
-    page.locator('meta[name="robots"]'),
-  ).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
 });
 
 test("demo entries remain accessible from mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/actualites");
-  await expect(page.getByRole("link", { name: "Lire l’exemple" })).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Lire l’exemple" })).toHaveCount(
+    3,
+  );
 
   const hasOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
