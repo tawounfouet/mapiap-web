@@ -25,6 +25,15 @@ export interface ArticleSummary {
   slug: string;
   title: string;
   excerpt: string;
+  category?: string;
+  readingMinutes?: number;
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  imageSourceUrl?: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  isDemo?: boolean;
 }
 
 export interface ArticleContent extends ArticleSummary {
