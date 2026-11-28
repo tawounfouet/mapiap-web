@@ -8,28 +8,32 @@ import type { ArticleSummary } from "@/types/content";
 
 export interface ActualitesIndexSectionProps {
   items: readonly ArticleSummary[];
+  demoMode?: boolean;
 }
 
-export function ActualitesIndexSection({ items }: ActualitesIndexSectionProps) {
+export function ActualitesIndexSection({
+  items,
+  demoMode = false,
+}: ActualitesIndexSectionProps) {
   return (
     <Section aria-labelledby="actualites-index-title" tone="muted">
       <Container>
         <div className="mb-10 max-w-3xl">
           <Text
-            className="mb-4 font-medium tracking-[0.18em] uppercase"
+            className="text-brand-teal mb-4 font-medium tracking-[0.18em] uppercase"
             size="sm"
-            tone="muted"
           >
-            Publications
+            {demoMode ? "Sélection de démonstration" : "Publications"}
           </Text>
 
           <Heading as="h2" id="actualites-index-title" size="lg">
-            Espace éditorial
+            {demoMode ? "Explorer notre future rubrique" : "Espace éditorial"}
           </Heading>
 
           <Text className="mt-5" tone="muted">
-            Les articles du cabinet apparaîtront ici une fois leur contenu
-            définitivement validé.
+            {demoMode
+              ? "Ces contenus de démonstration illustrent la présentation des articles, leur lecture et leur navigation. Ils s’appuient sur des sources externes citées, mais ne sont pas des publications du cabinet."
+              : "Les articles du cabinet apparaîtront ici une fois leur contenu définitivement validé."}
           </Text>
         </div>
 
@@ -41,7 +45,7 @@ export function ActualitesIndexSection({ items }: ActualitesIndexSectionProps) {
             Aucune publication pour le moment.
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {items.map((article) => (
               <ArticleCard
                 article={article}
