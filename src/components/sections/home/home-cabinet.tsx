@@ -26,7 +26,7 @@ export function HomeCabinet({ content, differentiators }: HomeCabinetProps) {
               {content.description}
             </p>
             <Link
-              className="text-brand-navy hover:text-brand-teal mt-4 gap-2 text-sm no-underline"
+              className="text-brand-navy hover:text-brand-teal-dark mt-4 gap-2 text-sm no-underline"
               href={content.action.href}
               variant="standalone"
             >
