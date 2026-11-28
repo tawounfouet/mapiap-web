@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - integration/mapiap-r1-unified
 
 permissions:
   contents: read
