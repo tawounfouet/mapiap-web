@@ -4,7 +4,10 @@ import { ActualitesHeroSection } from "@/components/sections/actualites-hero-sec
 import { ActualitesIndexSection } from "@/components/sections/actualites-index-section";
 import { ContactCtaSection } from "@/components/sections/contact-cta-section";
 import { actualitesIndexContent, toArticleSummary } from "@/content/actualites";
-import { demoArticles, isEditorialDemoEnabled } from "@/content/actualites-demo";
+import {
+  demoArticles,
+  isEditorialDemoEnabled,
+} from "@/content/actualites-demo";
 import { getArticleRepository } from "@/features/articles/repository/get-article-repository";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 
@@ -33,7 +36,10 @@ export default async function ActualitesPage() {
 
   return (
     <>
-      <ActualitesHeroSection content={actualitesIndexContent} demoMode={demoMode} />
+      <ActualitesHeroSection
+        content={actualitesIndexContent}
+        demoMode={demoMode}
+      />
       <ActualitesIndexSection
         demoMode={demoMode}
         items={entries.map(toArticleSummary)}
