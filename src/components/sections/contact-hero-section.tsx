@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import type { ContactPageContent } from "@/types/content";
 
 export interface ContactHeroSectionProps {
@@ -31,7 +30,12 @@ export function ContactHeroSection({ content }: ContactHeroSectionProps) {
         }}
       />
       <Container size="content">
-        <Eyebrow tone="inverse">{content.eyebrow}</Eyebrow>
+        <div className="mb-2.5 flex items-center gap-2">
+          <span aria-hidden className="bg-brand-cyan h-0.5 w-6" />
+          <span className="text-brand-cyan text-[0.6875rem] font-bold tracking-[0.18em] uppercase">
+            {content.eyebrow}
+          </span>
+        </div>
         <h1
           className="max-w-3xl text-[2.25rem] leading-tight font-extrabold tracking-tight text-white sm:text-5xl"
           id="contact-hero-title"
