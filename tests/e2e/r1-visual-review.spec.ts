@@ -57,8 +57,24 @@ test.describe("R1 cross-page visual qualification", () => {
               requestAnimationFrame(() => resolve()),
             );
           }
+          // Force an immediate return to the top. With smooth scrolling,
+          // full-page screenshots can capture the sticky header mid-scroll
+          // and reveal the keyboard skip-link in the wrong position.
+          const root = document.documentElement;
+          const previousBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+          }
           window.scrollTo(0, 0);
+          await new Promise<void>((resolve) =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => resolve()),
+            ),
+          );
+          root.style.scrollBehavior = previousBehavior;
         });
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
         const metrics = await page.evaluate(() => {
           const root = document.documentElement;
