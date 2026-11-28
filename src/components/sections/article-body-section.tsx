@@ -16,7 +16,7 @@ export function ArticleBodySection({ article }: ArticleBodySectionProps) {
     <Section aria-labelledby="article-body-title" tone="muted">
       <Container size="reading">
         <Text
-          className="text-brand-teal mb-4 font-medium tracking-[0.18em] uppercase"
+          className="text-brand-teal-dark mb-4 font-medium tracking-[0.18em] uppercase"
           size="sm"
         >
           {article.isDemo ? "Exemple de publication" : "Article"}
@@ -45,7 +45,7 @@ export function ArticleBodySection({ article }: ArticleBodySectionProps) {
               approuvée par le cabinet.
             </p>
             <a
-              className="text-brand-teal mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
+              className="text-brand-teal-dark mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
               href={article.sourceUrl}
               rel="noopener noreferrer"
               target="_blank"
@@ -56,7 +56,7 @@ export function ArticleBodySection({ article }: ArticleBodySectionProps) {
             {article.imageCredit && article.imageSourceUrl ? (
               <p className="mt-3 text-sm">
                 <a
-                  className="text-brand-teal underline underline-offset-4"
+                  className="text-brand-teal-dark underline underline-offset-4"
                   href={article.imageSourceUrl}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -69,7 +69,7 @@ export function ArticleBodySection({ article }: ArticleBodySectionProps) {
         ) : null}
 
         <Link
-          className="text-brand-teal mt-10 gap-2 no-underline hover:underline"
+          className="text-brand-teal-dark mt-10 gap-2 no-underline hover:underline"
           href="/actualites"
           variant="standalone"
         >
