@@ -40,9 +40,9 @@ export function ArticleBodySection({ article }: ArticleBodySectionProps) {
               Sources et crédits
             </Heading>
             <p className="mt-3 text-sm leading-6">
-              Article de démonstration rédigé à partir de ressources
-              publiques. Il ne représente ni un conseil personnalisé ni une
-              publication approuvée par le cabinet.
+              Article de démonstration rédigé à partir de ressources publiques.
+              Il ne représente ni un conseil personnalisé ni une publication
+              approuvée par le cabinet.
             </p>
             <a
               className="text-brand-teal mt-4 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
