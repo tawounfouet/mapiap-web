@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { Link } from "@/components/ui/link";
 import { Text } from "@/components/ui/text";
+import { getExpertiseScopePresentation } from "@/content/expertise-scope-presentation";
 import { getExpertiseScopeVisual } from "@/content/expertise-scope-visuals";
 import { getExpertiseHref, expertises } from "@/content/expertises";
 import type { ExpertiseContent } from "@/types/content";
@@ -18,6 +19,7 @@ export function ExpertiseDetailContentSection({
   expertise,
 }: ExpertiseDetailContentSectionProps) {
   const visual = getExpertiseScopeVisual(expertise.slug);
+  const presentation = getExpertiseScopePresentation(expertise.slug);
   const otherExpertises = expertises.filter(
     (item) => item.slug !== expertise.slug,
   );
@@ -46,7 +48,15 @@ export function ExpertiseDetailContentSection({
             {visual ? (
               <>
                 <figure className="border-border mt-7 overflow-hidden rounded-2xl border bg-white shadow-sm">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[4/5]">
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] ${
+                      presentation?.imageAspect === "landscape"
+                        ? "lg:aspect-[5/4]"
+                        : presentation?.imageAspect === "square"
+                          ? "lg:aspect-square"
+                          : "lg:aspect-[4/5]"
+                    }`}
+                  >
                     <Image
                       alt={visual.alt}
                       className="object-cover transition-transform duration-500 motion-reduce:transition-none"
@@ -92,22 +102,24 @@ export function ExpertiseDetailContentSection({
             </div>
 
             <div className="max-w-3xl space-y-5">
-              {expertise.body.map((paragraph) => {
+              {expertise.body.map((paragraph, index) => {
                 const topic = /^(Fiscalité|Juridique|Social)\s*:\s*/.exec(
                   paragraph,
                 );
 
-                if (topic) {
+                const cardHeading = topic?.[1] ?? presentation?.cardHeadings[index];
+
+                if (cardHeading) {
                   return (
                     <section
                       className="border-border rounded-xl border bg-white px-5 py-4 sm:px-6 sm:py-5"
                       key={paragraph}
                     >
                       <h3 className="text-brand-navy mb-2 text-base font-bold">
-                        {topic[1]}
+                        {cardHeading}
                       </h3>
                       <p className="text-brand-gray text-sm leading-7 sm:text-base">
-                        {paragraph.slice(topic[0].length)}
+                        {topic ? paragraph.slice(topic[0].length) : paragraph}
                       </p>
                     </section>
                   );
