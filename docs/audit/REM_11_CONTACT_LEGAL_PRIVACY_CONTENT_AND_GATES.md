@@ -57,3 +57,8 @@ L'indication `noindex` sur les pages juridiques est maintenue pour la prévisual
 - [ ] Vérifier les liens et le rendu sans débordement à 320 / 390 / 768 / 1440 px.
 - [ ] Format, lint, typecheck, unitaires, build et Playwright sur le SHA final.
 - [ ] Recette juridique / conformité client avant toute publication.
+
+## Preuve de formatage
+
+- Workflow temporaire Prettier du 30/11/2026 : https://github.com/tawounfouet/mapiap-web/actions/runs/46387833569 (SUCCESS). Workflow retiré après exécution.
+- Qualification CI standard à enregistrer ci-dessous sur le SHA définitif, sans modification de `main`.
