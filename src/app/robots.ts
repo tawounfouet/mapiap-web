@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/seo/site-url";
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl();
 
-  if (!isPublicIndexingEnabled(siteUrl)) {
+  if (!siteUrl || !isPublicIndexingEnabled(siteUrl)) {
     return {
       rules: {
         userAgent: "*",
