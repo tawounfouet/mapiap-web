@@ -39,11 +39,11 @@ export function BrandPillarsSection({ content }: BrandPillarsSectionProps) {
 
             return (
               <article
-                className="group border-border bg-surface flex h-full flex-col rounded-2xl border p-6 shadow-[0_6px_22px_-14px_rgba(1,50,75,0.22)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-brand-teal-dark/40 hover:shadow-[0_16px_34px_-19px_rgba(1,50,75,0.24)] motion-reduce:transform-none motion-reduce:transition-none md:p-5 lg:min-h-60 lg:p-7"
+                className="group border-border bg-surface hover:border-brand-teal-dark/40 flex h-full flex-col rounded-2xl border p-6 shadow-[0_6px_22px_-14px_rgba(1,50,75,0.22)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-19px_rgba(1,50,75,0.24)] motion-reduce:transform-none motion-reduce:transition-none md:p-5 lg:min-h-60 lg:p-7"
                 key={item.title}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-brand-teal-dark flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F5F4] ring-1 ring-brand-teal-dark/10">
+                  <span className="text-brand-teal-dark ring-brand-teal-dark/10 flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F5F4] ring-1">
                     <Icon aria-hidden="true" size={23} strokeWidth={1.7} />
                   </span>
                   <span
