@@ -56,7 +56,10 @@ export const expertiseScopeVisuals = {
     photographer: "Mikhail Nilov",
     licenseUrl: "https://www.pexels.com/license/",
   },
-} as const satisfies Record<(typeof expertises)[number]["slug"], ExpertiseScopeVisual>;
+} as const satisfies Record<
+  (typeof expertises)[number]["slug"],
+  ExpertiseScopeVisual
+>;
 
 export function getExpertiseScopeVisual(
   slug: string,

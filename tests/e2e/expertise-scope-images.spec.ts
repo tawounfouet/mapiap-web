@@ -33,7 +33,8 @@ for (const slug of expertises) {
       .poll(
         () =>
           photograph.evaluate(
-            (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+            (image: HTMLImageElement) =>
+              image.complete && image.naturalWidth > 0,
           ),
         { message: "The locally hosted Pexels photo should load" },
       )
@@ -59,7 +60,9 @@ test("the fiscal, legal and social sections retain all three subjects", async ({
       page.getByRole("heading", { name: heading, level: 3 }),
     ).toBeVisible();
   }
-  await expect(page.getByText("En traitant ces trois domaines ensemble", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("En traitant ces trois domaines ensemble", { exact: false }),
+  ).toBeVisible();
 });
 
 for (const width of [320, 390, 768, 1024, 1440] as const) {

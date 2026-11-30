@@ -56,7 +56,7 @@ export function ExpertiseDetailContentSection({
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-navy/35 to-transparent"
+                      className="from-brand-navy/35 pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t to-transparent"
                     />
                   </div>
                   <figcaption className="text-brand-gray border-border border-t px-4 py-3 text-xs leading-5">
@@ -82,7 +82,7 @@ export function ExpertiseDetailContentSection({
           </div>
 
           <div className="min-w-0 space-y-6 lg:pt-1">
-            <div className="border-brand-teal rounded-r-xl rounded-l-sm border-l-4 bg-white px-5 py-5 shadow-sm sm:px-7 sm:py-6">
+            <div className="border-brand-teal rounded-l-sm rounded-r-xl border-l-4 bg-white px-5 py-5 shadow-sm sm:px-7 sm:py-6">
               <Text
                 className="text-brand-navy text-lg leading-8 font-bold"
                 size="lg"
@@ -136,7 +136,7 @@ export function ExpertiseDetailContentSection({
           >
             {otherExpertises.map((item) => (
               <Link
-                className="border-border group flex min-h-28 items-center justify-between gap-4 rounded-xl border bg-white p-5 no-underline shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-brand-teal-dark/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-dark motion-reduce:transform-none motion-reduce:transition-none"
+                className="border-border group hover:border-brand-teal-dark/40 focus-visible:outline-brand-teal-dark flex min-h-28 items-center justify-between gap-4 rounded-xl border bg-white p-5 no-underline shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
                 href={getExpertiseHref(item.slug)}
                 key={item.slug}
                 variant="standalone"
