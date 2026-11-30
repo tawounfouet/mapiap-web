@@ -98,7 +98,7 @@ describe("analytics consent banner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Tout accepter" }));
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Impossible d’enregistrer votre choix",
+      "Impossible de mémoriser votre choix",
     );
     expect(readAnalyticsConsent()).toBeUndefined();
   });
