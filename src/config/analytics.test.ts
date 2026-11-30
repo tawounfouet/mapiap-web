@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { getAnalyticsMode, getAnalyticsWebhookUrl } from "./analytics";
+import { getAnalyticsMode, getAnalyticsWebhookUrl, isAnalyticsCollectionEnabled } from "./analytics";
 
 const originalMode = process.env.ANALYTICS_MODE;
 const originalWebhook = process.env.ANALYTICS_WEBHOOK_URL;
@@ -20,6 +20,26 @@ afterEach(() => {
 });
 
 describe("analytics configuration", () => {
+  it("requires mode, a configured transport and explicit release approval", () => {
+    process.env.ANALYTICS_MODE = "disabled";
+    process.env.ANALYTICS_WEBHOOK_URL = "https://example.invalid/collect";
+    process.env.ANALYTICS_RELEASE_APPROVED = "true";
+    expect(isAnalyticsCollectionEnabled()).toBe(false);
+
+    process.env.ANALYTICS_MODE = "consent";
+    delete process.env.ANALYTICS_RELEASE_APPROVED;
+    expect(isAnalyticsCollectionEnabled()).toBe(false);
+
+    process.env.ANALYTICS_RELEASE_APPROVED = "true";
+    delete process.env.ANALYTICS_WEBHOOK_URL;
+    expect(isAnalyticsCollectionEnabled()).toBe(false);
+
+    process.env.ANALYTICS_WEBHOOK_URL = "https://example.invalid/collect";
+    expect(isAnalyticsCollectionEnabled()).toBe(true);
+    delete process.env.ANALYTICS_RELEASE_APPROVED;
+  });
+
+
   it("is disabled by default", () => {
     delete process.env.ANALYTICS_MODE;
 
