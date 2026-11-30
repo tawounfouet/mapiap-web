@@ -215,8 +215,8 @@ export function AnalyticsConsentBanner({
             )}
             {storageError ? (
               <p className="text-sm text-red-700" role="alert">
-                Impossible de mémoriser votre choix sur cet appareil. Le
-                suivi est bloqué dans cet onglet ; réessayez pour enregistrer
+                Impossible de mémoriser votre choix sur cet appareil. Le suivi
+                est bloqué dans cet onglet ; réessayez pour enregistrer
                 durablement votre préférence.
               </p>
             ) : null}

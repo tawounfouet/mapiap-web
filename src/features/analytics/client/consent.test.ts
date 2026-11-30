@@ -152,9 +152,11 @@ describe("analytics consent receipt (REM-15)", () => {
     writeAnalyticsConsent("accepted");
     expect(hasAnalyticsConsent()).toBe(true);
 
-    const blocked = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("storage blocked");
-    });
+    const blocked = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("storage blocked");
+      });
     expect(writeAnalyticsConsent("declined")).toBe(false);
     expect(hasAnalyticsConsent()).toBe(false);
     blocked.mockRestore();
