@@ -60,6 +60,10 @@ export const cabinetContent = {
   founder: {
     eyebrow: "Direction",
     person: founderProfile,
+    action: {
+      label: "Découvrir le parcours d'Yves TCHAMO",
+      href: "/cabinet/yves-tchamo",
+    },
   },
   contactCta: {
     eyebrow: "Contact",
