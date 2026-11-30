@@ -1,6 +1,7 @@
 "use client";
 
 import { Send } from "lucide-react";
+import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -109,15 +110,19 @@ export function ContactForm() {
             <RequiredMark />
           </label>
           <input
-            aria-describedby={fullNameError ? "fullName-error" : undefined}
+            aria-describedby={`fullName-help${fullNameError ? " fullName-error" : ""}`}
             aria-invalid={Boolean(fullNameError)}
             autoComplete="name"
             className={inputClassName}
             id="fullName"
             name="fullName"
+            placeholder="Ex. : Marie Dupont"
             required
             type="text"
           />
+          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="fullName-help">
+            Indiquez le prénom et le nom de la personne à contacter.
+          </p>
           <FieldError id="fullName-error" message={fullNameError} />
         </div>
 
@@ -127,15 +132,19 @@ export function ContactForm() {
             <RequiredMark />
           </label>
           <input
-            aria-describedby={emailError ? "email-error" : undefined}
+            aria-describedby={`email-help${emailError ? " email-error" : ""}`}
             aria-invalid={Boolean(emailError)}
             autoComplete="email"
             className={inputClassName}
             id="email"
             name="email"
+            placeholder="Ex. : marie.dupont@entreprise.fr"
             required
             type="email"
           />
+          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="email-help">
+            Cette adresse servira à vous répondre.
+          </p>
           <FieldError id="email-error" message={emailError} />
         </div>
       </div>
@@ -150,15 +159,19 @@ export function ContactForm() {
           </label>
           <input
             aria-describedby={
-              organizationError ? "organization-error" : undefined
+              `organization-help${organizationError ? " organization-error" : ""}`
             }
             aria-invalid={Boolean(organizationError)}
             autoComplete="organization"
             className={inputClassName}
             id="organization"
             name="organization"
+            placeholder="Ex. : Société ABC (facultatif)"
             type="text"
           />
+          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="organization-help">
+            Facultatif. Nom de l’entreprise ou de la structure concernée.
+          </p>
           <FieldError id="organization-error" message={organizationError} />
         </div>
 
@@ -167,14 +180,18 @@ export function ContactForm() {
             Téléphone
           </label>
           <input
-            aria-describedby={phoneError ? "phone-error" : undefined}
+            aria-describedby={`phone-help${phoneError ? " phone-error" : ""}`}
             aria-invalid={Boolean(phoneError)}
             autoComplete="tel"
             className={inputClassName}
             id="phone"
             name="phone"
+            placeholder="Ex. : +33 6 00 00 00 00"
             type="tel"
           />
+          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="phone-help">
+            Facultatif. Avec l’indicatif pays si vous êtes hors de France.
+          </p>
           <FieldError id="phone-error" message={phoneError} />
         </div>
       </div>
@@ -185,13 +202,18 @@ export function ContactForm() {
           <RequiredMark />
         </label>
         <textarea
-          aria-describedby={messageError ? "message-error" : undefined}
+          aria-describedby={`message-help${messageError ? " message-error" : ""}`}
           aria-invalid={Boolean(messageError)}
           className={cn(inputClassName, "min-h-40 resize-y")}
           id="message"
           name="message"
+          placeholder="Ex. : Nous souhaitons être accompagnés pour la consolidation des comptes de notre groupe…"
           required
         />
+        <p className="text-brand-gray mt-1.5 text-xs leading-5" id="message-help">
+          20 caractères minimum. Présentez le contexte et l’objectif, sans
+          transmettre de documents sensibles.
+        </p>
         <FieldError id="message-error" message={messageError} />
       </div>
 
@@ -231,6 +253,16 @@ export function ContactForm() {
           {state.message}
         </div>
       ) : null}
+
+      <p className="text-brand-gray text-xs leading-6">
+        Pour en savoir plus sur l’utilisation de vos données, consultez notre{" "}
+        <Link
+          className="text-brand-teal-dark font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+          href="/politique-de-confidentialite"
+        >
+          politique de confidentialité
+        </Link>.
+      </p>
 
       <SubmitButton />
     </form>
