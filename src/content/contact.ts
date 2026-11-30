@@ -1,14 +1,14 @@
 import type { ContactPageContent } from "@/types/content";
 
 export const contactContent = {
-  eyebrow: "Contact",
+  eyebrow: "Nous contacter",
   title: "Échanger avec MAPIAP",
   description:
-    "Présentez votre demande via le formulaire. Les coordonnées directes du cabinet seront ajoutées après validation des informations officielles.",
+    "Présentez-nous les enjeux de votre entreprise. Nous pourrons ainsi comprendre votre contexte et identifier les sujets à approfondir lors d’un premier échange.",
   formTitle: "Votre demande",
   formDescription:
-    "Décrivez votre besoin avec les éléments utiles pour permettre une première prise de connaissance.",
+    "Précisez votre besoin en quelques phrases. Les champs obligatoires sont indiqués par un astérisque.",
   directContactTitle: "Coordonnées du cabinet",
   directContactDescription:
-    "60 avenue de La Bourdonnais, 75007 Paris, France. À valider - téléphone et adresse email professionnelle à publier.",
+    "Les coordonnées professionnelles publiques seront ajoutées après confirmation par le cabinet.",
 } satisfies ContactPageContent;

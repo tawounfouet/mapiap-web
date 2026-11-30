@@ -7,6 +7,7 @@ import { ArticleBodySection } from "@/components/sections/article-body-section";
 import { ArticleDetailHeroSection } from "@/components/sections/article-detail-hero-section";
 import { ContactCtaSection } from "@/components/sections/contact-cta-section";
 import { actualitesIndexContent, getArticleHref } from "@/content/actualites";
+import { findDemoArticle } from "@/content/actualites-demo";
 import { getArticleRepository } from "@/features/articles/repository/get-article-repository";
 import { isProvisionalSlug } from "@/lib/seo/provisional";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
@@ -25,9 +26,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const { isEnabled: previewEnabled } = await draftMode();
   const repository = getArticleRepository();
-  const article = previewEnabled
-    ? await repository.findPreviewBySlug(slug)
-    : await repository.findPublishedBySlug(slug);
+  const article =
+    findDemoArticle(slug) ??
+    (previewEnabled
+      ? await repository.findPreviewBySlug(slug)
+      : await repository.findPublishedBySlug(slug));
 
   if (!article) {
     notFound();
@@ -36,13 +39,12 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: previewEnabled
-      ? undefined
-      : {
-          canonical: getCanonicalUrl(getArticleHref(slug)),
-        },
+    alternates:
+      previewEnabled || article.isDemo
+        ? undefined
+        : { canonical: getCanonicalUrl(getArticleHref(slug)) },
     robots:
-      previewEnabled || isProvisionalSlug(slug)
+      previewEnabled || article.isDemo || isProvisionalSlug(slug)
         ? {
             index: false,
             follow: false,
@@ -55,9 +57,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const { isEnabled: previewEnabled } = await draftMode();
   const repository = getArticleRepository();
-  const article = previewEnabled
-    ? await repository.findPreviewBySlug(slug)
-    : await repository.findPublishedBySlug(slug);
+  const article =
+    findDemoArticle(slug) ??
+    (previewEnabled
+      ? await repository.findPreviewBySlug(slug)
+      : await repository.findPublishedBySlug(slug));
 
   if (!article) {
     notFound();
