@@ -13,6 +13,10 @@ export const ANALYTICS_CONSENT_OPEN_EVENT = "mapiap:analytics-consent-open";
 export const CONSENT_POLICY_VERSION = "mapiap-analytics-r1-2026-11";
 export const CONSENT_SCHEMA_VERSION = 2;
 
+// A storage failure must never re-enable a previously saved acceptance
+// in the current page session, even when withdrawal cannot be persisted.
+let denyForCurrentSession = false;
+
 export interface ConsentReceipt {
   version: typeof CONSENT_SCHEMA_VERSION;
   policyVersion: typeof CONSENT_POLICY_VERSION;
@@ -71,7 +75,7 @@ function isConsentReceipt(value: unknown): value is ConsentReceipt {
 export function readConsentReceipt(
   now = Date.now(),
 ): ConsentReceipt | undefined {
-  if (typeof window === "undefined") {
+  if (denyForCurrentSession || typeof window === "undefined") {
     return undefined;
   }
 
@@ -179,9 +183,18 @@ export function writeAnalyticsConsent(
     // Old v1 strings never authorize tracking, even if they were accepted.
     window.localStorage.removeItem(LEGACY_ANALYTICS_CONSENT_STORAGE_KEY);
   } catch {
+    denyForCurrentSession = true;
+    try {
+      // If deletion is still possible, remove the stale acceptance.
+      window.localStorage.removeItem(ANALYTICS_CONSENT_STORAGE_KEY);
+    } catch {
+      // Storage may be completely unavailable.
+    }
+    notifyAnalyticsConsentChanged();
     return false;
   }
 
+  denyForCurrentSession = false;
   notifyAnalyticsConsentChanged();
   return true;
 }
