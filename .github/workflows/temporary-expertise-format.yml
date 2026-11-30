@@ -1,0 +1,54 @@
+name: Temporary expertise layout formatting
+
+on:
+  push:
+    branches:
+      - feat/expertise-detail-photo-layout-r1
+    paths:
+      - .github/workflows/temporary-expertise-format.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 12.5.1
+          run_install: false
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Format only new or changed files
+        run: |
+          pnpm exec prettier --write \
+            src/components/sections/expertise-detail-content-section.tsx \
+            src/content/expertise-scope-visuals.ts \
+            src/content/expertise-scope-visuals.test.ts \
+            tests/e2e/expertise-scope-images.spec.ts \
+            docs/audit/REM_12_EXPERTISE_SCOPE_IMAGES.md
+      - name: Commit only formatting changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            src/components/sections/expertise-detail-content-section.tsx \
+            src/content/expertise-scope-visuals.ts \
+            src/content/expertise-scope-visuals.test.ts \
+            tests/e2e/expertise-scope-images.spec.ts \
+            docs/audit/REM_12_EXPERTISE_SCOPE_IMAGES.md
+          if ! git diff --cached --quiet; then
+            git commit -m "style(expertises): format scope layout, tests and image register"
+            git push origin HEAD:feat/expertise-detail-photo-layout-r1
+          fi
