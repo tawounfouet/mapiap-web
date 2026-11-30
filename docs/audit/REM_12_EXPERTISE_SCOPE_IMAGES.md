@@ -42,3 +42,10 @@ Ces photographies sont **illustratives** : leurs sujets ne sont ni présentés n
 - [ ] Aucune régression de navigation.
 - [ ] Prettier, ESLint, TypeScript, unitaires, build et Playwright réussis sur le SHA final.
 - [ ] Relecture éditoriale et esthétique par Yves / MAPIAP avant publication.
+
+## Preuves de livraison des médias
+
+- Import des photos et conversion en WebP : https://github.com/tawounfouet/mapiap-web/actions/runs/46390703345 - SUCCESS.
+- Formatage des composants, tests et registre : https://github.com/tawounfouet/mapiap-web/actions/runs/46390821773 - SUCCESS.
+- Assets vérifiés dans GitHub : `audit-evaluation.webp` (28 988 octets), `comptabilite-accompagnement.webp` (41 632 octets), `consolidation-groupe.webp` (39 718 octets), `fiscalite-juridique-social.webp` (60 932 octets).
+- Ces images restent des photographies d'illustration provenant de Pexels : aucune personne n'est présentée comme employée ou cliente de MAPIAP.
