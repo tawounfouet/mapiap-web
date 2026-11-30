@@ -108,7 +108,8 @@ export function ExpertiseDetailContentSection({
                   paragraph,
                 );
 
-                const cardHeading = topic?.[1] ?? presentation?.cardHeadings[index];
+                const cardHeading =
+                  topic?.[1] ?? presentation?.cardHeadings[index];
 
                 if (cardHeading) {
                   return (

@@ -29,10 +29,7 @@ export const expertiseScopePresentation = {
     imageAspect: "portrait",
   },
   "audit-evaluation-conseil-financier": {
-    cardHeadings: [
-      "Analyse et sécurisation",
-      "Prévisions et financement",
-    ],
+    cardHeadings: ["Analyse et sécurisation", "Prévisions et financement"],
     imageAspect: "landscape",
   },
 } as const satisfies Record<

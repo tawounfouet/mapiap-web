@@ -34,11 +34,12 @@ describe("expertise scope presentation", () => {
   });
 
   it("uses a shorter image crop for shorter editorial content", () => {
-    expect(expertiseScopePresentation["audit-evaluation-conseil-financier"].imageAspect).toBe(
-      "landscape",
-    );
-    expect(expertiseScopePresentation["consolidation-comptes-groupe"].imageAspect).toBe(
-      "square",
-    );
+    expect(
+      expertiseScopePresentation["audit-evaluation-conseil-financier"]
+        .imageAspect,
+    ).toBe("landscape");
+    expect(
+      expertiseScopePresentation["consolidation-comptes-groupe"].imageAspect,
+    ).toBe("square");
   });
 });

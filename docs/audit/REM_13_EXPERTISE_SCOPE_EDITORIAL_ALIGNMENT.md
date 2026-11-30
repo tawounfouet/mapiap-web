@@ -21,12 +21,12 @@ Sur les captures de la prévisualisation, **Fiscalité, juridique et social** es
 
 ## Traçabilité
 
-| Expertise | Paragraphes source | Cartes thématiques | Photo desktop |
-| --- | ---: | ---: | --- |
-| Comptabilité TPE/PME | 3 | 3 | carré |
-| Consolidation de groupes | 3 | 3 | carré |
-| Fiscalité / juridique / social | 4 | 3 + conclusion | portrait, inchangé |
-| Audit / évaluation / conseil financier | 2 | 2 | paysage modéré (5/4) |
+| Expertise                              | Paragraphes source | Cartes thématiques | Photo desktop        |
+| -------------------------------------- | -----------------: | -----------------: | -------------------- |
+| Comptabilité TPE/PME                   |                  3 |                  3 | carré                |
+| Consolidation de groupes               |                  3 |                  3 | carré                |
+| Fiscalité / juridique / social         |                  4 |     3 + conclusion | portrait, inchangé   |
+| Audit / évaluation / conseil financier |                  2 |                  2 | paysage modéré (5/4) |
 
 Les photographies restent celles du registre `REM_12_EXPERTISE_SCOPE_IMAGES.md`. Aucune image, légende ou information professionnelle n'a été remplacée.
 

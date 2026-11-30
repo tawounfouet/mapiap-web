@@ -60,10 +60,14 @@ for (const expertise of expected) {
       await expect(cards.nth(index).locator("p")).not.toBeEmpty();
     }
 
-    await expect(scope.getByText(expertise.excerpt, { exact: false })).toBeVisible();
+    await expect(
+      scope.getByText(expertise.excerpt, { exact: false }),
+    ).toBeVisible();
     await expect(scope.locator("figure img")).toBeVisible();
 
-    const bounds = await scope.getByTestId("expertise-scope-photo").boundingBox();
+    const bounds = await scope
+      .getByTestId("expertise-scope-photo")
+      .boundingBox();
     expect(bounds).not.toBeNull();
 
     if (bounds) {
@@ -96,7 +100,9 @@ test("Fiscalité retains its untouched closing paragraph outside the cards", asy
   await expect(conclusion).toBeVisible();
 
   for (const card of await scope.getByTestId("expertise-scope-card").all()) {
-    await expect(card).not.toContainText("En traitant ces trois domaines ensemble");
+    await expect(card).not.toContainText(
+      "En traitant ces trois domaines ensemble",
+    );
   }
 });
 
