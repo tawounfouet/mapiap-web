@@ -27,6 +27,7 @@ for (const slug of expertises) {
     await expect(photograph).toHaveCount(1);
     await expect(photograph).toHaveAttribute("alt", /\S{12,}/);
     await expect(photograph).toBeVisible();
+    await photograph.scrollIntoViewIfNeeded();
 
     await expect
       .poll(
