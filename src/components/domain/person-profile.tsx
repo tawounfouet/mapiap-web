@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import type { PersonSummary } from "@/types/content";
@@ -16,13 +18,25 @@ export function PersonProfile({
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center">
       <div
-        aria-label="Portrait professionnel à intégrer"
-        className="border-border bg-surface flex aspect-[4/5] items-center justify-center rounded-lg border"
-        role="img"
+        aria-label={
+          person.portraitSrc ? undefined : "Portrait professionnel à intégrer"
+        }
+        className="border-border bg-surface relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg border"
+        role={person.portraitSrc ? undefined : "img"}
       >
-        <span className="text-muted-foreground text-5xl font-semibold tracking-tight">
-          {initials}
-        </span>
+        {person.portraitSrc ? (
+          <Image
+            alt={`Portrait professionnel de ${person.firstName} ${person.lastName}`}
+            className="object-cover object-top"
+            fill
+            sizes="(min-width: 768px) 40vw, 100vw"
+            src={person.portraitSrc}
+          />
+        ) : (
+          <span className="text-muted-foreground text-5xl font-semibold tracking-tight">
+            {initials}
+          </span>
+        )}
       </div>
 
       <div>

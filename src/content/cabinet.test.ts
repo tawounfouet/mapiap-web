@@ -12,11 +12,13 @@ describe("cabinet source material", () => {
     );
   });
 
-  it("reuses one founder profile and awaits portrait authorization", () => {
+  it("reuses one founder profile with the integrated portrait", () => {
     expect(cabinetContent.founder.person).toBe(founderProfile);
     expect(founderProfile.firstName).toBe("Yves");
     expect(founderProfile.lastName).toBe("TCHAMO");
     expect(founderProfile.shortBio).toContain("IFRS");
-    expect(founderProfile).not.toHaveProperty("portraitSrc");
+    expect(founderProfile.portraitSrc).toBe(
+      "/media/cabinet/portrait-yves-tchamo.jpg",
+    );
   });
 });

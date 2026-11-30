@@ -13,6 +13,7 @@ export const founderProfile = {
   role: "Expert-comptable et commissaire aux comptes",
   shortBio:
     "Fort de plus de dix exercices d’expérience, Yves TCHAMO a exercé dans des cabinets à taille humaine et au sein de réseaux internationaux. Il intervient notamment en comptabilité, révision et consolidation de groupes selon les normes françaises et IFRS.",
+  portraitSrc: "/media/cabinet/portrait-yves-tchamo.jpg",
 } satisfies PersonSummary;
 
 export const cabinetContent = {

@@ -22,6 +22,27 @@ describe("PersonProfile", () => {
     expect(screen.getByText("Titre à valider")).toBeInTheDocument();
   });
 
+  it("renders the portrait when the public profile provides one", () => {
+    render(
+      <PersonProfile
+        person={{
+          firstName: "Yves",
+          lastName: "TCHAMO",
+          role: "Expert-comptable et commissaire aux comptes",
+          portraitSrc: "/media/cabinet/portrait-yves-tchamo.jpg",
+        }}
+      />,
+    );
+
+    const portrait = screen.getByRole("img", {
+      name: "Portrait professionnel de Yves TCHAMO",
+    });
+
+    expect(portrait.getAttribute("src")).toContain(
+      encodeURIComponent("/media/cabinet/portrait-yves-tchamo.jpg"),
+    );
+  });
+
   it("supports a different semantic heading level", () => {
     render(
       <PersonProfile
