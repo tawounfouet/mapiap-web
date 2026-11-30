@@ -25,7 +25,7 @@ for (const slug of expertises) {
 
     const photograph = section.locator("figure img");
     await expect(photograph).toHaveCount(1);
-    await expect(photograph).toHaveAttribute("alt", /\S{12,}/);
+    await expect(photograph).toHaveAttribute("alt", /.{30,}/);
     await expect(photograph).toBeVisible();
     await photograph.scrollIntoViewIfNeeded();
 
