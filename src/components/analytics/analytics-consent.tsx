@@ -215,8 +215,9 @@ export function AnalyticsConsentBanner({
             )}
             {storageError ? (
               <p className="text-sm text-red-700" role="alert">
-                Impossible d’enregistrer votre choix sur cet appareil. Aucune
-                mesure d’audience facultative n’est activée.
+                Impossible de mémoriser votre choix sur cet appareil. Le
+                suivi est bloqué dans cet onglet ; réessayez pour enregistrer
+                durablement votre préférence.
               </p>
             ) : null}
           </div>
