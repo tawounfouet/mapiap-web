@@ -39,3 +39,9 @@ Les photographies restent celles du registre `REM_12_EXPERTISE_SCOPE_IMAGES.md`.
 - [ ] Tous les textes métiers, crédits, liens associés et CTA sont conservés.
 - [ ] Prettier, ESLint, TypeScript, unitaires, build et Playwright sur le commit final.
 - [ ] Validation esthétique par le client avant fusion des PR empilées et publication.
+
+## État de la prévisualisation
+
+- La version est disponible en prévisualisation Vercel.
+- Aucun contenu métier ni asset photographique n'a été remplacé.
+- Contrôles finaux à vérifier sur la CI du dernier commit.
