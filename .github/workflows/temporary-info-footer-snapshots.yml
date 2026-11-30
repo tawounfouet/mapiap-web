@@ -1,0 +1,53 @@
+name: Temporary informational footer visual baselines
+
+on:
+  push:
+    branches:
+      - feat/accessibilite-plan-site-robots-r1
+    paths:
+      - .github/workflows/temporary-info-footer-snapshots.yml
+
+permissions:
+  contents: write
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 12.5.1
+          run_install: false
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build R1 preview
+        run: pnpm build
+      - name: Install Chromium and OS dependencies
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Update only home and Cabinet visual references
+        env:
+          CI: "true"
+        run: |
+          pnpm exec playwright test \
+            tests/e2e/home-visual.spec.ts \
+            tests/e2e/cabinet-visual.spec.ts \
+            --project=chromium --update-snapshots
+      - name: Commit only visual baseline changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/e2e/home-visual.spec.ts-snapshots/ tests/e2e/cabinet-visual.spec.ts-snapshots/
+          if ! git diff --cached --quiet; then
+            git commit -m "test(info): refresh mobile screenshots for new footer links"
+            git push origin HEAD:feat/accessibilite-plan-site-robots-r1
+          fi
