@@ -50,7 +50,9 @@ test("accept, withdraw and block subsequent requests", async ({ page }) => {
   await expect(page.getByTestId("cookie-consent-banner")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Gérer les cookies" }).click();
-  await expect(page.getByRole("checkbox", { name: /Mesure d’audience/ })).toBeChecked();
+  await expect(
+    page.getByRole("checkbox", { name: /Mesure d’audience/ }),
+  ).toBeChecked();
   await page.getByRole("button", { name: "Tout refuser" }).click();
 
   const countAfterWithdrawal = calls.length;
@@ -101,7 +103,9 @@ test("legacy accepted preferences never authorize optional tracking", async ({
   expect(calls).toHaveLength(0);
 });
 
-test("expired consent is ignored and prompts a new choice", async ({ page }) => {
+test("expired consent is ignored and prompts a new choice", async ({
+  page,
+}) => {
   const calls: string[] = [];
   await page.route("**/api/analytics", async (route) => {
     calls.push(route.request().url());
@@ -128,21 +132,28 @@ test("expired consent is ignored and prompts a new choice", async ({ page }) => 
 });
 
 for (const width of [320, 390, 768, 1440] as const) {
-  test("cookie banner fits the viewport at " + width + "px", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.route("**/api/analytics", (route) => route.fulfill({ status: 204 }));
-    await page.goto("/");
-    await expect(page.getByTestId("cookie-consent-banner")).toBeVisible();
+  test(
+    "cookie banner fits the viewport at " + width + "px",
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.route("**/api/analytics", (route) =>
+        route.fulfill({ status: 204 }),
+      );
+      await page.goto("/");
+      await expect(page.getByTestId("cookie-consent-banner")).toBeVisible();
 
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth,
-      ),
-    ).toBe(false);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        ),
+      ).toBe(false);
 
-    await page.getByRole("button", { name: "Personnaliser mes choix" }).click();
-    await expect(page.getByRole("checkbox", { name: /Mesure d’audience/ })).toBeVisible();
-  });
+      await page
+        .getByRole("button", { name: "Personnaliser mes choix" })
+        .click();
+      await expect(
+        page.getByRole("checkbox", { name: /Mesure d’audience/ }),
+      ).toBeVisible();
+    },
+  );
 }

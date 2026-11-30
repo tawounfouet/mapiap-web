@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { getAnalyticsMode, getAnalyticsWebhookUrl, isAnalyticsCollectionEnabled } from "./analytics";
+import {
+  getAnalyticsMode,
+  getAnalyticsWebhookUrl,
+  isAnalyticsCollectionEnabled,
+} from "./analytics";
 
 const originalMode = process.env.ANALYTICS_MODE;
 const originalWebhook = process.env.ANALYTICS_WEBHOOK_URL;
@@ -38,7 +42,6 @@ describe("analytics configuration", () => {
     expect(isAnalyticsCollectionEnabled()).toBe(true);
     delete process.env.ANALYTICS_RELEASE_APPROVED;
   });
-
 
   it("is disabled by default", () => {
     delete process.env.ANALYTICS_MODE;

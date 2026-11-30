@@ -43,11 +43,12 @@ describe("analytics consent banner", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tout accepter" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Tout refuser" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Personnaliser mes choix" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Politique de confidentialité" })).toHaveAttribute(
-      "href",
-      "/politique-de-confidentialite",
-    );
+    expect(
+      screen.getByRole("button", { name: "Personnaliser mes choix" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Politique de confidentialité" }),
+    ).toHaveAttribute("href", "/politique-de-confidentialite");
   });
 
   it("saves refusal and dismisses the banner", () => {
@@ -71,14 +72,20 @@ describe("analytics consent banner", () => {
     });
     expect(audience).not.toBeChecked();
     fireEvent.click(audience);
-    fireEvent.click(screen.getByRole("button", { name: "Enregistrer mes choix" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Enregistrer mes choix" }),
+    );
 
     expect(readConsentReceipt()?.action).toBe("custom");
     expect(readAnalyticsConsent()).toBe("accepted");
 
     act(() => openAnalyticsConsentPreferences());
-    expect(screen.getByRole("heading", { name: "Personnaliser mes choix" })).toBeVisible();
-    expect(screen.getByRole("checkbox", { name: /Mesure d’audience/ })).toBeChecked();
+    expect(
+      screen.getByRole("heading", { name: "Personnaliser mes choix" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("checkbox", { name: /Mesure d’audience/ }),
+    ).toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "Tout refuser" }));
     expect(readAnalyticsConsent()).toBe("declined");
   });
@@ -90,15 +97,17 @@ describe("analytics consent banner", () => {
     render(<AnalyticsConsentBanner enabled />);
     fireEvent.click(screen.getByRole("button", { name: "Tout accepter" }));
 
-    expect(
-      screen.getByRole("alert"),
-    ).toHaveTextContent("Impossible d’enregistrer votre choix");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Impossible d’enregistrer votre choix",
+    );
     expect(readAnalyticsConsent()).toBeUndefined();
   });
 
   it("does not reopen the banner when there is a valid stored decision", () => {
     writeAnalyticsConsent("declined");
     render(<AnalyticsConsentBanner enabled />);
-    expect(screen.queryByTestId("cookie-consent-banner")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("cookie-consent-banner"),
+    ).not.toBeInTheDocument();
   });
 });

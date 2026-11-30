@@ -22,19 +22,19 @@ Ce document accompagne le plan de cadrage REM_15_MAPIAP_COOKIE_CONSENT_AND_TRACK
 
 ## 2. Modèle de décision et migration
 
-| Élément | Implémentation |
-| --- | --- |
-| Clé actuelle | mapiap.analytics-consent.v2 dans localStorage |
-| Schéma | version 2 ; policyVersion, recordedAt, expiresAt, purposes.audience, action |
-| Durée proposée | Six mois calendaires, avec fin de mois ajustée |
-| Refus | Enregistré pour la même durée que l'acceptation |
-| Ancien consentement | mapiap.analytics-consent.v1 ignoré et retiré lors du prochain choix |
-| Chaîne inconnue / valeur corrompue | Ne vaut pas consentement |
-| Horodatage futur / expiration | Ne vaut pas consentement |
-| Stockage indisponible | Échec explicite, aucun suivi autorisé |
-| Synchronisation | Événements storage, notification dans l'onglet, retour de visibilité |
-| Revue périodique | Contrôle d'expiration chaque minute lorsque le module est actif |
-| Modification des finalités / texte | Nouvelle policyVersion requise |
+| Élément                            | Implémentation                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------- |
+| Clé actuelle                       | mapiap.analytics-consent.v2 dans localStorage                               |
+| Schéma                             | version 2 ; policyVersion, recordedAt, expiresAt, purposes.audience, action |
+| Durée proposée                     | Six mois calendaires, avec fin de mois ajustée                              |
+| Refus                              | Enregistré pour la même durée que l'acceptation                             |
+| Ancien consentement                | mapiap.analytics-consent.v1 ignoré et retiré lors du prochain choix         |
+| Chaîne inconnue / valeur corrompue | Ne vaut pas consentement                                                    |
+| Horodatage futur / expiration      | Ne vaut pas consentement                                                    |
+| Stockage indisponible              | Échec explicite, aucun suivi autorisé                                       |
+| Synchronisation                    | Événements storage, notification dans l'onglet, retour de visibilité        |
+| Revue périodique                   | Contrôle d'expiration chaque minute lorsque le module est actif             |
+| Modification des finalités / texte | Nouvelle policyVersion requise                                              |
 
 Le reçu local n'est pas une preuve centralisée et indépendante du consentement. Les décisions métier et les versions des textes doivent être conservées dans le dossier de gouvernance.
 
@@ -42,16 +42,16 @@ Le reçu local n'est pas une preuve centralisée et indépendante du consentemen
 
 **Périmètre inspecté :** fichiers du dépôt, API, React client, exemple d'environnement, liste des fichiers du projet, et réponse de la liste des variables Vercel (aucune variable de projet retournée dans le périmètre autorisé). Cela ne remplace pas un audit réseau et stockage en navigateur, et ne démontre pas l'absence de cookies imposés par l'hébergeur, les protections de Preview ou des intégrations externes.
 
-| Élément | Observation dans le code | Catégorie | Vérification encore requise |
-| --- | --- | --- | --- |
-| mapiap.analytics-consent.v1 | Stockage hérité de accepted / declined | Préférence technique ancienne | Parcours d'utilisateurs existants |
-| mapiap.analytics-consent.v2 | Reçu local versionné après choix | Mémoire du choix | Écriture et expiration réelles |
-| /api/analytics | Endpoint validant des événements avant un éventuel webhook | Statistiques facultatives | Captures réseau avant/après les choix |
-| ANALYTICS_MODE | disabled par défaut | Configuration | Valeurs réelles sur les cibles |
-| ANALYTICS_RELEASE_APPROVED | Nouveau verrou, false par défaut | Gouvernance | Vérifier toute activation |
-| ANALYTICS_WEBHOOK_URL | Destinataire éventuel côté serveur | Prestataire non défini | Nom, contrat, conservation, transferts et droits |
-| Cookies Vercel / sécurité | Non déterminés par le code applicatif examiné | À qualifier | Inspection navigateur du domaine final |
-| Autres services tiers | Aucun inventaire runtime exhaustif effectué | À vérifier | Scripts, iframes, balises et requêtes |
+| Élément                     | Observation dans le code                                   | Catégorie                     | Vérification encore requise                      |
+| --------------------------- | ---------------------------------------------------------- | ----------------------------- | ------------------------------------------------ |
+| mapiap.analytics-consent.v1 | Stockage hérité de accepted / declined                     | Préférence technique ancienne | Parcours d'utilisateurs existants                |
+| mapiap.analytics-consent.v2 | Reçu local versionné après choix                           | Mémoire du choix              | Écriture et expiration réelles                   |
+| /api/analytics              | Endpoint validant des événements avant un éventuel webhook | Statistiques facultatives     | Captures réseau avant/après les choix            |
+| ANALYTICS_MODE              | disabled par défaut                                        | Configuration                 | Valeurs réelles sur les cibles                   |
+| ANALYTICS_RELEASE_APPROVED  | Nouveau verrou, false par défaut                           | Gouvernance                   | Vérifier toute activation                        |
+| ANALYTICS_WEBHOOK_URL       | Destinataire éventuel côté serveur                         | Prestataire non défini        | Nom, contrat, conservation, transferts et droits |
+| Cookies Vercel / sécurité   | Non déterminés par le code applicatif examiné              | À qualifier                   | Inspection navigateur du domaine final           |
+| Autres services tiers       | Aucun inventaire runtime exhaustif effectué                | À vérifier                    | Scripts, iframes, balises et requêtes            |
 
 **Constat limité :** le code applicatif parcouru ne prouve pas l'activation d'un prestataire externe de statistiques. Ne pas confondre l'absence de configuration retournée par l'API Vercel avec l'absence vérifiée de tout traceur actif.
 
@@ -79,16 +79,16 @@ Le runtime vérifie un reçu valide avant page_view ou web_vital et le transport
 
 ## 6. Points de validation
 
-| Gate | Statut | Preuve attendue |
-| --- | --- | --- |
-| REM-15.A - Inspection de traceurs réelle | PENDING | Captures réseau et stockage Preview / Production |
-| REM-15.B - Prestataire, finalité et fondement | PENDING | Décision Yves / revue RGPD |
-| REM-15.C - Modèle, expiration et migration | IMPLÉMENTÉ, TESTS À QUALIFIER | Vitest |
-| REM-15.D - UI, accessibilité et symétrie | IMPLÉMENTÉ, RECETTE HUMAINE PENDING | Playwright, clavier, lecteur d'écran |
-| REM-15.E - Blocage client et serveur | IMPLÉMENTÉ, TESTS À QUALIFIER | Réseau / tests transport |
-| REM-15.F - Politique de confidentialité | TEXTE DE TRAVAIL, RC-013 OUVERT | Approbation d'Yves et prestataire |
-| REM-15.G - Publication | NO-GO | CI finale + audit + revue juridique + décision client |
-| REM-15.H - Autres finalités | NON PRÉVU EN R1 | Nouveau cadrage nécessaire |
+| Gate                                          | Statut                              | Preuve attendue                                       |
+| --------------------------------------------- | ----------------------------------- | ----------------------------------------------------- |
+| REM-15.A - Inspection de traceurs réelle      | PENDING                             | Captures réseau et stockage Preview / Production      |
+| REM-15.B - Prestataire, finalité et fondement | PENDING                             | Décision Yves / revue RGPD                            |
+| REM-15.C - Modèle, expiration et migration    | IMPLÉMENTÉ, TESTS À QUALIFIER       | Vitest                                                |
+| REM-15.D - UI, accessibilité et symétrie      | IMPLÉMENTÉ, RECETTE HUMAINE PENDING | Playwright, clavier, lecteur d'écran                  |
+| REM-15.E - Blocage client et serveur          | IMPLÉMENTÉ, TESTS À QUALIFIER       | Réseau / tests transport                              |
+| REM-15.F - Politique de confidentialité       | TEXTE DE TRAVAIL, RC-013 OUVERT     | Approbation d'Yves et prestataire                     |
+| REM-15.G - Publication                        | NO-GO                               | CI finale + audit + revue juridique + décision client |
+| REM-15.H - Autres finalités                   | NON PRÉVU EN R1                     | Nouveau cadrage nécessaire                            |
 
 **NO-GO** tant que les fournisseurs, les durées, les conditions d'exemption éventuelle, les preuves réseau et l'information juridique ne sont pas validés. ANALYTICS_RELEASE_APPROVED doit rester false dans tous les environnements jusqu'à décision explicite. Aucun merge dans main ni activation en production ne résulte de cette implémentation.
 

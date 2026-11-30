@@ -45,7 +45,10 @@ export function AnalyticsConsentBanner({
       setPreferencesOpen(true);
     }
 
-    window.addEventListener(ANALYTICS_CONSENT_OPEN_EVENT, handleOpenPreferences);
+    window.addEventListener(
+      ANALYTICS_CONSENT_OPEN_EVENT,
+      handleOpenPreferences,
+    );
 
     // Check expiration while the tab remains open. The consent gate itself
     // also checks the timestamp before sending any analytics event.
@@ -105,12 +108,12 @@ export function AnalyticsConsentBanner({
                   Personnaliser mes choix
                 </h2>
                 <p className="text-brand-gray mt-2 text-sm leading-6">
-                  Les fonctions nécessaires au site restent actives. Vous
-                  pouvez choisir séparément la mesure d’audience facultative.
-                  Vos préférences sont conservées pendant six mois et peuvent
-                  être modifiées à tout moment.
+                  Les fonctions nécessaires au site restent actives. Vous pouvez
+                  choisir séparément la mesure d’audience facultative. Vos
+                  préférences sont conservées pendant six mois et peuvent être
+                  modifiées à tout moment.
                 </p>
-                <div className="border-border mt-4 space-y-3 rounded-xl border bg-surface-muted p-4">
+                <div className="border-border bg-surface-muted mt-4 space-y-3 rounded-xl border p-4">
                   <div className="flex items-start justify-between gap-5">
                     <div>
                       <p className="text-brand-navy text-sm font-semibold">
@@ -131,8 +134,8 @@ export function AnalyticsConsentBanner({
                         Mesure d’audience
                       </span>
                       <span className="text-brand-gray mt-1 block text-xs leading-5">
-                        Pages consultées et performances techniques (Web Vitals),
-                        sans champs du formulaire.
+                        Pages consultées et performances techniques (Web
+                        Vitals), sans champs du formulaire.
                       </span>
                     </label>
                     <input
@@ -154,13 +157,13 @@ export function AnalyticsConsentBanner({
                   Le site utilise des technologies nécessaires à son
                   fonctionnement. Avec votre accord, MAPIAP peut aussi mesurer
                   les pages consultées et les performances du site pour
-                  l’améliorer. Vous pouvez accepter, refuser ou personnaliser
-                  ce choix, sans conséquence sur l’accès au site.
+                  l’améliorer. Vous pouvez accepter, refuser ou personnaliser ce
+                  choix, sans conséquence sur l’accès au site.
                 </p>
                 <p className="text-brand-gray mt-2 text-xs leading-5">
                   Vos choix sont conservés pendant six mois. Vous pouvez les
-                  modifier à tout moment via « Gérer les cookies » en pied
-                  de page.
+                  modifier à tout moment via « Gérer les cookies » en pied de
+                  page.
                 </p>
               </>
             )}
@@ -193,10 +196,7 @@ export function AnalyticsConsentBanner({
               <Button
                 className="w-full"
                 onClick={() =>
-                  saveConsent(
-                    audience ? "accepted" : "declined",
-                    "custom",
-                  )
+                  saveConsent(audience ? "accepted" : "declined", "custom")
                 }
               >
                 Enregistrer mes choix

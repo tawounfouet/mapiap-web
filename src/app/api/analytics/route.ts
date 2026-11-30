@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { getAnalyticsWebhookUrl, isAnalyticsCollectionEnabled } from "@/config/analytics";
+import {
+  getAnalyticsWebhookUrl,
+  isAnalyticsCollectionEnabled,
+} from "@/config/analytics";
 import { analyticsEventSchema } from "@/features/analytics/model/analytics-event";
 
 export async function POST(request: Request) {

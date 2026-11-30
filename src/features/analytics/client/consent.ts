@@ -27,10 +27,12 @@ export interface ConsentReceipt {
 /** Six calendar months, clamped to the last day of the destination month. */
 export function getConsentExpiry(recordedAt: number): number {
   const date = new Date(recordedAt);
-  const targetYear = date.getUTCFullYear() +
-    Math.floor((date.getUTCMonth() + 6) / 12);
+  const targetYear =
+    date.getUTCFullYear() + Math.floor((date.getUTCMonth() + 6) / 12);
   const targetMonth = (date.getUTCMonth() + 6) % 12;
-  const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  const lastDay = new Date(
+    Date.UTC(targetYear, targetMonth + 1, 0),
+  ).getUTCDate();
   return Date.UTC(
     targetYear,
     targetMonth,
@@ -66,7 +68,9 @@ function isConsentReceipt(value: unknown): value is ConsentReceipt {
   );
 }
 
-export function readConsentReceipt(now = Date.now()): ConsentReceipt | undefined {
+export function readConsentReceipt(
+  now = Date.now(),
+): ConsentReceipt | undefined {
   if (typeof window === "undefined") {
     return undefined;
   }

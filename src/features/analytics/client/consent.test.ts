@@ -57,7 +57,9 @@ describe("analytics consent receipt (REM-15)", () => {
   it("stores explicit refusal just as long as acceptance", () => {
     expect(writeAnalyticsConsent("declined")).toBe(true);
     expect(readAnalyticsConsent()).toBe("declined");
-    expect(readConsentReceipt()?.expiresAt).toBe(getConsentExpiry(today.valueOf()));
+    expect(readConsentReceipt()?.expiresAt).toBe(
+      getConsentExpiry(today.valueOf()),
+    );
     expect(hasAnalyticsConsent()).toBe(false);
   });
 
@@ -94,7 +96,9 @@ describe("analytics consent receipt (REM-15)", () => {
     );
     expect(hasAnalyticsConsent()).toBe(false);
     expect(writeAnalyticsConsent("declined")).toBe(true);
-    expect(window.localStorage.getItem(LEGACY_ANALYTICS_CONSENT_STORAGE_KEY)).toBeNull();
+    expect(
+      window.localStorage.getItem(LEGACY_ANALYTICS_CONSENT_STORAGE_KEY),
+    ).toBeNull();
   });
 
   it("fails closed for malformed records and unknown versions", () => {
@@ -122,9 +126,11 @@ describe("analytics consent receipt (REM-15)", () => {
   });
 
   it("does not activate analytics if localStorage cannot persist a choice", () => {
-    const storage = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("storage blocked");
-    });
+    const storage = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("storage blocked");
+      });
     expect(writeAnalyticsConsent("accepted")).toBe(false);
     expect(hasAnalyticsConsent()).toBe(false);
     storage.mockRestore();
