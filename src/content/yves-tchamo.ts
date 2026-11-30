@@ -37,7 +37,8 @@ export const yvesTchamoContent = {
   ],
   introduction: {
     eyebrow: "Portrait",
-    title: "Une expérience à la croisée de l'expertise comptable et des groupes",
+    title:
+      "Une expérience à la croisée de l'expertise comptable et des groupes",
     paragraphs: [
       "Yves TCHAMO a développé son expérience au sein de cabinets d'expertise comptable, auprès de TPE, de PME et de groupes de sociétés. Son parcours associe révision des comptes, production des états financiers, fiscalité et missions de consolidation.",
       "Ses responsabilités ont progressivement évolué vers la supervision et la formation des collaborateurs, les opérations de restructuration et le développement de missions de consolidation en normes françaises et internationales.",

@@ -75,7 +75,8 @@ export function CabinetFounderProfile() {
                 className="mt-7 inline-flex items-center gap-2 rounded-md border border-white/40 px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-white/10"
                 href="#parcours"
               >
-                Explorer son parcours <ArrowRight aria-hidden="true" size={16} />
+                Explorer son parcours{" "}
+                <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </div>
 
@@ -124,7 +125,9 @@ export function CabinetFounderProfile() {
                   <p className="text-brand-navy text-xl font-extrabold lg:text-2xl">
                     {value}
                   </p>
-                  <p className="text-brand-gray mt-1 text-sm leading-5">{label}</p>
+                  <p className="text-brand-gray mt-1 text-sm leading-5">
+                    {label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -194,7 +197,7 @@ export function CabinetFounderProfile() {
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {specialisms.items.map((item) => (
               <Link
-                className="border-border group block rounded-lg border bg-white p-5 no-underline shadow-sm transition-colors hover:border-brand-teal-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-dark lg:p-6"
+                className="border-border group hover:border-brand-teal-dark focus-visible:outline-brand-teal-dark block rounded-lg border bg-white p-5 no-underline shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 lg:p-6"
                 href={item.href}
                 key={item.href}
               >
@@ -244,7 +247,7 @@ export function CabinetFounderProfile() {
                 <h3 className="text-brand-navy mt-2 text-xl font-extrabold">
                   {item.acronym}
                 </h3>
-                <p className="text-brand-navy mt-2 text-sm font-semibold leading-6">
+                <p className="text-brand-navy mt-2 text-sm leading-6 font-semibold">
                   {item.name}
                 </p>
                 <p className="text-brand-gray mt-2 text-xs leading-5">
@@ -297,7 +300,7 @@ export function CabinetFounderProfile() {
               </p>
             </div>
             <Link
-              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-brand-navy no-underline transition-colors hover:bg-[#E9F4F5]"
+              className="text-brand-navy inline-flex shrink-0 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold no-underline transition-colors hover:bg-[#E9F4F5]"
               href={contact.action.href}
             >
               {contact.action.label} <ArrowRight aria-hidden="true" size={16} />

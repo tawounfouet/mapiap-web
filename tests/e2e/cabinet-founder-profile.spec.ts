@@ -34,19 +34,20 @@ test("the Cabinet founder link opens Yves TCHAMO's dedicated profile", async ({
 });
 
 for (const width of [320, 390, 768, 1440] as const) {
-  test("the profile avoids horizontal overflow at " + width + "px", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/cabinet/yves-tchamo");
+  test(
+    "the profile avoids horizontal overflow at " + width + "px",
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/cabinet/yves-tchamo");
 
-    await expect(
-      page.getByRole("heading", { name: "Yves TCHAMO", level: 1 }),
-    ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: "Yves TCHAMO", level: 1 }),
+      ).toBeVisible();
 
-    const hasHorizontalOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth,
-    );
-    expect(hasHorizontalOverflow).toBe(false);
-  });
+      const hasHorizontalOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(hasHorizontalOverflow).toBe(false);
+    },
+  );
 }
