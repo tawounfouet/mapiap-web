@@ -51,10 +51,10 @@ function isConsentReceipt(value: unknown): value is ConsentReceipt {
   return (
     record.version === CONSENT_SCHEMA_VERSION &&
     record.policyVersion === CONSENT_POLICY_VERSION &&
-    Number.isSafeInteger(record.recordedAt) &&
-    Number.isSafeInteger(record.expiresAt) &&
     typeof record.recordedAt === "number" &&
     typeof record.expiresAt === "number" &&
+    Number.isSafeInteger(record.recordedAt) &&
+    Number.isSafeInteger(record.expiresAt) &&
     record.recordedAt >= 0 &&
     record.expiresAt === getConsentExpiry(record.recordedAt) &&
     record.purposes !== null &&
