@@ -1,0 +1,70 @@
+name: Temporary informational pages formatting
+
+on:
+  push:
+    branches:
+      - feat/accessibilite-plan-site-robots-r1
+    paths:
+      - .github/workflows/temporary-digitalhandicap-pages-format.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 12.5.1
+          run_install: false
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Format only changed files
+        shell: bash
+        run: |
+          pnpm exec prettier --write \
+            src/app/'(website)'/accessibilite/page.tsx \
+            src/app/'(website)'/plan-du-site/page.tsx \
+            src/app/'(website)'/politique-de-confidentialite/page.tsx \
+            src/app/layout.tsx \
+            src/app/robots.ts \
+            src/app/robots.test.ts \
+            src/app/sitemap.ts \
+            src/content/navigation.ts \
+            src/lib/seo/indexing.ts \
+            src/lib/seo/indexing.test.ts \
+            tests/e2e/information-pages.spec.ts \
+            docs/audit/REM_14_ACCESSIBILITY_SITEMAP_ROBOTS_DIGITALHANDICAP_REFERENCE.md
+      - name: Commit only formatting changes
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            src/app/'(website)'/accessibilite/page.tsx \
+            src/app/'(website)'/plan-du-site/page.tsx \
+            src/app/'(website)'/politique-de-confidentialite/page.tsx \
+            src/app/layout.tsx \
+            src/app/robots.ts \
+            src/app/robots.test.ts \
+            src/app/sitemap.ts \
+            src/content/navigation.ts \
+            src/lib/seo/indexing.ts \
+            src/lib/seo/indexing.test.ts \
+            tests/e2e/information-pages.spec.ts \
+            docs/audit/REM_14_ACCESSIBILITY_SITEMAP_ROBOTS_DIGITALHANDICAP_REFERENCE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "style(info): format accessibility, sitemap and robots updates"
+            git push origin HEAD:feat/accessibilite-plan-site-robots-r1
+          fi
