@@ -19,7 +19,7 @@ const stablePublicPaths = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
 
-  if (!isPublicIndexingEnabled(siteUrl)) {
+  if (!siteUrl || !isPublicIndexingEnabled(siteUrl)) {
     return [];
   }
 
