@@ -18,13 +18,13 @@ Ces références servent à **structurer** les rubriques ; elles ne valident pas
 
 ## Formulaire
 
-| Champ | Exemple affiché | Aide persistante | Requis |
-| --- | --- | --- | --- |
-| Nom complet | Ex. : Marie Dupont | Identité du contact | Oui |
-| Email | Ex. : marie.dupont@entreprise.fr | Adresse de réponse | Oui |
-| Organisation | Ex. : Société ABC (facultatif) | Précise le rôle facultatif | Non |
-| Téléphone | Ex. : +33 6 00 00 00 00 | Indicatif pays | Non |
-| Votre demande | Exemple de consolidation | 20 caractères minimum, éviter données sensibles | Oui |
+| Champ         | Exemple affiché                  | Aide persistante                                | Requis |
+| ------------- | -------------------------------- | ----------------------------------------------- | ------ |
+| Nom complet   | Ex. : Marie Dupont               | Identité du contact                             | Oui    |
+| Email         | Ex. : marie.dupont@entreprise.fr | Adresse de réponse                              | Oui    |
+| Organisation  | Ex. : Société ABC (facultatif)   | Précise le rôle facultatif                      | Non    |
+| Téléphone     | Ex. : +33 6 00 00 00 00          | Indicatif pays                                  | Non    |
+| Votre demande | Exemple de consolidation         | 20 caractères minimum, éviter données sensibles | Oui    |
 
 Les labels natifs, `autocomplete`, `required`, `aria-describedby` et l'ajout conditionnel d'identifiants d'erreur sont maintenus. Les placeholders ne remplacent pas les labels.
 
@@ -40,6 +40,7 @@ La présence de Vercel sur les URLs de prévisualisation ne prouve pas l'identit
 La nouvelle page documente : responsable, données obligatoires et facultatives, finalités, base juridique à confirmer, fonctionnement réel du webhook, destinataires à confirmer, durée de conservation à déterminer, mesure d'audience désactivée par défaut, localStorage de consentement si module actif, droits et exercice par courrier au siège, transferts et sous-traitants à vérifier.
 
 **Points bloquants :**
+
 - [ ] Choisir et documenter le fondement juridique exact des demandes de contact.
 - [ ] Valider la politique de durée de conservation.
 - [ ] Identifier le destinataire du webhook et les habilitations d'accès.
