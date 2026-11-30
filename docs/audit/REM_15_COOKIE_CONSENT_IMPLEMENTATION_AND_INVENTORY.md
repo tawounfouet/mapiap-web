@@ -106,3 +106,7 @@ Les six mois retenus constituent une durée recommandée en première approche, 
 Les résultats des contrôles unitaires, E2E et du workflow de consentement fictif seront consignés dans la PR #51. Les vérifications de production réelles restent ouvertes.
 
 **Correctif de retrait sans stockage :** en cas de panne d'écriture après un accord antérieur, le suivi est bloqué immédiatement dans l'onglet courant et une tentative d'effacement du reçu est effectuée. La persistance entre visites reste conditionnée au bon fonctionnement du stockage, qui demeure un point de recette manuelle.
+
+### Dernier contrôle de sécurité
+
+Le blocage en mémoire d'une acceptation antérieure en cas d'échec d'enregistrement du retrait est intégré et testé. L'absence de stockage fiable reste une limite de persistance inter-visites et ne doit pas être présentée comme une révocation garantie chez un prestataire.
