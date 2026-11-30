@@ -1,4 +1,4 @@
-import type { ExpertiseContent } from "@/types/content";
+import { expertises } from "@/content/expertises";
 
 /**
  * Photographies éditoriales d'illustration (personnes sans lien attesté avec MAPIAP).
@@ -56,7 +56,7 @@ export const expertiseScopeVisuals = {
     photographer: "Mikhail Nilov",
     licenseUrl: "https://www.pexels.com/license/",
   },
-} as const satisfies Record<ExpertiseContent["slug"], ExpertiseScopeVisual>;
+} as const satisfies Record<(typeof expertises)[number]["slug"], ExpertiseScopeVisual>;
 
 export function getExpertiseScopeVisual(
   slug: string,
