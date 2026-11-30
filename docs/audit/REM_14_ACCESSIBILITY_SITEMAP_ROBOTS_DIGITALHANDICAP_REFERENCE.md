@@ -56,3 +56,8 @@ Référentiel :
 - [ ] Exécuter formatage, lint, TypeScript, unitaires, build et Playwright sur le SHA final.
 
 Les publications légales de Digital Handicap, leurs adresses email et leurs paramètres Matomo ou cookies ne sont pas des décisions MAPIAP et ne sont pas réutilisés.
+
+## Prévisualisation de recette
+
+- Déploiement Vercel correspondant au lot : https://mapiap-5gfoqdjmd-thomas-awounfouets-projects.vercel.app/ (READY, branche d'intégration non fusionnée).
+- Routes à vérifier : `/accessibilite`, `/plan-du-site`, `/politique-de-confidentialite`, `/robots.txt`, `/sitemap.xml`.
