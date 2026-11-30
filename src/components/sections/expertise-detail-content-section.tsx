@@ -49,6 +49,7 @@ export function ExpertiseDetailContentSection({
               <>
                 <figure className="border-border mt-7 overflow-hidden rounded-2xl border bg-white shadow-sm">
                   <div
+                    data-testid="expertise-scope-photo"
                     className={`relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] ${
                       presentation?.imageAspect === "landscape"
                         ? "lg:aspect-[5/4]"
@@ -112,6 +113,7 @@ export function ExpertiseDetailContentSection({
                 if (cardHeading) {
                   return (
                     <section
+                      data-testid="expertise-scope-card"
                       className="border-border rounded-xl border bg-white px-5 py-4 sm:px-6 sm:py-5"
                       key={paragraph}
                     >
