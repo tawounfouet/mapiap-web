@@ -14,10 +14,9 @@ export const metadata: Metadata = {
     "Retrouvez les pages principales, les quatre expertises et les informations pratiques du site MAPIAP Audit & Conseils.",
 };
 
-const practicalNavigation = [
-  ...legalNavigation,
-  { label: "Accessibilité", href: "/accessibilite" },
-] as const;
+const practicalNavigation = legalNavigation.filter(
+  ({ href }) => href !== "/plan-du-site",
+);
 
 export default function PlanDuSitePage() {
   const groups = [
