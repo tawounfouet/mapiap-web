@@ -100,3 +100,7 @@ Le runtime vérifie un reçu valide avant page_view ou web_vital et le transport
 - CNIL : https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
 
 Les six mois retenus constituent une durée recommandée en première approche, non un délai universel fixé par la loi.
+
+## 8. Qualification de la branche
+
+Les résultats des contrôles unitaires, E2E et du workflow de consentement fictif seront consignés dans la PR #51. Les vérifications de production réelles restent ouvertes.
