@@ -148,6 +148,22 @@ describe("analytics consent receipt (REM-15)", () => {
     unsubscribe();
   });
 
+  it("fails closed when withdrawal cannot overwrite a previously accepted receipt", () => {
+    writeAnalyticsConsent("accepted");
+    expect(hasAnalyticsConsent()).toBe(true);
+
+    const blocked = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("storage blocked");
+    });
+    expect(writeAnalyticsConsent("declined")).toBe(false);
+    expect(hasAnalyticsConsent()).toBe(false);
+    blocked.mockRestore();
+
+    // A subsequently valid decision can restore a clean state.
+    expect(writeAnalyticsConsent("declined")).toBe(true);
+    expect(hasAnalyticsConsent()).toBe(false);
+  });
+
   it("revocation prevents subsequent optional events", () => {
     writeAnalyticsConsent("accepted");
     expect(hasAnalyticsConsent()).toBe(true);
