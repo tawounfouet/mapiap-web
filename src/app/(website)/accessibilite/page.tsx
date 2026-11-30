@@ -51,8 +51,8 @@ export default function AccessibilitePage() {
           <p className="text-brand-gray mt-2">
             Aucun audit complet de conformité au Référentiel général
             d’amélioration de l’accessibilité (RGAA) n’a été documenté pour
-            MAPIAP. Nous ne publions donc ni taux de conformité, ni résultats
-            de tests de lecteur d’écran non réalisés. La déclaration définitive
+            MAPIAP. Nous ne publions donc ni taux de conformité, ni résultats de
+            tests de lecteur d’écran non réalisés. La déclaration définitive
             sera établie sur la base de vérifications effectives.
           </p>
         </div>
@@ -87,8 +87,8 @@ export default function AccessibilitePage() {
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
               L’évaluation complète de la conformité du site au RGAA reste à
               réaliser. En l’absence d’un audit documenté, son niveau de
-              conformité ne peut pas être attesté. La présente page ne doit
-              pas être interprétée comme une déclaration de conformité.
+              conformité ne peut pas être attesté. La présente page ne doit pas
+              être interprétée comme une déclaration de conformité.
             </p>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
               Le statut officiel à publier, si MAPIAP relève du dispositif
@@ -97,7 +97,10 @@ export default function AccessibilitePage() {
             </p>
           </section>
 
-          <section aria-labelledby="accessibilite-actions" className="space-y-3">
+          <section
+            aria-labelledby="accessibilite-actions"
+            className="space-y-3"
+          >
             <h2
               className="text-brand-navy text-xl font-extrabold"
               id="accessibilite-actions"
@@ -113,10 +116,10 @@ export default function AccessibilitePage() {
               conformité RGAA.
             </p>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
-              Le site est développé avec HTML, CSS, JavaScript et Next.js.
-              Des vérifications complémentaires restent nécessaires pour la
-              navigation clavier, le contraste, le zoom, les messages
-              d’erreur et l’utilisation avec des technologies d’assistance.
+              Le site est développé avec HTML, CSS, JavaScript et Next.js. Des
+              vérifications complémentaires restent nécessaires pour la
+              navigation clavier, le contraste, le zoom, les messages d’erreur
+              et l’utilisation avec des technologies d’assistance.
             </p>
           </section>
 
@@ -128,10 +131,11 @@ export default function AccessibilitePage() {
               Évaluation et audit
             </h2>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
-              Aucun résultat d’audit RGAA complet, échantillon de pages auditées,
-              date de déclaration ou liste de dérogations n’est disponible à ce
-              stade. Ces informations ne seront ajoutées qu’après une
-              évaluation effective, selon le référentiel applicable.
+              Aucun résultat d’audit RGAA complet, échantillon de pages
+              auditées, date de déclaration ou liste de dérogations n’est
+              disponible à ce stade. Ces informations ne seront ajoutées
+              qu’après une évaluation effective, selon le référentiel
+              applicable.
             </p>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
               Pour comprendre la méthodologie, vous pouvez consulter le{" "}
@@ -145,7 +149,10 @@ export default function AccessibilitePage() {
             </p>
           </section>
 
-          <section aria-labelledby="accessibilite-contact" className="space-y-3">
+          <section
+            aria-labelledby="accessibilite-contact"
+            className="space-y-3"
+          >
             <h2
               className="text-brand-navy text-xl font-extrabold"
               id="accessibilite-contact"
@@ -153,19 +160,22 @@ export default function AccessibilitePage() {
               Retour d’information et contact
             </h2>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
-              Vous ne parvenez pas à consulter une information ou à utiliser
-              une fonctionnalité ? Vous pouvez décrire la difficulté via
-              la <Link href="/contact">page Contact</Link> et demander une
+              Vous ne parvenez pas à consulter une information ou à utiliser une
+              fonctionnalité ? Vous pouvez décrire la difficulté via la{" "}
+              <Link href="/contact">page Contact</Link> et demander une
               alternative accessible au contenu concerné.
             </p>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
-              Un contact électronique dédié à l’accessibilité reste à
-              confirmer. Une demande peut également être adressée par
-              courrier à {siteConfig.name}, {siteConfig.legal.registeredOffice}.
+              Un contact électronique dédié à l’accessibilité reste à confirmer.
+              Une demande peut également être adressée par courrier à{" "}
+              {siteConfig.name}, {siteConfig.legal.registeredOffice}.
             </p>
           </section>
 
-          <section aria-labelledby="accessibilite-recours" className="space-y-3">
+          <section
+            aria-labelledby="accessibilite-recours"
+            className="space-y-3"
+          >
             <h2
               className="text-brand-navy text-xl font-extrabold"
               id="accessibilite-recours"
@@ -173,10 +183,10 @@ export default function AccessibilitePage() {
               Voies de recours
             </h2>
             <p className="text-brand-gray text-sm leading-7 sm:text-base">
-              Si vous avez signalé une difficulté d’accès à un contenu et
-              n’avez pas reçu de réponse satisfaisante, vous pouvez consulter
-              les voies de recours et saisir le Défenseur des droits lorsque
-              la procédure correspond à votre situation.
+              Si vous avez signalé une difficulté d’accès à un contenu et n’avez
+              pas reçu de réponse satisfaisante, vous pouvez consulter les voies
+              de recours et saisir le Défenseur des droits lorsque la procédure
+              correspond à votre situation.
             </p>
             <ul className="text-brand-gray list-disc space-y-2 pl-5 text-sm leading-7 sm:text-base">
               <li>

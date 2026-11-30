@@ -51,8 +51,8 @@ export default function PlanDuSitePage() {
         </Heading>
         <p className="text-brand-gray mt-5 max-w-2xl text-base leading-7">
           Accédez directement aux différentes rubriques de MAPIAP. Ce plan est
-          destiné à la navigation humaine et complète le fichier XML utilisé
-          par les moteurs de recherche.
+          destiné à la navigation humaine et complète le fichier XML utilisé par
+          les moteurs de recherche.
         </p>
 
         <nav aria-label="Rubriques du plan du site" className="mt-8 space-y-6">
@@ -72,7 +72,7 @@ export default function PlanDuSitePage() {
                 {group.links.map((item) => (
                   <li key={item.href}>
                     <Link
-                      className="border-border text-brand-navy hover:border-brand-teal-dark group flex min-h-12 items-center justify-between gap-4 rounded-lg border px-4 py-3 text-sm font-medium no-underline transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+                      className="border-border text-brand-navy hover:border-brand-teal-dark group hover:bg-surface-muted flex min-h-12 items-center justify-between gap-4 rounded-lg border px-4 py-3 text-sm font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                       href={item.href}
                     >
                       <span>{item.label}</span>
@@ -101,8 +101,8 @@ export default function PlanDuSitePage() {
             </h2>
             <p className="text-brand-gray mt-2 text-sm leading-6">
               Une version XML est également générée automatiquement pour les
-              moteurs de recherche. Elle ne contient pas les pages
-              provisoires exclues de l’indexation.
+              moteurs de recherche. Elle ne contient pas les pages provisoires
+              exclues de l’indexation.
             </p>
             <Link
               className="text-brand-teal-dark mt-3 inline-block text-sm font-semibold"

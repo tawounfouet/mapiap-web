@@ -44,9 +44,7 @@ test("human sitemap includes the current navigation and the four expertise route
   const sitemap = page.getByRole("navigation", {
     name: "Rubriques du plan du site",
   });
-  const expertiseLinks = sitemap.locator(
-    'a[href^="/expertises/"]',
-  );
+  const expertiseLinks = sitemap.locator('a[href^="/expertises/"]');
 
   await expect(expertiseLinks).toHaveCount(4);
   await expect(
@@ -73,9 +71,10 @@ test("footer links to legal pages, accessibility and the human sitemap", async (
     ["Accessibilité", "/accessibilite"],
     ["Plan du site", "/plan-du-site"],
   ] as const) {
-    await expect(
-      footer.getByRole("link", { name: label }),
-    ).toHaveAttribute("href", href);
+    await expect(footer.getByRole("link", { name: label })).toHaveAttribute(
+      "href",
+      href,
+    );
   }
 });
 
@@ -97,18 +96,19 @@ for (const pathname of [
   "/politique-de-confidentialite",
 ] as const) {
   for (const width of [320, 390, 768, 1440] as const) {
-    test(pathname + " avoids horizontal overflow at " + width + "px", async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(pathname);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    test(
+      pathname + " avoids horizontal overflow at " + width + "px",
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(pathname);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth > window.innerWidth,
-        ),
-      ).toBe(false);
-    });
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth,
+          ),
+        ).toBe(false);
+      },
+    );
   }
 }

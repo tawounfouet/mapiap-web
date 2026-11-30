@@ -16,14 +16,14 @@ Statut : implémentation en Preview, sans autorisation de production.
 
 ## Réutilisation pour MAPIAP
 
-| Digital Handicap | MAPIAP |
-| --- | --- |
-| Accessibilité | \`/accessibilite\` : état d'audit non attesté, modalités de signalement et recours |
+| Digital Handicap             | MAPIAP                                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Accessibilité                | \`/accessibilite\` : état d'audit non attesté, modalités de signalement et recours                                  |
 | Politique de confidentialité | Page existante conservée, enrichie d'un sommaire et de cartes des droits, sans affirmer Matomo ni une durée de 1 an |
-| Plan du site HTML | \`/plan-du-site\` : pages réelles, quatre expertises et pages juridiques |
-| Plan du site XML | \`src/app/sitemap.ts\` déjà présent, ajout de \`/plan-du-site\` pour la production uniquement |
-| robots.txt | \`src/app/robots.ts\` existant, généré par Next.js et servi en \`/robots.txt\` |
-| Admin / espace membre | Non repris : ces pages ne sont pas présentes dans MAPIAP |
+| Plan du site HTML            | \`/plan-du-site\` : pages réelles, quatre expertises et pages juridiques                                            |
+| Plan du site XML             | \`src/app/sitemap.ts\` déjà présent, ajout de \`/plan-du-site\` pour la production uniquement                       |
+| robots.txt                   | \`src/app/robots.ts\` existant, généré par Next.js et servi en \`/robots.txt\`                                      |
+| Admin / espace membre        | Non repris : ces pages ne sont pas présentes dans MAPIAP                                                            |
 
 ### robots.txt : règles
 
@@ -38,6 +38,7 @@ Statut : implémentation en Preview, sans autorisation de production.
 La page Digital Handicap annonce 100 % de conformité RGAA, un audit interne, une date et des outils utilisés. **Aucune de ces affirmations n'est reprise chez MAPIAP sans audit.** La page MAPIAP porte le blocage RC-014 ; il faut réaliser et documenter une évaluation RGAA adéquate pour finaliser la déclaration officielle.
 
 Référentiel :
+
 - https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/
 - https://accessibilite.numerique.gouv.fr/obligations/mentions-et-pages-obligatoires/
 - https://www.cnil.fr/fr/conformite-rgpd-information-des-personnes-et-transparence

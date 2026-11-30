@@ -8,8 +8,5 @@ export function isPublicIndexingEnabled(siteUrl: URL | undefined): boolean {
     return false;
   }
 
-  return (
-    !process.env.VERCEL_ENV ||
-    process.env.VERCEL_ENV === "production"
-  );
+  return !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 }
