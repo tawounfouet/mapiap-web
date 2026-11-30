@@ -28,3 +28,9 @@ Sur la capture de la page `/cabinet` fournie le 30 novembre 2026, les trois cart
 ## Gouvernance
 
 Cette modification reste une proposition esthétique à valider en recette. Elle ne modifie ni les formulations client, ni les droits du portrait, ni les blocages de publication R1. Ne pas fusionner `main` ni promouvoir un domaine de production automatiquement.
+
+## Preuves techniques
+
+- Workflow temporaire de formatage et de régénération des captures : https://github.com/tawounfouet/mapiap-web/actions/runs/46386432693 (SUCCESS).
+- Les deux captures `cabinet-mobile-390.png` et `cabinet-desktop-1440.png` ont été reconstruites après modification des cartes dans le même environnement Chromium Linux que la CI.
+- Qualification officielle du commit final : à consigner après le passage des tests.
