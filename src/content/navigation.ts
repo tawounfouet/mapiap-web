@@ -32,4 +32,12 @@ export const legalNavigation = [
     label: "Politique de confidentialité",
     href: "/politique-de-confidentialite",
   },
+  {
+    label: "Accessibilité",
+    href: "/accessibilite",
+  },
+  {
+    label: "Plan du site",
+    href: "/plan-du-site",
+  },
 ] as const satisfies readonly NavigationItem[];
