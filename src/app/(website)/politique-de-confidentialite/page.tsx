@@ -66,19 +66,23 @@ export default function PolitiqueConfidentialitePage() {
             Document préparatoire - validation du cabinet en attente
           </p>
           <p className="text-brand-gray mt-2">
-            Cette version décrit le fonctionnement technique connu du site.
-            Le canal de réception en production, les durées de conservation,
-            les sous-traitants, les éventuels transferts et la base juridique
+            Cette version décrit le fonctionnement technique connu du site. Le
+            canal de réception en production, les durées de conservation, les
+            sous-traitants, les éventuels transferts et la base juridique
             définitive doivent encore être confirmés avant publication.
           </p>
         </div>
 
         <div className="border-border mt-7 space-y-9 rounded-2xl border bg-white p-5 sm:p-8 lg:p-10">
-          <PrivacyTopic id="privacy-controller" title="1. Responsable du traitement">
+          <PrivacyTopic
+            id="privacy-controller"
+            title="1. Responsable du traitement"
+          >
             <p>
               Les données recueillies pour les demandes adressées au cabinet
-              relèvent de <strong className="text-brand-navy">{siteConfig.name}</strong>,
-              { " " }{legal.legalForm}, dont le siège est situé au{" "}
+              relèvent de{" "}
+              <strong className="text-brand-navy">{siteConfig.name}</strong>,{" "}
+              {legal.legalForm}, dont le siège est situé au{" "}
               {legal.registeredOffice}.
             </p>
             <p>
@@ -94,71 +98,95 @@ export default function PolitiqueConfidentialitePage() {
               Le <Link href="/contact">formulaire de contact</Link> demande :
             </p>
             <ul className="list-disc space-y-2 pl-5">
-              <li>Le nom complet et l’adresse email (obligatoires pour traiter et répondre à la demande).</li>
-              <li>Le contenu de la demande (obligatoire, 20 caractères minimum).</li>
-              <li>Le nom de l’organisation et le numéro de téléphone (facultatifs).</li>
-              <li>La confirmation de prise en compte de l’usage des données pour répondre à la demande.</li>
+              <li>
+                Le nom complet et l’adresse email (obligatoires pour traiter et
+                répondre à la demande).
+              </li>
+              <li>
+                Le contenu de la demande (obligatoire, 20 caractères minimum).
+              </li>
+              <li>
+                Le nom de l’organisation et le numéro de téléphone
+                (facultatifs).
+              </li>
+              <li>
+                La confirmation de prise en compte de l’usage des données pour
+                répondre à la demande.
+              </li>
             </ul>
             <p>
               Sans les champs obligatoires, la demande ne peut pas être traitée
-              par le formulaire. Nous vous recommandons de ne communiquer ni
-              mot de passe, ni donnée sensible, ni pièce confidentielle lors
-              du premier contact.
+              par le formulaire. Nous vous recommandons de ne communiquer ni mot
+              de passe, ni donnée sensible, ni pièce confidentielle lors du
+              premier contact.
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-purpose" title="3. Finalité et base juridique">
+          <PrivacyTopic
+            id="privacy-purpose"
+            title="3. Finalité et base juridique"
+          >
             <p>
               Les informations de contact sont destinées à examiner votre
-              demande professionnelle, à vous répondre et, selon son objet,
-              à préparer un premier échange relatif aux prestations du cabinet.
-              Le code actuel du formulaire ne prévoit pas d’inscription
-              automatique à une newsletter ou de prospection publicitaire.
+              demande professionnelle, à vous répondre et, selon son objet, à
+              préparer un premier échange relatif aux prestations du cabinet. Le
+              code actuel du formulaire ne prévoit pas d’inscription automatique
+              à une newsletter ou de prospection publicitaire.
             </p>
             <p>
-              <strong className="text-brand-navy">Base juridique à confirmer :</strong>{" "}
-              les mesures précontractuelles prises à votre demande peuvent
-              être pertinentes lorsqu’un échange vise une prestation.
-              L’intérêt légitime de répondre à une sollicitation
-              professionnelle peut s’appliquer dans d’autres cas. Le
-              fondement retenu, par finalité, doit être validé avant
-              publication officielle.
+              <strong className="text-brand-navy">
+                Base juridique à confirmer :
+              </strong>{" "}
+              les mesures précontractuelles prises à votre demande peuvent être
+              pertinentes lorsqu’un échange vise une prestation. L’intérêt
+              légitime de répondre à une sollicitation professionnelle peut
+              s’appliquer dans d’autres cas. Le fondement retenu, par finalité,
+              doit être validé avant publication officielle.
             </p>
             <p>
               La case obligatoire du formulaire confirme l’utilisation des
-              informations pour la réponse ; elle ne vaut pas acceptation
-              d’une prospection distincte ni du suivi statistique facultatif.
+              informations pour la réponse ; elle ne vaut pas acceptation d’une
+              prospection distincte ni du suivi statistique facultatif.
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-recipients" title="4. Destinataires et fonctionnement de l’envoi">
+          <PrivacyTopic
+            id="privacy-recipients"
+            title="4. Destinataires et fonctionnement de l’envoi"
+          >
             <p>
               Lorsqu’un service de réception est configuré, le formulaire
-              transmet au serveur de réception les champs validés (nom,
-              email, organisation et téléphone si renseignés, message, date
-              d’envoi). Le formulaire ne crée pas directement de fichier
-              client ni de base de données de contacts dans le code examiné.
+              transmet au serveur de réception les champs validés (nom, email,
+              organisation et téléphone si renseignés, message, date d’envoi).
+              Le formulaire ne crée pas directement de fichier client ni de base
+              de données de contacts dans le code examiné.
             </p>
             <p>
-              Le service destinataire, les personnes habilitées à consulter
-              les demandes et les éventuels prestataires techniques devront
-              être confirmés. Tant que le transport du formulaire n’est pas
+              Le service destinataire, les personnes habilitées à consulter les
+              demandes et les éventuels prestataires techniques devront être
+              confirmés. Tant que le transport du formulaire n’est pas
               configuré, l’interface indique que la demande n’a pas été
               transmise.
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-retention" title="5. Durées de conservation">
+          <PrivacyTopic
+            id="privacy-retention"
+            title="5. Durées de conservation"
+          >
             <p>
-              La durée de conservation des messages et des informations
-              reçues n’a pas encore été arrêtée par MAPIAP. Elle devra
-              être déterminée en fonction de la finalité du contact, du
-              suivi commercial éventuel et des obligations applicables.
-              Aucune durée fixe n’est présentée ici comme acquise.
+              La durée de conservation des messages et des informations reçues
+              n’a pas encore été arrêtée par MAPIAP. Elle devra être déterminée
+              en fonction de la finalité du contact, du suivi commercial
+              éventuel et des obligations applicables. Aucune durée fixe n’est
+              présentée ici comme acquise.
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-analytics" title="6. Mesure d’audience et traceurs">
+          <PrivacyTopic
+            id="privacy-analytics"
+            title="6. Mesure d’audience et traceurs"
+          >
             <p>
               Par défaut, la mesure d’audience développée pour le site est
               désactivée. Si MAPIAP choisit d’activer ce dispositif, il
@@ -166,57 +194,60 @@ export default function PolitiqueConfidentialitePage() {
               avant l’envoi des événements statistiques.
             </p>
             <p>
-              Après acceptation, le dispositif prévu peut transmettre les
-              pages consultées, des horodatages et des mesures techniques de
-              performance (« Web Vitals »), sans reprendre les champs
-              renseignés dans le formulaire de contact. Le choix est conservé
-              dans le stockage local du navigateur sous la clé{" "}
-              <code className="break-all text-xs">
+              Après acceptation, le dispositif prévu peut transmettre les pages
+              consultées, des horodatages et des mesures techniques de
+              performance (« Web Vitals »), sans reprendre les champs renseignés
+              dans le formulaire de contact. Le choix est conservé dans le
+              stockage local du navigateur sous la clé{" "}
+              <code className="text-xs break-all">
                 mapiap.analytics-consent.v1
-              </code>.
-              Il peut être modifié depuis les préférences de mesure d’audience
+              </code>
+              . Il peut être modifié depuis les préférences de mesure d’audience
               du pied de page lorsque ce module est activé.
             </p>
             <p>
               Les outils de mesure d’audience, leur destinataire et leurs
-              éventuelles durées de conservation restent à confirmer pour
-              le fonctionnement final. Les traceurs non nécessaires,
-              s’ils sont ajoutés, devront respecter les règles applicables
-              de consentement préalable.
+              éventuelles durées de conservation restent à confirmer pour le
+              fonctionnement final. Les traceurs non nécessaires, s’ils sont
+              ajoutés, devront respecter les règles applicables de consentement
+              préalable.
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-hosting" title="7. Hébergement, sécurité et transferts">
+          <PrivacyTopic
+            id="privacy-hosting"
+            title="7. Hébergement, sécurité et transferts"
+          >
             <p>
               Le site utilise actuellement des déploiements de prévisualisation
               sur Vercel. L’identité de l’hébergeur contractuel en production,
-              les sous-traitants, l’emplacement de stockage des données et
-              les transferts éventuels hors de l’Espace économique européen
-              doivent être vérifiés avant publication.
+              les sous-traitants, l’emplacement de stockage des données et les
+              transferts éventuels hors de l’Espace économique européen doivent
+              être vérifiés avant publication.
             </p>
             <p>
               L’application valide les données saisies côté serveur et prévoit
               une transmission chiffrée HTTPS vers le service de réception
-              configuré. Ces mesures n’exonèrent pas le cabinet de contrôler
-              la sécurité réelle des services et des accès en production.
+              configuré. Ces mesures n’exonèrent pas le cabinet de contrôler la
+              sécurité réelle des services et des accès en production.
             </p>
           </PrivacyTopic>
 
           <PrivacyTopic id="privacy-rights" title="8. Vos droits">
             <p>
               Sous les conditions prévues par le RGPD, vous pouvez demander
-              l’accès à vos données, leur rectification, leur effacement,
-              la limitation de leur traitement, ainsi que vous opposer à
-              certains traitements. La portabilité peut s’appliquer dans
-              les cas prévus par les textes.
+              l’accès à vos données, leur rectification, leur effacement, la
+              limitation de leur traitement, ainsi que vous opposer à certains
+              traitements. La portabilité peut s’appliquer dans les cas prévus
+              par les textes.
             </p>
             <p>
               En attendant la validation d’un contact électronique dédié,
               adressez votre demande par courrier à{" "}
               <strong className="text-brand-navy">
                 {siteConfig.name}, {legal.registeredOffice}
-              </strong>.
-              La possibilité d’exercer ces droits par voie électronique sera
+              </strong>
+              . La possibilité d’exercer ces droits par voie électronique sera
               précisée dans la version définitive.
             </p>
             <p>
@@ -227,22 +258,26 @@ export default function PolitiqueConfidentialitePage() {
                 href="https://www.cnil.fr/fr/adresser-une-plainte"
               >
                 Commission nationale de l’informatique et des libertés (CNIL)
-              </a>.
+              </a>
+              .
             </p>
           </PrivacyTopic>
 
-          <PrivacyTopic id="privacy-updates" title="9. Évolutions de cette politique">
+          <PrivacyTopic
+            id="privacy-updates"
+            title="9. Évolutions de cette politique"
+          >
             <p>
               Cette politique sera adaptée après validation des prestataires,
-              des durées et des responsabilités de traitement, puis mise à
-              jour en cas de changement matériel du fonctionnement du site.
+              des durées et des responsabilités de traitement, puis mise à jour
+              en cas de changement matériel du fonctionnement du site.
             </p>
           </PrivacyTopic>
         </div>
 
         <p className="text-brand-gray mt-6 text-xs leading-6">
-          Version de travail du 30 novembre 2026. Contrôle de publication
-          RC-013 non clôturé.
+          Version de travail du 30 novembre 2026. Contrôle de publication RC-013
+          non clôturé.
         </p>
       </Container>
     </Section>

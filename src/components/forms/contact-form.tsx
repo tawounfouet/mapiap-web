@@ -120,7 +120,10 @@ export function ContactForm() {
             required
             type="text"
           />
-          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="fullName-help">
+          <p
+            className="text-brand-gray mt-1.5 text-xs leading-5"
+            id="fullName-help"
+          >
             Indiquez le prénom et le nom de la personne à contacter.
           </p>
           <FieldError id="fullName-error" message={fullNameError} />
@@ -142,7 +145,10 @@ export function ContactForm() {
             required
             type="email"
           />
-          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="email-help">
+          <p
+            className="text-brand-gray mt-1.5 text-xs leading-5"
+            id="email-help"
+          >
             Cette adresse servira à vous répondre.
           </p>
           <FieldError id="email-error" message={emailError} />
@@ -158,9 +164,7 @@ export function ContactForm() {
             Organisation
           </label>
           <input
-            aria-describedby={
-              `organization-help${organizationError ? " organization-error" : ""}`
-            }
+            aria-describedby={`organization-help${organizationError ? " organization-error" : ""}`}
             aria-invalid={Boolean(organizationError)}
             autoComplete="organization"
             className={inputClassName}
@@ -169,7 +173,10 @@ export function ContactForm() {
             placeholder="Ex. : Société ABC (facultatif)"
             type="text"
           />
-          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="organization-help">
+          <p
+            className="text-brand-gray mt-1.5 text-xs leading-5"
+            id="organization-help"
+          >
             Facultatif. Nom de l’entreprise ou de la structure concernée.
           </p>
           <FieldError id="organization-error" message={organizationError} />
@@ -189,7 +196,10 @@ export function ContactForm() {
             placeholder="Ex. : +33 6 00 00 00 00"
             type="tel"
           />
-          <p className="text-brand-gray mt-1.5 text-xs leading-5" id="phone-help">
+          <p
+            className="text-brand-gray mt-1.5 text-xs leading-5"
+            id="phone-help"
+          >
             Facultatif. Avec l’indicatif pays si vous êtes hors de France.
           </p>
           <FieldError id="phone-error" message={phoneError} />
@@ -210,7 +220,10 @@ export function ContactForm() {
           placeholder="Ex. : Nous souhaitons être accompagnés pour la consolidation des comptes de notre groupe…"
           required
         />
-        <p className="text-brand-gray mt-1.5 text-xs leading-5" id="message-help">
+        <p
+          className="text-brand-gray mt-1.5 text-xs leading-5"
+          id="message-help"
+        >
           20 caractères minimum. Présentez le contexte et l’objectif, sans
           transmettre de documents sensibles.
         </p>
@@ -261,7 +274,8 @@ export function ContactForm() {
           href="/politique-de-confidentialite"
         >
           politique de confidentialité
-        </Link>.
+        </Link>
+        .
       </p>
 
       <SubmitButton />

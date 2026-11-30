@@ -22,9 +22,14 @@ test("legal notices retain registered company data and disclose missing items", 
   }
 
   await expect(page.getByText("131 611 022", { exact: true })).toBeVisible();
-  await expect(page.getByText("SARL à associé unique", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("SARL à associé unique", { exact: true }),
+  ).toBeVisible();
   await expect(page.locator('[data-release-blocker="RC-012"]')).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
 });
 
 test("privacy draft provides complete disclosure sections with release gate", async ({
@@ -33,7 +38,10 @@ test("privacy draft provides complete disclosure sections with release gate", as
   await page.goto("/politique-de-confidentialite");
 
   await expect(
-    page.getByRole("heading", { name: "Politique de confidentialité", level: 1 }),
+    page.getByRole("heading", {
+      name: "Politique de confidentialité",
+      level: 1,
+    }),
   ).toBeVisible();
 
   for (const heading of [
@@ -51,15 +59,22 @@ test("privacy draft provides complete disclosure sections with release gate", as
   }
 
   await expect(page.locator('[data-release-blocker="RC-013"]')).toBeVisible();
-  await expect(page.getByText("La durée de conservation des messages", { exact: false })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Commission nationale/ })).toHaveAttribute(
-    "href",
-    "https://www.cnil.fr/fr/adresser-une-plainte",
+  await expect(
+    page.getByText("La durée de conservation des messages", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Commission nationale/ }),
+  ).toHaveAttribute("href", "https://www.cnil.fr/fr/adresser-une-plainte");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 
-for (const route of ["/mentions-legales", "/politique-de-confidentialite"] as const) {
+for (const route of [
+  "/mentions-legales",
+  "/politique-de-confidentialite",
+] as const) {
   for (const width of [320, 390, 768, 1440] as const) {
     test(`${route} avoids overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

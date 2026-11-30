@@ -9,7 +9,8 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Éditeur du site, publication, hébergement et informations professionnelles de MAPIAP Audit & Conseils.",
+  description:
+    "Éditeur du site, publication, hébergement et informations professionnelles de MAPIAP Audit & Conseils.",
   robots: {
     index: false,
     follow: false,
@@ -80,9 +81,9 @@ export default function MentionsLegalesPage() {
           </p>
           <p className="text-brand-gray mt-2">
             Les renseignements d’entreprise ci-dessous proviennent du
-            référentiel RCS/RNE utilisé pour MAPIAP (25 octobre 2026).
-            Certaines mentions obligatoires doivent encore être confirmées
-            avant publication officielle.
+            référentiel RCS/RNE utilisé pour MAPIAP (25 octobre 2026). Certaines
+            mentions obligatoires doivent encore être confirmées avant
+            publication officielle.
           </p>
         </div>
 
@@ -91,7 +92,7 @@ export default function MentionsLegalesPage() {
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[minmax(9rem,12rem)_minmax(0,1fr)]">
               {editorDetails.map(([label, value]) => (
                 <div
-                  className="grid gap-1 border-b border-border/70 pb-3 last:border-0 last:pb-0 sm:col-span-2 sm:grid-cols-subgrid"
+                  className="border-border/70 grid gap-1 border-b pb-3 last:border-0 last:pb-0 sm:col-span-2 sm:grid-cols-subgrid"
                   key={label}
                 >
                   <dt className="text-brand-navy font-semibold">{label}</dt>
@@ -107,18 +108,20 @@ export default function MentionsLegalesPage() {
               {legal.manager}.
             </p>
             <p>
-              <strong className="text-brand-navy">Directeur de la publication :</strong>{" "}
-              identité et désignation à confirmer par le cabinet. La qualité
-              de gérant ne vaut pas, à elle seule, validation éditoriale de
-              cette mention.
+              <strong className="text-brand-navy">
+                Directeur de la publication :
+              </strong>{" "}
+              identité et désignation à confirmer par le cabinet. La qualité de
+              gérant ne vaut pas, à elle seule, validation éditoriale de cette
+              mention.
             </p>
           </LegalTopic>
 
           <LegalTopic id="legal-contact" title="3. Contact de l’éditeur">
             <p>
               Les coordonnées professionnelles publiques (adresse électronique
-              et téléphone de contact) restent à confirmer par MAPIAP. Elles
-              ne sont pas remplacées par les coordonnées personnelles de son
+              et téléphone de contact) restent à confirmer par MAPIAP. Elles ne
+              sont pas remplacées par les coordonnées personnelles de son
               dirigeant.
             </p>
             <p>
@@ -130,9 +133,9 @@ export default function MentionsLegalesPage() {
 
           <LegalTopic id="legal-hosting" title="4. Hébergement">
             <p>
-              Les prévisualisations du site MAPIAP sont actuellement
-              déployées via Vercel. Cela ne constitue pas encore la validation
-              de l’hébergement du site public définitif.
+              Les prévisualisations du site MAPIAP sont actuellement déployées
+              via Vercel. Cela ne constitue pas encore la validation de
+              l’hébergement du site public définitif.
             </p>
             <p>
               <strong className="text-brand-navy">
@@ -149,57 +152,73 @@ export default function MentionsLegalesPage() {
             title="5. Activité réglementée et informations professionnelles"
           >
             <p>
-              L’activité déclarée de la société est l’exercice de la
-              profession d’expert-comptable. Les mentions propres à l’exercice
-              d’une profession réglementée doivent être vérifiées sur
-              justificatifs avant la publication définitive.
+              L’activité déclarée de la société est l’exercice de la profession
+              d’expert-comptable. Les mentions propres à l’exercice d’une
+              profession réglementée doivent être vérifiées sur justificatifs
+              avant la publication définitive.
             </p>
             <ul className="list-disc space-y-2 pl-5">
-              <li>Confirmation des titres professionnels effectivement détenus et utilisés.</li>
-              <li>Inscription et références au tableau de l’Ordre compétent.</li>
-              <li>État dans lequel le titre a été octroyé et règles professionnelles applicables.</li>
-              <li>Mentions propres au commissariat aux comptes, uniquement si cette activité est confirmée et exercée dans le périmètre concerné.</li>
-              <li>Informations relatives aux assurances professionnelles, si elles doivent être publiées.</li>
+              <li>
+                Confirmation des titres professionnels effectivement détenus et
+                utilisés.
+              </li>
+              <li>
+                Inscription et références au tableau de l’Ordre compétent.
+              </li>
+              <li>
+                État dans lequel le titre a été octroyé et règles
+                professionnelles applicables.
+              </li>
+              <li>
+                Mentions propres au commissariat aux comptes, uniquement si
+                cette activité est confirmée et exercée dans le périmètre
+                concerné.
+              </li>
+              <li>
+                Informations relatives aux assurances professionnelles, si elles
+                doivent être publiées.
+              </li>
             </ul>
           </LegalTopic>
 
           <LegalTopic id="legal-ip" title="6. Propriété intellectuelle">
             <p>
               Les textes, signes distinctifs, créations graphiques et
-              photographies présentés sur ce site peuvent être protégés par
-              des droits de propriété intellectuelle. Leur réutilisation
-              demeure soumise aux droits des titulaires concernés.
+              photographies présentés sur ce site peuvent être protégés par des
+              droits de propriété intellectuelle. Leur réutilisation demeure
+              soumise aux droits des titulaires concernés.
             </p>
             <p>
-              Les autorisations de publication du portrait professionnel et
-              les crédits des photographies et illustrations tierces sont
-              en cours de vérification avant la mise en ligne officielle.
+              Les autorisations de publication du portrait professionnel et les
+              crédits des photographies et illustrations tierces sont en cours
+              de vérification avant la mise en ligne officielle.
             </p>
           </LegalTopic>
 
           <LegalTopic id="legal-links" title="7. Liens vers des sites tiers">
             <p>
-              Certains contenus peuvent renvoyer vers des sites externes.
-              Leurs éditeurs sont responsables de leurs propres contenus et
-              conditions de consultation.
+              Certains contenus peuvent renvoyer vers des sites externes. Leurs
+              éditeurs sont responsables de leurs propres contenus et conditions
+              de consultation.
             </p>
           </LegalTopic>
 
           <LegalTopic id="legal-privacy" title="8. Protection des données">
             <p>
-              Les informations relatives au traitement des demandes de
-              contact, à vos droits et aux éventuels outils de mesure
-              d’audience figurent dans notre{" "}
+              Les informations relatives au traitement des demandes de contact,
+              à vos droits et aux éventuels outils de mesure d’audience figurent
+              dans notre{" "}
               <Link href="/politique-de-confidentialite">
                 politique de confidentialité
-              </Link>.
+              </Link>
+              .
             </p>
           </LegalTopic>
         </div>
 
         <p className="text-brand-gray mt-6 text-xs leading-6">
-          Texte préparatoire du 30 novembre 2026. La validation des
-          informations manquantes relève du contrôle RC-012 avant publication.
+          Texte préparatoire du 30 novembre 2026. La validation des informations
+          manquantes relève du contrôle RC-012 avant publication.
         </p>
       </Container>
     </Section>
