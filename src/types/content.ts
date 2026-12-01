@@ -201,6 +201,7 @@ export interface CabinetPillarsContent {
 export interface CabinetFounderContent {
   eyebrow?: string;
   person: PersonSummary;
+  action?: CallToAction;
 }
 
 export interface CabinetContent {

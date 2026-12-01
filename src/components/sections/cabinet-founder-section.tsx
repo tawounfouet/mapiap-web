@@ -1,7 +1,9 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Link } from "@/components/ui/link";
 import type { CabinetFounderContent } from "@/types/content";
 
 export interface CabinetFounderSectionProps {
@@ -60,6 +62,16 @@ export function CabinetFounderSection({ content }: CabinetFounderSectionProps) {
               <p className="text-brand-gray mt-3 max-w-2xl text-sm leading-6 lg:text-base lg:leading-7">
                 {content.person.shortBio}
               </p>
+            ) : null}
+            {content.action ? (
+              <Link
+                className="text-brand-teal-dark mt-5 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4"
+                href={content.action.href}
+                variant="standalone"
+              >
+                {content.action.label}
+                <ArrowRight aria-hidden="true" size={16} />
+              </Link>
             ) : null}
           </div>
         </div>
