@@ -6,6 +6,7 @@ import { AnalyticsConsentBanner } from "@/components/analytics/analytics-consent
 import { AnalyticsRuntime } from "@/components/analytics/analytics-runtime";
 import { getAnalyticsMode } from "@/config/analytics";
 import { siteConfig } from "@/config/site";
+import { isPublicIndexingEnabled } from "@/lib/seo/indexing";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
 import "./globals.css";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     ],
     apple: "/favicon/apple-touch-icon.png",
   },
-  robots: siteUrl
+  robots: isPublicIndexingEnabled(siteUrl)
     ? {
         index: true,
         follow: true,

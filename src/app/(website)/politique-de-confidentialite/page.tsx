@@ -41,6 +41,18 @@ function PrivacyTopic({
   );
 }
 
+const privacySections = [
+  { id: "privacy-controller", label: "Responsable du traitement" },
+  { id: "privacy-data", label: "Données recueillies" },
+  { id: "privacy-purpose", label: "Finalités et base juridique" },
+  { id: "privacy-recipients", label: "Destinataires" },
+  { id: "privacy-retention", label: "Conservation" },
+  { id: "privacy-analytics", label: "Audience et traceurs" },
+  { id: "privacy-hosting", label: "Hébergement et sécurité" },
+  { id: "privacy-rights", label: "Vos droits" },
+  { id: "privacy-updates", label: "Évolutions" },
+] as const;
+
 export default function PolitiqueConfidentialitePage() {
   const { legal } = siteConfig;
 
@@ -57,6 +69,27 @@ export default function PolitiqueConfidentialitePage() {
           Cette page explique quelles données le site MAPIAP peut recueillir,
           pourquoi elles sont utiles et comment vous pouvez exercer vos droits.
         </p>
+
+        <nav
+          aria-label="Sommaire de la politique de confidentialité"
+          className="border-border mt-7 rounded-xl border bg-white p-5 sm:p-6"
+        >
+          <h2 className="text-brand-navy text-lg font-bold">
+            Dans cette politique
+          </h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {privacySections.map((section) => (
+              <li key={section.id}>
+                <a
+                  className="text-brand-teal-dark text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  href={"#" + section.id}
+                >
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div
           className="border-border mt-7 rounded-xl border bg-white p-5 text-sm leading-6"
@@ -262,6 +295,43 @@ export default function PolitiqueConfidentialitePage() {
               .
             </p>
           </PrivacyTopic>
+
+          <div
+            aria-label="Principaux droits des personnes"
+            className="grid gap-3 sm:grid-cols-2"
+          >
+            {[
+              {
+                title: "Droit d’accès",
+                detail:
+                  "Savoir quelles données personnelles sont traitées et en obtenir une copie dans les conditions prévues.",
+              },
+              {
+                title: "Droit de rectification",
+                detail: "Faire corriger une donnée inexacte ou incomplète.",
+              },
+              {
+                title: "Droit à l’effacement",
+                detail:
+                  "Demander la suppression de données lorsque les conditions légales sont réunies.",
+              },
+              {
+                title: "Droit d’opposition",
+                detail:
+                  "S’opposer à certains traitements, sous réserve des exceptions applicables.",
+              },
+            ].map(({ title, detail }) => (
+              <div
+                className="border-border rounded-xl border bg-white p-4"
+                key={title}
+              >
+                <h3 className="text-brand-navy text-sm font-bold">{title}</h3>
+                <p className="text-brand-gray mt-2 text-sm leading-6">
+                  {detail}
+                </p>
+              </div>
+            ))}
+          </div>
 
           <PrivacyTopic
             id="privacy-updates"
