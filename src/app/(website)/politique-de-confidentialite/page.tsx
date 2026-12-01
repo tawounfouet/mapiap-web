@@ -221,22 +221,28 @@ export default function PolitiqueConfidentialitePage() {
             title="6. Mesure d’audience et traceurs"
           >
             <p>
-              Par défaut, la mesure d’audience développée pour le site est
-              désactivée. Si MAPIAP choisit d’activer ce dispositif, il
-              fonctionne avec un choix explicite « Accepter » ou « Refuser »
-              avant l’envoi des événements statistiques.
+              Par défaut, la mesure d’audience facultative est désactivée. Elle
+              ne peut être activée qu’après validation de sa finalité, du
+              destinataire et de sa configuration par le cabinet. Si ce
+              dispositif est autorisé, un bandeau permet de choisir « Tout
+              refuser », « Tout accepter » ou « Personnaliser mes choix » avant
+              toute collecte facultative.
             </p>
             <p>
               Après acceptation, le dispositif prévu peut transmettre les pages
               consultées, des horodatages et des mesures techniques de
               performance (« Web Vitals »), sans reprendre les champs renseignés
-              dans le formulaire de contact. Le choix est conservé dans le
-              stockage local du navigateur sous la clé{" "}
+              dans le formulaire de contact. Le choix, son horodatage, sa
+              version et sa date d’expiration sont conservés dans le stockage
+              local du navigateur pendant six mois, sous la clé{" "}
               <code className="text-xs break-all">
-                mapiap.analytics-consent.v1
+                mapiap.analytics-consent.v2
               </code>
-              . Il peut être modifié depuis les préférences de mesure d’audience
-              du pied de page lorsque ce module est activé.
+              . Aucun choix ancien ou expiré ne vaut consentement. Lorsque le
+              dispositif est activé, vous pouvez refuser, accepter ou retirer
+              votre accord à tout moment par le lien « Gérer les cookies »
+              présent en pied de page. Ce stockage local ne constitue pas, à lui
+              seul, un registre central de preuve du consentement.
             </p>
             <p>
               Les outils de mesure d’audience, leur destinataire et leurs

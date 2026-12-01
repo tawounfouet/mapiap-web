@@ -21,7 +21,7 @@ export function AnalyticsPreferencesButton({
       size="sm"
       variant="tertiary"
     >
-      Gérer les préférences
+      Gérer les cookies
     </Button>
   );
 }

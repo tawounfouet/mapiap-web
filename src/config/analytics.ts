@@ -33,3 +33,12 @@ export function getAnalyticsWebhookUrl(): URL | undefined {
 
   return parsedUrl;
 }
+
+/** No banner, browser tracking or webhook delivery before explicit rollout approval. */
+export function isAnalyticsCollectionEnabled(): boolean {
+  return (
+    getAnalyticsMode() === "consent" &&
+    process.env.ANALYTICS_RELEASE_APPROVED === "true" &&
+    Boolean(getAnalyticsWebhookUrl())
+  );
+}

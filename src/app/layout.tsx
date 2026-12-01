@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { AnalyticsConsentBanner } from "@/components/analytics/analytics-consent";
 import { AnalyticsRuntime } from "@/components/analytics/analytics-runtime";
-import { getAnalyticsMode } from "@/config/analytics";
+import { isAnalyticsCollectionEnabled } from "@/config/analytics";
 import { siteConfig } from "@/config/site";
 import { isPublicIndexingEnabled } from "@/lib/seo/indexing";
 import { getSiteUrl } from "@/lib/seo/site-url";
@@ -19,7 +19,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const siteUrl = getSiteUrl();
 const defaultDescription = "Site officiel de MAPIAP Audit & Conseils.";
-const analyticsEnabled = getAnalyticsMode() === "consent";
+const analyticsEnabled = isAnalyticsCollectionEnabled();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,

@@ -5,9 +5,8 @@ import { useReportWebVitals } from "next/web-vitals";
 import { useCallback, useEffect } from "react";
 
 import {
-  ANALYTICS_CONSENT_CHANGED_EVENT,
   hasAnalyticsConsent,
-  type AnalyticsConsent,
+  subscribeAnalyticsConsent,
 } from "@/features/analytics/client/consent";
 import { sendAnalyticsEvent } from "@/features/analytics/client/send-analytics-event";
 
@@ -53,6 +52,8 @@ export function AnalyticsRuntime({ enabled }: AnalyticsRuntimeProps) {
       return;
     }
 
+    let previouslyAllowed = hasAnalyticsConsent();
+
     function trackPageView() {
       if (!hasAnalyticsConsent()) {
         return;
@@ -65,27 +66,19 @@ export function AnalyticsRuntime({ enabled }: AnalyticsRuntimeProps) {
       });
     }
 
-    trackPageView();
-
-    function handleConsentChange(event: Event) {
-      const consent = (event as CustomEvent<AnalyticsConsent>).detail;
-
-      if (consent === "accepted") {
-        trackPageView();
-      }
+    if (previouslyAllowed) {
+      trackPageView();
     }
 
-    window.addEventListener(
-      ANALYTICS_CONSENT_CHANGED_EVENT,
-      handleConsentChange,
-    );
-
-    return () => {
-      window.removeEventListener(
-        ANALYTICS_CONSENT_CHANGED_EVENT,
-        handleConsentChange,
-      );
-    };
+    // Same-tab, other-tab and focus changes all use the current valid receipt.
+    // The change from declined/absent to accepted triggers a single page view.
+    return subscribeAnalyticsConsent(() => {
+      const allowedNow = hasAnalyticsConsent();
+      if (allowedNow && !previouslyAllowed) {
+        trackPageView();
+      }
+      previouslyAllowed = allowedNow;
+    });
   }, [enabled, pathname]);
 
   return null;

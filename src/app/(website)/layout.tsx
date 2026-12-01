@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
-import { getAnalyticsMode } from "@/config/analytics";
+import { isAnalyticsCollectionEnabled } from "@/config/analytics";
 import { mainNavigation } from "@/content/navigation";
 
 export default function WebsiteLayout({
@@ -11,7 +11,7 @@ export default function WebsiteLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const analyticsEnabled = getAnalyticsMode() === "consent";
+  const analyticsEnabled = isAnalyticsCollectionEnabled();
 
   return (
     <>
