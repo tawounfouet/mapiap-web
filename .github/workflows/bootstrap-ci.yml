@@ -36,13 +36,6 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: B04 temporary dependency lockfile capture
-        run: |
-          pnpm install --lockfile-only --no-frozen-lockfile
-          echo "B04_LOCKFILE_BEGIN"
-          base64 -w 256 pnpm-lock.yaml
-          echo "B04_LOCKFILE_END"
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
