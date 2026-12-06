@@ -25,7 +25,10 @@ export const CONTACT_PRIORITY_LABELS: Record<ContactPriority, string> = {
   high: "Haute",
 };
 
-export const CONTACT_TRANSITIONS: Record<ContactStatus, readonly ContactStatus[]> = {
+export const CONTACT_TRANSITIONS: Record<
+  ContactStatus,
+  readonly ContactStatus[]
+> = {
   new: ["to_review", "in_progress", "archived"],
   to_review: ["in_progress", "archived"],
   in_progress: ["to_review", "resolved", "archived"],
@@ -34,14 +37,22 @@ export const CONTACT_TRANSITIONS: Record<ContactStatus, readonly ContactStatus[]
 };
 
 export function isContactStatus(value: unknown): value is ContactStatus {
-  return typeof value === "string" && CONTACT_STATUSES.some((item) => item === value);
+  return (
+    typeof value === "string" && CONTACT_STATUSES.some((item) => item === value)
+  );
 }
 
 export function isContactPriority(value: unknown): value is ContactPriority {
-  return typeof value === "string" && CONTACT_PRIORITIES.some((item) => item === value);
+  return (
+    typeof value === "string" &&
+    CONTACT_PRIORITIES.some((item) => item === value)
+  );
 }
 
-export function canTransitionContact(from: ContactStatus, to: ContactStatus): boolean {
+export function canTransitionContact(
+  from: ContactStatus,
+  to: ContactStatus,
+): boolean {
   return from === to || CONTACT_TRANSITIONS[from].includes(to);
 }
 
@@ -50,6 +61,7 @@ export function normalizedMessageSearch(value: unknown): string {
 }
 
 export function normalizedMessagePage(value: unknown): number {
-  const page = typeof value === "string" && /^\d+$/.test(value) ? Number(value) : 1;
+  const page =
+    typeof value === "string" && /^\d+$/.test(value) ? Number(value) : 1;
   return Number.isSafeInteger(page) && page >= 1 && page <= 10000 ? page : 1;
 }

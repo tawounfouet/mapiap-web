@@ -3,7 +3,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { getAdminAccess } from "@/lib/auth/authorization";
-import { hasAdminPermission, type AdminPermission } from "@/lib/auth/permissions";
+import {
+  hasAdminPermission,
+  type AdminPermission,
+} from "@/lib/auth/permissions";
 
 export const metadata: Metadata = {
   title: "Tableau de bord - Administration MAPIAP",
@@ -19,13 +22,15 @@ const modules: readonly {
 }[] = [
   {
     label: "Actualités",
-    description: "Articles, brouillons, prévisualisation et circuit de validation.",
+    description:
+      "Articles, brouillons, prévisualisation et circuit de validation.",
     href: "/admin/actualites",
     permission: "articles.read",
   },
   {
     label: "Messages",
-    description: "Toutes les demandes du site, priorités et suivi des traitements.",
+    description:
+      "Toutes les demandes du site, priorités et suivi des traitements.",
     href: "/admin/messages",
     permission: "contacts.read",
   },

@@ -37,9 +37,14 @@ export interface MessageWorkflowInput {
 
 type ManageResult =
   | { ok: true }
-  | { ok: false; code: "INVALID_INPUT" | "ACCESS_DENIED" | "UNAVAILABLE" | "CONFLICT" };
+  | {
+      ok: false;
+      code: "INVALID_INPUT" | "ACCESS_DENIED" | "UNAVAILABLE" | "CONFLICT";
+    };
 
-export async function manageMessage(input: MessageWorkflowInput): Promise<ManageResult> {
+export async function manageMessage(
+  input: MessageWorkflowInput,
+): Promise<ManageResult> {
   const idIsValid = /^[a-f0-9-]{36}$/i.test(input.id);
   if (
     !idIsValid ||
@@ -49,7 +54,7 @@ export async function manageMessage(input: MessageWorkflowInput): Promise<Manage
     !isContactPriority(input.nextPriority) ||
     input.internalNote.length > 1000 ||
     !canTransitionContact(input.expectedStatus, input.nextStatus) ||
-    (input.expectedStatus === "archived") ||
+    input.expectedStatus === "archived" ||
     (input.expectedStatus === input.nextStatus &&
       input.expectedPriority === input.nextPriority &&
       !input.internalNote.trim())
@@ -58,7 +63,8 @@ export async function manageMessage(input: MessageWorkflowInput): Promise<Manage
   }
 
   const access = await getAdminAccess("contacts.manage");
-  if (access.status !== "authorized") return { ok: false, code: "ACCESS_DENIED" };
+  if (access.status !== "authorized")
+    return { ok: false, code: "ACCESS_DENIED" };
   if (!messageManagementConfigured()) return { ok: false, code: "UNAVAILABLE" };
 
   const branch = process.env.MAPIAP_MESSAGES_MANAGE_NEON_BRANCH_ID!;

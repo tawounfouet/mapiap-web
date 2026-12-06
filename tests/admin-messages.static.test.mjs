@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const read = (file) =>
+  readFileSync(new URL("../" + file, import.meta.url), "utf8");
 
 test("l'administration des messages reste sous Neon Auth RBAC", () => {
   const page = read("src/app/admin/(protected)/messages/page.tsx");

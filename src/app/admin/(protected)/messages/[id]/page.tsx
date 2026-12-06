@@ -82,12 +82,18 @@ export default async function AdminMessageDetails({
       </div>
 
       {erreur && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm" role="alert">
+        <p
+          className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm"
+          role="alert"
+        >
           {errorLabels[erreur] ?? "La modification n'a pas été enregistrée."}
         </p>
       )}
       {enregistre === "1" && (
-        <p className="rounded-lg border border-green-300 bg-green-50 p-4 text-sm" role="status">
+        <p
+          className="rounded-lg border border-green-300 bg-green-50 p-4 text-sm"
+          role="status"
+        >
           La fiche a été mise à jour et l&apos;historique conservé.
         </p>
       )}
@@ -95,7 +101,9 @@ export default async function AdminMessageDetails({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
         <div className="space-y-6">
           <Card>
-            <h2 className="text-brand-navy text-xl font-semibold">Contenu de la demande</h2>
+            <h2 className="text-brand-navy text-xl font-semibold">
+              Contenu de la demande
+            </h2>
             <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-brand-gray">Nom</dt>
@@ -107,7 +115,9 @@ export default async function AdminMessageDetails({
               </div>
               <div>
                 <dt className="text-brand-gray">Organisation</dt>
-                <dd className="mt-1">{request.organization || "Non renseignée"}</dd>
+                <dd className="mt-1">
+                  {request.organization || "Non renseignée"}
+                </dd>
               </div>
               <div>
                 <dt className="text-brand-gray">Téléphone</dt>
@@ -115,11 +125,15 @@ export default async function AdminMessageDetails({
               </div>
               <div>
                 <dt className="text-brand-gray">Date de réception</dt>
-                <dd className="mt-1">{new Date(request.submitted_at).toLocaleString("fr-FR")}</dd>
+                <dd className="mt-1">
+                  {new Date(request.submitted_at).toLocaleString("fr-FR")}
+                </dd>
               </div>
               <div>
                 <dt className="text-brand-gray">Dernière mise à jour</dt>
-                <dd className="mt-1">{new Date(request.updated_at).toLocaleString("fr-FR")}</dd>
+                <dd className="mt-1">
+                  {new Date(request.updated_at).toLocaleString("fr-FR")}
+                </dd>
               </div>
             </dl>
             <section className="border-border mt-6 rounded-lg border p-5">
@@ -128,17 +142,22 @@ export default async function AdminMessageDetails({
                 {request.message}
               </p>
             </section>
-            <a className="text-brand-teal-dark mt-5 inline-flex text-sm font-semibold underline" href={replyHref}>
+            <a
+              className="text-brand-teal-dark mt-5 inline-flex text-sm font-semibold underline"
+              href={replyHref}
+            >
               Répondre par e-mail
             </a>
             <p className="text-brand-gray mt-2 text-xs">
-              La réponse est préparée dans votre logiciel de messagerie.
-              Elle n&apos;est pas envoyée ni suivie automatiquement par MAPIAP.
+              La réponse est préparée dans votre logiciel de messagerie. Elle
+              n&apos;est pas envoyée ni suivie automatiquement par MAPIAP.
             </p>
           </Card>
 
           <Card>
-            <h2 className="text-brand-navy text-xl font-semibold">Historique du suivi</h2>
+            <h2 className="text-brand-navy text-xl font-semibold">
+              Historique du suivi
+            </h2>
             {events === null ? (
               <p className="text-brand-gray mt-3 text-sm">
                 Historique non disponible. La migration et les droits de lecture
@@ -157,7 +176,8 @@ export default async function AdminMessageDetails({
                       {CONTACT_STATUS_LABELS[event.next_status]}
                     </p>
                     <p className="text-brand-gray mt-1 text-sm">
-                      Priorité : {CONTACT_PRIORITY_LABELS[event.previous_priority]} vers{" "}
+                      Priorité :{" "}
+                      {CONTACT_PRIORITY_LABELS[event.previous_priority]} vers{" "}
                       {CONTACT_PRIORITY_LABELS[event.next_priority]}
                     </p>
                     {event.internal_note && (
@@ -178,7 +198,9 @@ export default async function AdminMessageDetails({
 
         <div className="space-y-6">
           <Card>
-            <h2 className="text-brand-navy text-lg font-semibold">Suivi interne</h2>
+            <h2 className="text-brand-navy text-lg font-semibold">
+              Suivi interne
+            </h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="text-brand-gray">Traitement</dt>
@@ -195,14 +217,18 @@ export default async function AdminMessageDetails({
               {request.resolved_at && (
                 <div>
                   <dt className="text-brand-gray">Résolution</dt>
-                  <dd className="mt-1">{new Date(request.resolved_at).toLocaleString("fr-FR")}</dd>
+                  <dd className="mt-1">
+                    {new Date(request.resolved_at).toLocaleString("fr-FR")}
+                  </dd>
                 </div>
               )}
             </dl>
           </Card>
 
           <Card>
-            <h2 className="text-brand-navy text-lg font-semibold">Notification Resend</h2>
+            <h2 className="text-brand-navy text-lg font-semibold">
+              Notification Resend
+            </h2>
             <p className="mt-3 text-sm">
               {request.notification_status ?? "En attente de notification"}
             </p>
@@ -212,14 +238,26 @@ export default async function AdminMessageDetails({
           </Card>
 
           <Card>
-            <h2 className="text-brand-navy text-lg font-semibold">Mettre à jour le traitement</h2>
+            <h2 className="text-brand-navy text-lg font-semibold">
+              Mettre à jour le traitement
+            </h2>
             {canManage ? (
               <form action={manageMessageAction} className="mt-4 space-y-4">
                 <input name="id" type="hidden" value={request.id} />
-                <input name="expectedStatus" type="hidden" value={request.status} />
-                <input name="expectedPriority" type="hidden" value={request.priority} />
+                <input
+                  name="expectedStatus"
+                  type="hidden"
+                  value={request.status}
+                />
+                <input
+                  name="expectedPriority"
+                  type="hidden"
+                  value={request.priority}
+                />
                 <div>
-                  <label className="mb-2 block text-sm" htmlFor="next-status">Statut</label>
+                  <label className="mb-2 block text-sm" htmlFor="next-status">
+                    Statut
+                  </label>
                   <select
                     className="border-border h-11 w-full rounded-md border px-3 text-sm"
                     defaultValue={request.status}
@@ -237,7 +275,9 @@ export default async function AdminMessageDetails({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm" htmlFor="next-priority">Priorité</label>
+                  <label className="mb-2 block text-sm" htmlFor="next-priority">
+                    Priorité
+                  </label>
                   <select
                     className="border-border h-11 w-full rounded-md border px-3 text-sm"
                     defaultValue={request.priority}
@@ -263,7 +303,10 @@ export default async function AdminMessageDetails({
                     placeholder="Prochaine action, élément vérifié, suivi..."
                   />
                 </div>
-                <button className="bg-brand-navy h-11 w-full rounded-md px-4 text-sm font-semibold text-white" type="submit">
+                <button
+                  className="bg-brand-navy h-11 w-full rounded-md px-4 text-sm font-semibold text-white"
+                  type="submit"
+                >
                   Enregistrer le suivi
                 </button>
               </form>

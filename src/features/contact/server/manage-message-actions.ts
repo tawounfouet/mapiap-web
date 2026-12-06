@@ -12,7 +12,8 @@ function value(form: FormData, key: string): string {
 
 export async function manageMessageAction(form: FormData): Promise<void> {
   const id = value(form, "id");
-  if (!/^[a-f0-9-]{36}$/i.test(id)) redirect("/admin/messages?erreur=INVALID_INPUT");
+  if (!/^[a-f0-9-]{36}$/i.test(id))
+    redirect("/admin/messages?erreur=INVALID_INPUT");
 
   const result = await manageMessage({
     id,

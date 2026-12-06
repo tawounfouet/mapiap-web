@@ -65,13 +65,11 @@ export default async function AdminMessagesPage({
       <p className="text-brand-teal-dark text-xs font-bold tracking-widest uppercase">
         Boîte de réception du cabinet
       </p>
-      <h1 className="text-brand-navy mt-2 text-3xl font-semibold">
-        Messages
-      </h1>
+      <h1 className="text-brand-navy mt-2 text-3xl font-semibold">Messages</h1>
       <p className="text-brand-gray mt-2 leading-7">
         Retrouvez et suivez toutes les demandes reçues depuis le formulaire
-        public MAPIAP. Le traitement des demandes est distinct de la
-        livraison des notifications Resend.
+        public MAPIAP. Le traitement des demandes est distinct de la livraison
+        des notifications Resend.
       </p>
 
       <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -86,10 +84,18 @@ export default async function AdminMessagesPage({
       </div>
 
       <Card className="mt-6">
-        <h2 className="text-brand-navy text-lg font-semibold">Rechercher et filtrer</h2>
-        <form className="mt-4 grid gap-4 md:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]" method="get">
+        <h2 className="text-brand-navy text-lg font-semibold">
+          Rechercher et filtrer
+        </h2>
+        <form
+          className="mt-4 grid gap-4 md:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]"
+          method="get"
+        >
           <div>
-            <label className="text-brand-gray mb-2 block text-sm" htmlFor="message-search">
+            <label
+              className="text-brand-gray mb-2 block text-sm"
+              htmlFor="message-search"
+            >
               Nom, e-mail, organisation ou contenu
             </label>
             <input
@@ -103,7 +109,10 @@ export default async function AdminMessagesPage({
             />
           </div>
           <div>
-            <label className="text-brand-gray mb-2 block text-sm" htmlFor="message-status">
+            <label
+              className="text-brand-gray mb-2 block text-sm"
+              htmlFor="message-status"
+            >
               Statut
             </label>
             <select
@@ -121,7 +130,10 @@ export default async function AdminMessagesPage({
             </select>
           </div>
           <div>
-            <label className="text-brand-gray mb-2 block text-sm" htmlFor="message-priority">
+            <label
+              className="text-brand-gray mb-2 block text-sm"
+              htmlFor="message-priority"
+            >
               Priorité
             </label>
             <select
@@ -149,7 +161,9 @@ export default async function AdminMessagesPage({
 
       <Card className="mt-6 p-0">
         <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-6 py-4">
-          <h2 className="text-brand-navy font-semibold">Demandes enregistrées</h2>
+          <h2 className="text-brand-navy font-semibold">
+            Demandes enregistrées
+          </h2>
           <p className="text-brand-gray text-sm">
             {result.total} résultat(s), page {result.page} sur {result.pages}
           </p>
@@ -175,7 +189,7 @@ export default async function AdminMessagesPage({
                   </td>
                   <td className="p-4">
                     <p className="font-semibold">{item.full_name}</p>
-                    <p className="text-brand-gray mt-1 break-all text-xs">
+                    <p className="text-brand-gray mt-1 text-xs break-all">
                       {item.email}
                     </p>
                   </td>
@@ -209,25 +223,38 @@ export default async function AdminMessagesPage({
             </p>
           )}
         </div>
-        <nav aria-label="Pagination des messages" className="border-border flex items-center justify-between gap-3 border-t px-6 py-4">
+        <nav
+          aria-label="Pagination des messages"
+          className="border-border flex items-center justify-between gap-3 border-t px-6 py-4"
+        >
           {result.page > 1 ? (
-            <Link className="text-brand-teal-dark text-sm underline" href={linkToPage(result.page - 1)}>
+            <Link
+              className="text-brand-teal-dark text-sm underline"
+              href={linkToPage(result.page - 1)}
+            >
               Page précédente
             </Link>
-          ) : <span className="text-brand-gray text-sm">Début de liste</span>}
+          ) : (
+            <span className="text-brand-gray text-sm">Début de liste</span>
+          )}
           <span className="text-brand-gray text-sm">
             {result.items.length} message(s) affiché(s)
           </span>
           {result.page < result.pages ? (
-            <Link className="text-brand-teal-dark text-sm underline" href={linkToPage(result.page + 1)}>
+            <Link
+              className="text-brand-teal-dark text-sm underline"
+              href={linkToPage(result.page + 1)}
+            >
               Page suivante
             </Link>
-          ) : <span className="text-brand-gray text-sm">Fin de liste</span>}
+          ) : (
+            <span className="text-brand-gray text-sm">Fin de liste</span>
+          )}
         </nav>
       </Card>
       <p className="text-brand-gray mt-4 text-xs">
-        Périmètre : demandes issues du formulaire du site, et non l&apos;ensemble des
-        e-mails présents dans la boîte IONOS.
+        Périmètre : demandes issues du formulaire du site, et non
+        l&apos;ensemble des e-mails présents dans la boîte IONOS.
       </p>
     </section>
   );

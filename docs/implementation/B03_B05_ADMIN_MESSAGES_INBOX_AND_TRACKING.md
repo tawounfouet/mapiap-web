@@ -17,12 +17,12 @@ deux objets distincts ; leurs statuts ne doivent jamais être confondus.
 
 ## 2. Interfaces
 
-| Route | Fonction | Autorisation |
-| --- | --- | --- |
-| `/admin` | Accès aux rubriques Actualités, Messages et Médias | `dashboard.read` |
-| `/admin/messages` | Liste exhaustive par pagination de 25, recherche, statut et priorité | `contacts.read` |
-| `/admin/messages/[id]` | Contact complet, réponse via logiciel mail, suivi, événements | `contacts.read` |
-| Action serveur de traitement | Changement de statut, priorité, note interne | `contacts.manage` + rôle SQL |
+| Route                        | Fonction                                                             | Autorisation                 |
+| ---------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+| `/admin`                     | Accès aux rubriques Actualités, Messages et Médias                   | `dashboard.read`             |
+| `/admin/messages`            | Liste exhaustive par pagination de 25, recherche, statut et priorité | `contacts.read`              |
+| `/admin/messages/[id]`       | Contact complet, réponse via logiciel mail, suivi, événements        | `contacts.read`              |
+| Action serveur de traitement | Changement de statut, priorité, note interne                         | `contacts.manage` + rôle SQL |
 
 La liste inclut les demandes archivées et exclut celles supprimées logiquement
 (`deleted_at IS NOT NULL`). Aucun plafond de 50 messages ; la navigation utilise
@@ -47,13 +47,13 @@ un e-mail sortant**. Cette fonctionnalité nécessiterait un lot distinct.
 
 ## 3. Machine à états
 
-| Statut actuel | Transitions autorisées |
-| --- | --- |
-| `new` | `to_review`, `in_progress`, `archived` |
-| `to_review` | `in_progress`, `archived` |
-| `in_progress` | `to_review`, `resolved`, `archived` |
-| `resolved` | `in_progress`, `archived` |
-| `archived` | Aucune : lecture seule |
+| Statut actuel | Transitions autorisées                 |
+| ------------- | -------------------------------------- |
+| `new`         | `to_review`, `in_progress`, `archived` |
+| `to_review`   | `in_progress`, `archived`              |
+| `in_progress` | `to_review`, `resolved`, `archived`    |
+| `resolved`    | `in_progress`, `archived`              |
+| `archived`    | Aucune : lecture seule                 |
 
 Le statut peut rester identique pour une modification de priorité ou l'ajout
 d'une note. Les transitions prennent en compte le statut et la priorité
@@ -112,22 +112,22 @@ consultation reste disponible et les contrôles d'édition sont masqués.
 
 ## 6. Recette de validation
 
-| ID | Cas à vérifier | Attendu |
-| --- | --- | --- |
-| MSG-01 | Visiteur anonyme sur `/admin/messages` | Redirection vers connexion |
-| MSG-02 | Compte sans `contacts.read` | Refus |
-| MSG-03 | Compte autorisé, 0 demande | État vide explicite |
-| MSG-04 | Plus de 50 demandes fictives autorisées | Toutes accessibles par pagination |
-| MSG-05 | Recherche et filtres combinés | Résultats corrects, sans fuite inter-branche |
-| MSG-06 | Une fiche | Contenu complet, statut et priorité exacts |
-| MSG-07 | Compte lecteur | Aucune action de mise à jour |
-| MSG-08 | Admin actif | Transition `new -> to_review -> in_progress -> resolved` |
-| MSG-09 | Changement de priorité et note | Historique transactionnel |
-| MSG-10 | Rejeu concurrent avec anciens statuts | Refus du conflit |
-| MSG-11 | Archived | Lecture seule |
-| MSG-12 | Faux rôle ou mauvaise branche SQL | Refus et aucune mise à jour |
-| MSG-13 | Événement Resend délivré | Notification distincte du suivi métier |
-| MSG-14 | Tentative de lecture d'une demande `deleted_at IS NOT NULL` | Non exposée |
+| ID     | Cas à vérifier                                              | Attendu                                                  |
+| ------ | ----------------------------------------------------------- | -------------------------------------------------------- |
+| MSG-01 | Visiteur anonyme sur `/admin/messages`                      | Redirection vers connexion                               |
+| MSG-02 | Compte sans `contacts.read`                                 | Refus                                                    |
+| MSG-03 | Compte autorisé, 0 demande                                  | État vide explicite                                      |
+| MSG-04 | Plus de 50 demandes fictives autorisées                     | Toutes accessibles par pagination                        |
+| MSG-05 | Recherche et filtres combinés                               | Résultats corrects, sans fuite inter-branche             |
+| MSG-06 | Une fiche                                                   | Contenu complet, statut et priorité exacts               |
+| MSG-07 | Compte lecteur                                              | Aucune action de mise à jour                             |
+| MSG-08 | Admin actif                                                 | Transition `new -> to_review -> in_progress -> resolved` |
+| MSG-09 | Changement de priorité et note                              | Historique transactionnel                                |
+| MSG-10 | Rejeu concurrent avec anciens statuts                       | Refus du conflit                                         |
+| MSG-11 | Archived                                                    | Lecture seule                                            |
+| MSG-12 | Faux rôle ou mauvaise branche SQL                           | Refus et aucune mise à jour                              |
+| MSG-13 | Événement Resend délivré                                    | Notification distincte du suivi métier                   |
+| MSG-14 | Tentative de lecture d'une demande `deleted_at IS NOT NULL` | Non exposée                                              |
 
 **Aucun test connecté avec un administrateur réel ne doit être considéré réussi
 sans session validée et preuve de résultat SQL.**

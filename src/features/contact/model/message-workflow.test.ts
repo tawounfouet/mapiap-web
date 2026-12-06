@@ -10,7 +10,13 @@ import {
 
 describe("administration MAPIAP - workflow des messages", () => {
   it("prend en charge tous les statuts existants", () => {
-    for (const status of ["new", "to_review", "in_progress", "resolved", "archived"]) {
+    for (const status of [
+      "new",
+      "to_review",
+      "in_progress",
+      "resolved",
+      "archived",
+    ]) {
       expect(isContactStatus(status)).toBe(true);
     }
     expect(isContactStatus("deleted")).toBe(false);

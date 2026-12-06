@@ -72,7 +72,10 @@ async function readConnection() {
       SELECT current_setting('neon.branch_id', true) AS branch_id,
         current_user AS role_name
     `;
-    if (rows[0]?.branch_id !== branch || rows[0]?.role_name !== READ_ROLES[branch]) {
+    if (
+      rows[0]?.branch_id !== branch ||
+      rows[0]?.role_name !== READ_ROLES[branch]
+    ) {
       return null;
     }
     return sql;
@@ -81,7 +84,9 @@ async function readConnection() {
   }
 }
 
-export async function listAdminMessages(filters: MessageFilters = {}): Promise<MessageList | null> {
+export async function listAdminMessages(
+  filters: MessageFilters = {},
+): Promise<MessageList | null> {
   const sql = await readConnection();
   if (!sql) return null;
 
@@ -172,7 +177,9 @@ export async function getAdminMessage(id: string): Promise<MessageRow | null> {
   }
 }
 
-export async function listAdminMessageEvents(id: string): Promise<MessageEvent[] | null> {
+export async function listAdminMessageEvents(
+  id: string,
+): Promise<MessageEvent[] | null> {
   if (!/^[a-f0-9-]{36}$/i.test(id)) return null;
   const sql = await readConnection();
   if (!sql) return null;
