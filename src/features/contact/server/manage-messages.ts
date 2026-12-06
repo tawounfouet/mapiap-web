@@ -6,8 +6,6 @@ import {
   canTransitionContact,
   isContactPriority,
   isContactStatus,
-  type ContactStatus,
-  type ContactPriority,
 } from "@/features/contact/model/message-workflow";
 import { getAdminAccess } from "@/lib/auth/authorization";
 
