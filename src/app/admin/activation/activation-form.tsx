@@ -15,15 +15,24 @@ const SUCCESS_MESSAGE =
 
 export function AdminActivationForm() {
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<ActivationResult>({ status: "idle", message: "" });
+  const [state, setState] = useState<ActivationResult>({
+    status: "idle",
+    message: "",
+  });
   const [pending, setPending] = useState(false);
 
   async function submitActivation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
     const candidate = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate) || candidate.length > 254) {
-      setState({ status: "unavailable", message: "Vérifiez votre adresse e-mail." });
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate) ||
+      candidate.length > 254
+    ) {
+      setState({
+        status: "unavailable",
+        message: "Vérifiez votre adresse e-mail.",
+      });
       return;
     }
     setPending(true);
@@ -34,7 +43,11 @@ export function AdminActivationForm() {
       });
       setState(
         error
-          ? { status: "unavailable", message: "Le service de connexion est momentanément indisponible." }
+          ? {
+              status: "unavailable",
+              message:
+                "Le service de connexion est momentanément indisponible.",
+            }
           : { status: "sent", message: SUCCESS_MESSAGE },
       );
     } catch {
@@ -50,7 +63,10 @@ export function AdminActivationForm() {
   return (
     <form className="mt-6 space-y-4" onSubmit={submitActivation}>
       <div>
-        <label className="text-brand-navy mb-2 block text-sm font-semibold" htmlFor="activation-email">
+        <label
+          className="text-brand-navy mb-2 block text-sm font-semibold"
+          htmlFor="activation-email"
+        >
           Adresse e-mail autorisée
         </label>
         <input
@@ -74,7 +90,11 @@ export function AdminActivationForm() {
       {state.status !== "idle" && (
         <p
           aria-live="polite"
-          className={state.status === "sent" ? "text-sm text-brand-teal-dark" : "text-sm text-red-700"}
+          className={
+            state.status === "sent"
+              ? "text-brand-teal-dark text-sm"
+              : "text-sm text-red-700"
+          }
           role="status"
         >
           {state.message}

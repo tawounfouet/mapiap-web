@@ -31,7 +31,8 @@ async function forward(
       const body: unknown = await request.clone().json();
       if (body && typeof body === "object" && "email" in body) {
         const candidate = body.email;
-        email = typeof candidate === "string" ? candidate.trim().toLowerCase() : "";
+        email =
+          typeof candidate === "string" ? candidate.trim().toLowerCase() : "";
       }
     } catch {
       return Response.json(

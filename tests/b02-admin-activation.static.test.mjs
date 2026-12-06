@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const read = (file) =>
+  readFileSync(new URL("../" + file, import.meta.url), "utf8");
 
 test("first-admin activation uses official Neon client Magic Link without open signup", () => {
   const page = read("src/app/admin/activation/page.tsx");
