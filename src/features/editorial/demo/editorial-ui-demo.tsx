@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpenText,
   CheckCircle2,
   Clock3,
   Eye,
