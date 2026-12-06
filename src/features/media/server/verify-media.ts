@@ -14,7 +14,9 @@ export async function verifyMediaBytes(bytes: Buffer, declaredType: string) {
     throw new Error("INVALID_MEDIA_SIZE");
   }
   const { fileTypeFromBuffer } = await import("file-type");
-  const sniffed = await fileTypeFromBuffer(bytes);
+  // Normalize to the active runtime's Uint8Array realm. In Vitest/JSDOM,
+  // Buffer may originate in a different realm and fail file-type's guard.
+  const sniffed = await fileTypeFromBuffer(new Uint8Array(bytes));
   if (!sniffed || sniffed.mime !== declaredType) {
     throw new Error("MIME_MISMATCH");
   }
