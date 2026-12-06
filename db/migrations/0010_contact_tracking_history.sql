@@ -6,6 +6,7 @@ CREATE TABLE public.contact_request_events (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   request_id uuid NOT NULL REFERENCES public.contact_requests(id) ON DELETE RESTRICT,
   actor_id uuid REFERENCES public.app_users(id) ON DELETE SET NULL,
+  actor_label varchar(160) NOT NULL,
   previous_status varchar(20) NOT NULL,
   next_status varchar(20) NOT NULL,
   previous_priority varchar(12) NOT NULL,
@@ -37,6 +38,7 @@ SET search_path = pg_catalog, public
 AS $mapiap$
 DECLARE
   v_actor uuid;
+  v_actor_name text;
   v_status text;
   v_priority text;
   v_note text;
@@ -55,7 +57,8 @@ BEGIN
 
   -- Defense in depth: the server must first verify the authenticated session
   -- and contacts.manage permission. The SQL function also requires an active admin.
-  SELECT u.id INTO v_actor
+  SELECT u.id, coalesce(u.display_name, 'Administrateur MAPIAP')
+    INTO v_actor, v_actor_name
   FROM public.app_users AS u
   JOIN public.app_user_roles AS r ON r.user_id = u.id AND r.role = 'admin'
   WHERE u.auth_subject = p_actor_subject AND u.status = 'active'
@@ -95,10 +98,10 @@ BEGIN
   WHERE c.id = p_request_id;
 
   INSERT INTO public.contact_request_events (
-    request_id, actor_id, previous_status, next_status,
+    request_id, actor_id, actor_label, previous_status, next_status,
     previous_priority, next_priority, internal_note
   ) VALUES (
-    p_request_id, v_actor, v_status, p_next_status,
+    p_request_id, v_actor, left(v_actor_name, 160), v_status, p_next_status,
     v_priority, p_next_priority, v_note
   );
   RETURN true;
