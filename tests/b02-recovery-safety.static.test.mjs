@@ -10,11 +10,11 @@ const login = readFileSync("src/app/admin/connexion/page.tsx", "utf8");
 
 test("recovery delegates OTP to Neon Auth and never manipulates auth tables", () => {
   assert.match(recovery, /getManagedAuth/);
-  assert.match(recovery, /emailOtp\.sendVerificationOtp/);
+  assert.match(recovery, /otp\.sendVerificationOtp/);
   assert.match(recovery, /type: "forget-password"/);
-  assert.match(recovery, /emailOtp\.resetPassword/);
+  assert.match(recovery, /otp\.resetPassword/);
   assert.match(recovery, /type: "email-verification"/);
-  assert.match(recovery, /emailOtp\.verifyEmail/);
+  assert.match(recovery, /otp\.verifyEmail/);
   assert.doesNotMatch(
     recovery,
     /UPDATE\s+neon_auth|INSERT\s+INTO\s+neon_auth/i,
