@@ -65,7 +65,7 @@ delete pgEnv.DATABASE_URL;
 delete pgEnv.MAPIAP_ADMIN_AUTH_SUBJECT;
 delete pgEnv.MAPIAP_ADMIN_APPROVAL_REF;
 
-const statements = String.raw\`
+const statements = String.raw`
 SELECT pg_advisory_xact_lock(26120602);
 DO $bootstrap$
 BEGIN
@@ -87,7 +87,7 @@ SELECT count(*) FROM public.app_user_roles r
 JOIN public.app_users u ON u.id = r.user_id
 WHERE u.auth_subject = :'auth_subject'
 AND u.status = 'active' AND r.role = 'admin';
-\`;
+`;
 
 const result = spawnSync(
   "psql",
