@@ -54,6 +54,9 @@ jobs:
       - name: Database schema static tests (B01)
         run: pnpm test:db-schema
 
+      - name: Initial admin bootstrap safety tests (B02)
+        run: pnpm test:auth-bootstrap
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 

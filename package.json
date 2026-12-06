@@ -25,7 +25,9 @@
     "release:check": "node scripts/release-readiness.mjs --strict",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:dry-run": "node scripts/db-migrate.mjs --dry-run",
-    "test:db-schema": "node --test tests/db-migrations.static.test.mjs"
+    "test:db-schema": "node --test tests/db-migrations.static.test.mjs",
+    "auth:bootstrap:dry-run": "node scripts/b02-bootstrap-first-admin.mjs --dry-run",
+    "test:auth-bootstrap": "node --test tests/b02-admin-bootstrap.static.test.mjs"
   },
   "dependencies": {
     "@neon/auth": "0.8.2",
