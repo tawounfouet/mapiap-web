@@ -17,7 +17,10 @@ import {
   validMediaId,
   validateMediaUpload,
 } from "@/features/media/model/media-policy";
-import type { MediaListItem, MediaRecord } from "@/features/media/server/media-db";
+import type {
+  MediaListItem,
+  MediaRecord,
+} from "@/features/media/server/media-db";
 import {
   makePublicImage,
   verifyMediaBytes,
