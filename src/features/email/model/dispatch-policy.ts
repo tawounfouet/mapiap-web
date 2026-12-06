@@ -1,7 +1,7 @@
 export type DispatchDecision = "retry_pending" | "failed" | "unknown";
 
 export function classifyResendError(
-  error: { name?: string; statusCode?: number } | null,
+  error: { name?: string; statusCode?: number | null } | null,
   attempt: number,
 ): { status: DispatchDecision; code: string; seconds: number } {
   if (!error)
