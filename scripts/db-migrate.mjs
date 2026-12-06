@@ -73,7 +73,7 @@ function psql(args) {
 }
 
 try {
-  const hasJournal = psql(["-t", "-A", "-c",
+  let hasJournal = psql(["-t", "-A", "-c",
     "SELECT to_regclass('public.mapiap_schema_migrations') IS NOT NULL"]) === "t";
   const applied = new Set(
     hasJournal
@@ -99,6 +99,8 @@ try {
     const registered = psql(["-t", "-A", "-c",
       "SELECT count(*) FROM public.mapiap_schema_migrations WHERE version = '" + version + "'"]);
     if (registered !== "1") throw new Error("Journal de migration incomplet.");
+    hasJournal = true;
+    applied.add(version);
     console.log("Appliquée : " + version);
   }
   console.log("Contrôle des migrations terminé.");
