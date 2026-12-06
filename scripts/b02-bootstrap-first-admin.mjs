@@ -119,11 +119,11 @@ const result = spawnSync(
   },
 );
 
-if (
-  result.status !== 0 ||
-  result.error ||
-  !result.stdout?.split("\n").some((line) => line.trim() === "B02_ADMIN_ROLE_CREATED:1")
-) {
+const bootstrapCommitted = result.stdout
+  ?.split("\n")
+  .some((line) => line.trim() === "B02_ADMIN_ROLE_CREATED:1");
+
+if (result.status !== 0 || result.error || !bootstrapCommitted) {
   console.error(
     "B02 bootstrap refused or failed; no successful grant confirmed.",
   );
