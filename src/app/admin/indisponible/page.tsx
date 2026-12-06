@@ -18,7 +18,7 @@ export default function AdminUnavailablePage() {
         </h1>
         <p className="text-brand-gray mt-4 leading-7">
           La vérification des accès ne peut pas aboutir. Aucun contenu privé
-          n'est accessible pour le moment.
+          n&apos;est accessible pour le moment.
         </p>
         <Link
           className="text-brand-teal-dark mt-6 inline-block underline"
