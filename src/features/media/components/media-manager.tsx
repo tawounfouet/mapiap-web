@@ -223,7 +223,7 @@ export function MediaManager({
               />
             </label>
             <label className="text-brand-navy text-sm font-medium">
-              Licence et droits d'utilisation
+              Licence et droits d&apos;utilisation
               <input
                 value={licenseNote}
                 onChange={(e) => setLicenseNote(e.target.value)}
@@ -354,7 +354,7 @@ export function MediaManager({
         </div>
         {initialItems.length === 0 && (
           <p className="text-brand-gray border-border mt-5 rounded-lg border bg-white p-6">
-            Aucun fichier n'a encore été importé dans la médiathèque.
+            Aucun fichier n&apos;a encore été importé dans la médiathèque.
           </p>
         )}
       </section>
