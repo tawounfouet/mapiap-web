@@ -22,7 +22,10 @@
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:run && pnpm build",
     "release:audit": "node scripts/release-readiness.mjs",
     "release:report": "node scripts/release-readiness.mjs --json",
-    "release:check": "node scripts/release-readiness.mjs --strict"
+    "release:check": "node scripts/release-readiness.mjs --strict",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:dry-run": "node scripts/db-migrate.mjs --dry-run",
+    "test:db-schema": "node --test tests/db-migrations.static.test.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
