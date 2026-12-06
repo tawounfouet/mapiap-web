@@ -13,7 +13,7 @@ Le compte n'avait aucun rôle applicatif MAPIAP.
 ## Parcours implémentés
 
 - `/admin/mot-de-passe-oublie` : envoyer un OTP via
-  `createAuthClient(baseUrl).forgetPassword.emailOtp({ email })`.
+  `POST /email-otp/request-password-reset` du fournisseur Neon Auth avec un corps `{ email }`.
 - `/admin/reinitialiser-mot-de-passe` : envoyer le code OTP et un nouveau
   mot de passe via `auth.emailOtp.resetPassword`.
 - `/admin/verifier-email` : envoyer puis vérifier un OTP d'e-mail via
