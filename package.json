@@ -31,7 +31,8 @@
     "test:contact-safety": "node --test tests/b03-sql-security.static.test.mjs",
     "test:media-safety": "node --test tests/b04-media-schema.static.test.mjs",
     "test:editorial-safety": "node --test tests/b05-editorial-security.static.test.mjs",
-    "test:messages-admin": "node --test tests/admin-messages.static.test.mjs"
+    "test:messages-admin": "node --test tests/admin-messages.static.test.mjs",
+    "test:admin-activation": "node --test tests/b02-admin-activation.static.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.800.0",
