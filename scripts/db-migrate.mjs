@@ -73,12 +73,23 @@ function psql(args) {
 }
 
 try {
-  let hasJournal = psql(["-t", "-A", "-c",
-    "SELECT to_regclass('public.mapiap_schema_migrations') IS NOT NULL"]) === "t";
+  let hasJournal =
+    psql([
+      "-t",
+      "-A",
+      "-c",
+      "SELECT to_regclass('public.mapiap_schema_migrations') IS NOT NULL",
+    ]) === "t";
   const applied = new Set(
     hasJournal
-      ? psql(["-t", "-A", "-c",
-        "SELECT version FROM public.mapiap_schema_migrations"]).split("\n").filter(Boolean)
+      ? psql([
+          "-t",
+          "-A",
+          "-c",
+          "SELECT version FROM public.mapiap_schema_migrations",
+        ])
+          .split("\n")
+          .filter(Boolean)
       : [],
   );
   for (const file of migrationFiles) {
@@ -96,9 +107,17 @@ try {
     }
     // --single-transaction prevents partially applied DDL if a statement fails.
     psql(["--single-transaction", "--file", resolve(dir, file)]);
-    const registered = psql(["-t", "-A", "-c",
-      "SELECT count(*) FROM public.mapiap_schema_migrations WHERE version = '" + version + "'"]);
-    if (registered !== "1") throw new Error("Journal de migration incomplet.");
+    const registered = psql([
+      "-t",
+      "-A",
+      "-c",
+      "SELECT count(*) FROM public.mapiap_schema_migrations WHERE version = '" +
+        version +
+        "'",
+    ]);
+    if (registered !== "1") {
+      throw new Error("Journal de migration incomplet.");
+    }
     hasJournal = true;
     applied.add(version);
     console.log("Appliquée : " + version);
@@ -106,6 +125,8 @@ try {
   console.log("Contrôle des migrations terminé.");
 } catch {
   // Avoid printing driver errors containing the database host, URLs or secrets.
-  console.error("Échec du contrôle/migration DB. Vérifier la connexion et les journaux sûrs.");
+  console.error(
+    "Échec du contrôle/migration DB. Vérifier la connexion et les journaux sûrs.",
+  );
   process.exit(1);
 }
