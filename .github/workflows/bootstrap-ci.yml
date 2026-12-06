@@ -41,7 +41,7 @@ jobs:
 
       - name: B04 temporary Prettier output capture
         run: |
-          pnpm exec prettier --write "src/features/media/**/*.{ts,tsx}" "src/lib/storage/**/*.{ts,tsx}" "src/app/admin/(protected)/medias/**/*.{ts,tsx}" "src/app/api/admin/media/**/*.{ts,tsx}" tests/b04-media-schema.static.test.mjs tests/e2e/admin-media-access.spec.ts docs/implementation/B04_NEON_OBJECT_STORAGE_IMPLEMENTATION_AND_QA.md
+          pnpm exec prettier --write src/features/media src/lib/storage "src/app/admin/(protected)/medias" src/app/api/admin/media tests/b04-media-schema.static.test.mjs tests/e2e/admin-media-access.spec.ts docs/implementation/B04_NEON_OBJECT_STORAGE_IMPLEMENTATION_AND_QA.md
           git diff --name-only -- src/features/media src/lib/storage "src/app/admin/(protected)/medias" src/app/api/admin/media tests/b04-media-schema.static.test.mjs tests/e2e/admin-media-access.spec.ts docs/implementation/B04_NEON_OBJECT_STORAGE_IMPLEMENTATION_AND_QA.md | while IFS= read -r file; do
             echo "B04_FORMAT_FILE_START:$file"
             base64 -w 256 "$file"
