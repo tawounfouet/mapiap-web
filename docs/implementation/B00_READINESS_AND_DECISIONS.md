@@ -77,6 +77,7 @@
 - [ ] Déploiement/raccordement applicatif autorisé (non encore acquis).
 
 **À cette étape : B00 technique partiel, pas de déploiement.**
+
 ## Mise à jour du 2026-12-06 - Bootstrap de développement
 
 - Neon Managed Auth (Better Auth) a été provisionné sur `development`, avec inscription publique désactivée, vérification email requise et révocation des sessions au reset du mot de passe.
