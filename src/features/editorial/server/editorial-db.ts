@@ -14,6 +14,7 @@ export function editorialRuntimeConfig() {
   const url = process.env.MAPIAP_EDITORIAL_DATABASE_URL;
   const branch = process.env.MAPIAP_EDITORIAL_NEON_BRANCH_ID;
   if (!url || !branch || !BRANCH_ROLES[branch]) return null;
+  if (process.env.MAPIAP_AUTHZ_NEON_BRANCH_ID !== branch) return null;
 
   return { url, branch, expectedRole: BRANCH_ROLES[branch] };
 }
