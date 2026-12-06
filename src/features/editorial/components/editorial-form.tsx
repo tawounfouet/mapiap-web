@@ -101,7 +101,7 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
                 className="mb-2 block text-sm font-semibold"
                 htmlFor="body"
               >
-                Corps de l'article
+                Corps de l&apos;article
               </label>
               <textarea
                 className="border-border min-h-64 w-full rounded-md border p-3 leading-7"
@@ -126,7 +126,7 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
                   className="mb-2 block text-sm font-semibold"
                   htmlFor="slug"
                 >
-                  Adresse de l'article
+                  Adresse de l&apos;article
                 </label>
                 <p className="text-brand-gray mb-2 text-xs">/actualites/</p>
                 <input
@@ -142,7 +142,7 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
                 />
               </div>
               <p className="text-brand-gray text-xs">
-                Slug unique. Il reste modifiable uniquement tant que l'article
+                Slug unique. Il reste modifiable uniquement tant que l&apos;article
                 est au statut brouillon.
               </p>
             </Card>
@@ -150,7 +150,7 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
               <h2 className="text-lg font-semibold">Révisions</h2>
               <p className="text-brand-gray mt-2 text-sm">
                 Chaque enregistrement crée une révision PostgreSQL atomique. Les
-                modifications concurrentes d'une ancienne version sont refusées.
+                modifications concurrentes d&apos;une ancienne version sont refusées.
               </p>
               {editable && (
                 <Button className="mt-4 w-full" type="submit">
@@ -204,7 +204,7 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
             Aperçu interne
           </h2>
           <p className="text-brand-gray mt-1 text-xs">
-            Aperçu de la dernière révision enregistrée. Ceci n'est pas le site
+            Aperçu de la dernière révision enregistrée. Ceci n&apos;est pas le site
             public.
           </p>
           <h3 className="mt-6 text-2xl font-semibold">{article.title}</h3>
