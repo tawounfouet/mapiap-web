@@ -44,7 +44,7 @@ export default async function EditorialArticlesPage({
         )}
       </div>
       <p className="text-brand-gray mt-3 leading-7">
-        Articles enregistrés dans Neon PostgreSQL. Aucun article fictif n'est
+        Articles enregistrés dans Neon PostgreSQL. Aucun article fictif n&apos;est
         repris depuis la démonstration /demo/b05.
       </p>
       {erreur && (
@@ -53,7 +53,7 @@ export default async function EditorialArticlesPage({
           role="alert"
         >
           Action non enregistrée ({erreur}). Vérifiez vos droits, le statut,
-          l'unicité de l'adresse et la version de l'article.
+          l&apos;unicité de l&apos;adresse et la version de l&apos;article.
         </p>
       )}
       <Card className="mt-7">
@@ -88,7 +88,7 @@ export default async function EditorialArticlesPage({
           {result.articles.length === 0 && (
             <p className="text-brand-gray p-6 text-sm">
               Aucun article en base sur cet environnement. Vous pouvez créer un
-              premier brouillon après validation d'un compte habilité.
+              premier brouillon après validation d&apos;un compte habilité.
             </p>
           )}
         </div>
