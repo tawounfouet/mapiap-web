@@ -29,18 +29,18 @@ Le script refuse l'exécution depuis CI/Vercel, refuse toute branche différente
 
 ## Scénarios de recette après invitation contrôlée
 
-| Cas | Résultat requis |
-| --- | --- |
-| Visiteur anonyme sur `/admin` | Redirection `/admin/connexion`, aucun contenu privé |
-| Compte Neon Auth non habilité | `403` sur `/api/admin/me` |
-| Compte `active` avec rôle `admin` | `200` sur `/api/admin/me`, accès `/admin` |
-| Compte avec email non vérifié | Accès refusé |
-| Compte `suspended` ou rôle révoqué | Refus au prochain contrôle métier |
-| Connexion à une autre branche | `503`, aucune donnée privée |
+| Cas                                  | Résultat requis                                                     |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| Visiteur anonyme sur `/admin`        | Redirection `/admin/connexion`, aucun contenu privé                 |
+| Compte Neon Auth non habilité        | `403` sur `/api/admin/me`                                           |
+| Compte `active` avec rôle `admin`    | `200` sur `/api/admin/me`, accès `/admin`                           |
+| Compte avec email non vérifié        | Accès refusé                                                        |
+| Compte `suspended` ou rôle révoqué   | Refus au prochain contrôle métier                                   |
+| Connexion à une autre branche        | `503`, aucune donnée privée                                         |
 | Neon Auth ou PostgreSQL indisponible | `503` ou page d'indisponibilité, pas de dégradation en accès public |
-| Déconnexion confirmée | Session invalidée, réaccès refusé |
-| Échec de déconnexion | Ne pas afficher un succès trompeur |
-| Pages publiques existantes | Aucune régression |
+| Déconnexion confirmée                | Session invalidée, réaccès refusé                                   |
+| Échec de déconnexion                 | Ne pas afficher un succès trompeur                                  |
+| Pages publiques existantes           | Aucune régression                                                   |
 
 ## Preuves à annexer pour clôturer le parcours réel
 
