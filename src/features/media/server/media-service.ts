@@ -447,8 +447,10 @@ export async function unpublishMedia(id: string) {
         WHERE id = ${id}::uuid AND upload_state = 'validating'
         RETURNING id
       )
-      INSERT INTO public.media_events(media_id, event_type)
-      SELECT id, 'unpublished' FROM changed RETURNING media_id
+      INSERT INTO public.media_events(media_id, actor_id, event_type)
+      SELECT changed.id, u.id, 'unpublished' FROM changed
+      JOIN public.app_users u ON u.auth_subject = ${ctx.access.subject}
+      RETURNING media_id
     `;
     if (result.length !== 1) return fail(503, "MEDIA_UNPUBLISH_RECONCILE");
     return { ok: true as const, id, state: "ready" as const };
@@ -471,8 +473,10 @@ export async function archiveMedia(id: string) {
           AND NOT EXISTS (SELECT 1 FROM public.media_usages u WHERE u.media_id = m.id)
         RETURNING m.id
       )
-      INSERT INTO public.media_events(media_id, event_type)
-      SELECT id, 'archived' FROM changed RETURNING media_id
+      INSERT INTO public.media_events(media_id, actor_id, event_type)
+      SELECT changed.id, u.id, 'archived' FROM changed
+      JOIN public.app_users u ON u.auth_subject = ${ctx.access.subject}
+      RETURNING media_id
     `;
     if (rows.length !== 1) return fail(409, "MEDIA_IN_USE_OR_NOT_READY");
     return { ok: true as const, id, state: "archived" as const };
@@ -553,7 +557,7 @@ export async function cleanupAbandonedUploads() {
       SELECT id, object_key
       FROM public.media_assets
       WHERE object_key LIKE 'incoming/%'
-        AND upload_state IN ('pending', 'validating')
+        AND upload_state IN ('pending', 'validating', 'rejected')
         AND pending_expires_at < now() - interval '24 hours'
       ORDER BY created_at ASC LIMIT 20
     `;
@@ -573,11 +577,13 @@ export async function cleanupAbandonedUploads() {
             UPDATE public.media_assets
             SET upload_state = 'rejected', updated_at = now()
             WHERE id = ${row.id}::uuid AND object_key = ${key}
-              AND upload_state IN ('pending', 'validating')
+              AND upload_state IN ('pending', 'validating', 'rejected')
             RETURNING id
           )
-          INSERT INTO public.media_events(media_id, event_type)
-          SELECT id, 'cleanup' FROM changed RETURNING media_id
+          INSERT INTO public.media_events(media_id, actor_id, event_type)
+          SELECT changed.id, u.id, 'cleanup' FROM changed
+          JOIN public.app_users u ON u.auth_subject = ${ctx.access.subject}
+          RETURNING media_id
         `;
         if (done.length === 1) cleaned++;
       } catch {
