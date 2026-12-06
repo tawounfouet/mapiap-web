@@ -10,13 +10,23 @@ export interface RecoveryState {
 }
 
 const emailSchema = z.email().max(254);
-const otpSchema = z.string().trim().regex(/^[0-9]{6,8}$/);
+const otpSchema = z
+  .string()
+  .trim()
+  .regex(/^[0-9]{6,8}$/);
 const passwordSchema = z.string().min(12).max(512);
 
 type OtpResult = { error?: unknown };
 interface NeonEmailOtp {
-  sendVerificationOtp(input: { email: string; type: "forget-password" | "email-verification" }): Promise<OtpResult>;
-  resetPassword(input: { email: string; otp: string; password: string }): Promise<OtpResult>;
+  sendVerificationOtp(input: {
+    email: string;
+    type: "forget-password" | "email-verification";
+  }): Promise<OtpResult>;
+  resetPassword(input: {
+    email: string;
+    otp: string;
+    password: string;
+  }): Promise<OtpResult>;
   verifyEmail(input: { email: string; otp: string }): Promise<OtpResult>;
 }
 
@@ -34,17 +44,18 @@ function getEmailOtpApi(): NeonEmailOtp | null {
     typeof methods.sendVerificationOtp !== "function" ||
     typeof methods.resetPassword !== "function" ||
     typeof methods.verifyEmail !== "function"
-  ) return null;
+  )
+    return null;
   return value as NeonEmailOtp;
 }
-
 
 export async function sendPasswordResetCode(
   _previous: RecoveryState,
   formData: FormData,
 ): Promise<RecoveryState> {
   const email = emailSchema.safeParse(formData.get("email"));
-  if (!email.success) return { error: "Adresse e-mail invalide.", success: false };
+  if (!email.success)
+    return { error: "Adresse e-mail invalide.", success: false };
   const otp = getEmailOtpApi();
   if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
@@ -62,19 +73,26 @@ export async function resetAdminPassword(
   _previous: RecoveryState,
   formData: FormData,
 ): Promise<RecoveryState> {
-  const result = z.object({
-    email: emailSchema,
-    otp: otpSchema,
-    password: passwordSchema,
-    confirm: passwordSchema,
-  }).refine((value) => value.password === value.confirm).safeParse({
-    email: formData.get("email"),
-    otp: formData.get("otp"),
-    password: formData.get("password"),
-    confirm: formData.get("confirm"),
-  });
+  const result = z
+    .object({
+      email: emailSchema,
+      otp: otpSchema,
+      password: passwordSchema,
+      confirm: passwordSchema,
+    })
+    .refine((value) => value.password === value.confirm)
+    .safeParse({
+      email: formData.get("email"),
+      otp: formData.get("otp"),
+      password: formData.get("password"),
+      confirm: formData.get("confirm"),
+    });
   if (!result.success) {
-    return { error: "Vérifiez le code, le mot de passe de 12 caractères minimum et sa confirmation.", success: false };
+    return {
+      error:
+        "Vérifiez le code, le mot de passe de 12 caractères minimum et sa confirmation.",
+      success: false,
+    };
   }
   const otp = getEmailOtpApi();
   if (!otp) return { error: "Authentification indisponible.", success: false };
@@ -84,10 +102,17 @@ export async function resetAdminPassword(
       otp: result.data.otp,
       password: result.data.password,
     });
-    if (error) return { error: "Code invalide, expiré ou réinitialisation refusée.", success: false };
+    if (error)
+      return {
+        error: "Code invalide, expiré ou réinitialisation refusée.",
+        success: false,
+      };
     return { error: null, success: true };
   } catch {
-    return { error: "La réinitialisation est momentanément indisponible.", success: false };
+    return {
+      error: "La réinitialisation est momentanément indisponible.",
+      success: false,
+    };
   }
 }
 
@@ -96,7 +121,8 @@ export async function sendEmailVerificationCode(
   formData: FormData,
 ): Promise<RecoveryState> {
   const email = emailSchema.safeParse(formData.get("email"));
-  if (!email.success) return { error: "Adresse e-mail invalide.", success: false };
+  if (!email.success)
+    return { error: "Adresse e-mail invalide.", success: false };
   const otp = getEmailOtpApi();
   if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
@@ -118,7 +144,8 @@ export async function verifyAdminEmail(
     email: formData.get("email"),
     otp: formData.get("otp"),
   });
-  if (!result.success) return { error: "Adresse ou code invalide.", success: false };
+  if (!result.success)
+    return { error: "Adresse ou code invalide.", success: false };
   const otp = getEmailOtpApi();
   if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
@@ -126,6 +153,9 @@ export async function verifyAdminEmail(
     if (error) return { error: "Code invalide ou expiré.", success: false };
     return { error: null, success: true };
   } catch {
-    return { error: "La vérification est momentanément indisponible.", success: false };
+    return {
+      error: "La vérification est momentanément indisponible.",
+      success: false,
+    };
   }
 }

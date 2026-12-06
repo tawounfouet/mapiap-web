@@ -2,7 +2,11 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-export function AuthCard({ title, description, children }: {
+export function AuthCard({
+  title,
+  description,
+  children,
+}: {
   title: string;
   description: string;
   children: ReactNode;
@@ -24,7 +28,10 @@ export function AuthCard({ title, description, children }: {
         <h1 className="text-brand-navy mt-3 text-2xl font-semibold">{title}</h1>
         <p className="text-brand-gray mt-2 text-sm leading-6">{description}</p>
         {children}
-        <Link className="text-brand-teal-dark mt-6 inline-block text-sm font-medium underline underline-offset-4" href="/admin/connexion">
+        <Link
+          className="text-brand-teal-dark mt-6 inline-block text-sm font-medium underline underline-offset-4"
+          href="/admin/connexion"
+        >
           Retour à la connexion
         </Link>
       </section>
