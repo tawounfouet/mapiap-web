@@ -35,8 +35,8 @@ interface NeonEmailOtp {
  * Narrow the runtime API before invoking the documented Neon endpoints.
  */
 function getEmailOtpApi(): NeonEmailOtp | null {
-  const otp = getEmailOtpApi();
-  if (!otp) return null;
+  const auth = getManagedAuth();
+  if (!auth) return null;
   const value: unknown = auth.emailOtp;
   if (!value || typeof value !== "object") return null;
   const methods = value as Record<string, unknown>;
