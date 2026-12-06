@@ -13,16 +13,42 @@ const emailSchema = z.email().max(254);
 const otpSchema = z.string().trim().regex(/^[0-9]{6,8}$/);
 const passwordSchema = z.string().min(12).max(512);
 
+type OtpResult = { error?: unknown };
+interface NeonEmailOtp {
+  sendVerificationOtp(input: { email: string; type: "forget-password" | "email-verification" }): Promise<OtpResult>;
+  resetPassword(input: { email: string; otp: string; password: string }): Promise<OtpResult>;
+  verifyEmail(input: { email: string; otp: string }): Promise<OtpResult>;
+}
+
+/**
+ * The installed SDK exposes emailOtp as unknown in the server proxy typing.
+ * Narrow the runtime API before invoking the documented Neon endpoints.
+ */
+function getEmailOtpApi(): NeonEmailOtp | null {
+  const otp = getEmailOtpApi();
+  if (!otp) return null;
+  const value: unknown = auth.emailOtp;
+  if (!value || typeof value !== "object") return null;
+  const methods = value as Record<string, unknown>;
+  if (
+    typeof methods.sendVerificationOtp !== "function" ||
+    typeof methods.resetPassword !== "function" ||
+    typeof methods.verifyEmail !== "function"
+  ) return null;
+  return value as NeonEmailOtp;
+}
+
+
 export async function sendPasswordResetCode(
   _previous: RecoveryState,
   formData: FormData,
 ): Promise<RecoveryState> {
   const email = emailSchema.safeParse(formData.get("email"));
   if (!email.success) return { error: "Adresse e-mail invalide.", success: false };
-  const auth = getManagedAuth();
-  if (!auth) return { error: "Authentification indisponible.", success: false };
+  const otp = getEmailOtpApi();
+  if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
-    await auth.emailOtp.sendVerificationOtp({
+    await otp.sendVerificationOtp({
       email: email.data,
       type: "forget-password",
     });
@@ -50,10 +76,10 @@ export async function resetAdminPassword(
   if (!result.success) {
     return { error: "Vérifiez le code, le mot de passe de 12 caractères minimum et sa confirmation.", success: false };
   }
-  const auth = getManagedAuth();
-  if (!auth) return { error: "Authentification indisponible.", success: false };
+  const otp = getEmailOtpApi();
+  if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
-    const { error } = await auth.emailOtp.resetPassword({
+    const { error } = await otp.resetPassword({
       email: result.data.email,
       otp: result.data.otp,
       password: result.data.password,
@@ -71,10 +97,10 @@ export async function sendEmailVerificationCode(
 ): Promise<RecoveryState> {
   const email = emailSchema.safeParse(formData.get("email"));
   if (!email.success) return { error: "Adresse e-mail invalide.", success: false };
-  const auth = getManagedAuth();
-  if (!auth) return { error: "Authentification indisponible.", success: false };
+  const otp = getEmailOtpApi();
+  if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
-    await auth.emailOtp.sendVerificationOtp({
+    await otp.sendVerificationOtp({
       email: email.data,
       type: "email-verification",
     });
@@ -93,10 +119,10 @@ export async function verifyAdminEmail(
     otp: formData.get("otp"),
   });
   if (!result.success) return { error: "Adresse ou code invalide.", success: false };
-  const auth = getManagedAuth();
-  if (!auth) return { error: "Authentification indisponible.", success: false };
+  const otp = getEmailOtpApi();
+  if (!otp) return { error: "Authentification indisponible.", success: false };
   try {
-    const { error } = await auth.emailOtp.verifyEmail(result.data);
+    const { error } = await otp.verifyEmail(result.data);
     if (error) return { error: "Code invalide ou expiré.", success: false };
     return { error: null, success: true };
   } catch {
