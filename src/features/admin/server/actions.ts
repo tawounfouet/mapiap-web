@@ -45,12 +45,17 @@ export async function signInAdmin(
 
 export async function signOutAdmin() {
   const auth = getManagedAuth();
-  if (auth) {
-    try {
-      await auth.signOut();
-    } catch {
-      // The next protected request still requires a valid session and role.
-    }
+  if (!auth) {
+    redirect("/admin/indisponible");
   }
-  redirect("/admin/connexion");
+
+  let signedOut = false;
+  try {
+    const { error } = await auth.signOut();
+    signedOut = !error;
+  } catch {
+    // Never claim a successful logout if Neon Auth could not revoke the session.
+  }
+
+  redirect(signedOut ? "/admin/connexion" : "/admin/indisponible");
 }
