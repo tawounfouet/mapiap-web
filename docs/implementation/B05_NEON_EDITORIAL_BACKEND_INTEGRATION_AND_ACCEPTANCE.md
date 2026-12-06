@@ -70,7 +70,15 @@ des credentials uniques placés dans un coffre :
 - Contrôler `has_table_privilege` et `current_user` sur chaque rôle avant raccordement.
 - Aucun identifiant ou mot de passe n'est consigné dans ce document.
 
-**Mise à jour vérifiée le 6 décembre 2026 :** en Development uniquement,\n`mapiap_editorial_dev` et `mapiap_editorial_public_dev` ont été créés\navec `NOLOGIN`. Leurs autorisations ont été contrôlées directement dans\nPostgreSQL : lecture Contact refusée pour les deux, écriture des rôles\nutilisateurs refusée, et lecture des articles bruts refusée au rôle public.\nIls ne sont pas connectables et **aucun secret runtime n'a été configuré**.\nLes scripts de reprise sont\n`db/permissions/B05_EDITORIAL_ROLES_DEVELOPMENT.sql` et\n`db/permissions/B05_EDITORIAL_ROLES_PREVIEW.sql`.
+**Mise à jour vérifiée le 6 décembre 2026 :** en Development uniquement,
+`mapiap_editorial_dev` et `mapiap_editorial_public_dev` ont été créés
+avec `NOLOGIN`. Leurs autorisations ont été contrôlées directement dans
+PostgreSQL : lecture Contact refusée pour les deux, écriture des rôles
+utilisateurs refusée, et lecture des articles bruts refusée au rôle public.
+Ils ne sont pas connectables et **aucun secret runtime n'a été configuré**.
+Les scripts de reprise sont
+`db/permissions/B05_EDITORIAL_ROLES_DEVELOPMENT.sql` et
+`db/permissions/B05_EDITORIAL_ROLES_PREVIEW.sql`.
 
 ## 4. Paramètres et modes
 
@@ -111,7 +119,11 @@ node scripts/db-migrate.mjs --dry-run
 node scripts/db-migrate.mjs
 ```
 
-**Mise à jour opérationnelle :** la migration `0009` a été exécutée\ntransactionnellement sur Neon Development (`br-tiny-lab-bgnhrra9`) et sa\nversion apparaît au registre de migrations. Les rôles Dev à privilèges\nlimités existent mais sont `NOLOGIN`.\nAucun de ces changements n'a concerné Staging ou Production.
+**Mise à jour opérationnelle :** la migration `0009` a été exécutée
+transactionnellement sur Neon Development (`br-tiny-lab-bgnhrra9`) et sa
+version apparaît au registre de migrations. Les rôles Dev à privilèges
+limités existent mais sont `NOLOGIN`.
+Aucun de ces changements n'a concerné Staging ou Production.
 
 ## 6. Matrice de recette B05 connecté
 
