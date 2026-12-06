@@ -16,9 +16,9 @@ import {
   safeDownloadName,
   validMediaId,
   validateMediaUpload,
-  verifyMediaBytes,
 } from "@/features/media/model/media-policy";
 import type { MediaRecord } from "@/features/media/server/media-db";
+import { verifyMediaBytes } from "@/features/media/server/verify-media";
 import { getMediaDb } from "@/features/media/server/media-db";
 import { getAdminAccess } from "@/lib/auth/authorization";
 import { hasAdminPermission, type AdminPermission } from "@/lib/auth/permissions";
