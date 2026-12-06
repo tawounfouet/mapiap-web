@@ -68,10 +68,15 @@ export function ContactForm() {
     initialContactFormState,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const submissionIdRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (submissionIdRef.current && !submissionIdRef.current.value) {
+      submissionIdRef.current.value = crypto.randomUUID();
+    }
     if (state.status === "success") {
       formRef.current?.reset();
+      if (submissionIdRef.current) submissionIdRef.current.value = crypto.randomUUID();
     }
     if (state.status === "invalid") {
       formRef.current
@@ -89,6 +94,7 @@ export function ContactForm() {
 
   return (
     <form action={formAction} className="space-y-6" noValidate ref={formRef}>
+      <input name="submissionId" ref={submissionIdRef} type="hidden" />
       <div aria-hidden="true" className="sr-only">
         <label htmlFor="website">Site internet</label>
         <input
