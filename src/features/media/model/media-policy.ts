@@ -3,7 +3,10 @@ import { z } from "zod";
 export const MEDIA_LIMIT_BYTES = 5 * 1024 * 1024;
 export const MEDIA_UPLOAD_URL_TTL_SECONDS = 120;
 
-export const MEDIA_TYPES: Record<string, { extension: string; kind: "image" | "document" }> = {
+export const MEDIA_TYPES: Record<
+  string,
+  { extension: string; kind: "image" | "document" }
+> = {
   "image/jpeg": { extension: "jpg", kind: "image" },
   "image/png": { extension: "png", kind: "image" },
   "image/webp": { extension: "webp", kind: "image" },
@@ -36,23 +39,38 @@ export function validateMediaUpload(input: unknown) {
     "image/webp": ["webp"],
     "application/pdf": ["pdf"],
   };
-  if (!extension || !validExtensions[data.mimeType].includes(extension)) return null;
-  if (data.originalFilename.includes("/") || data.originalFilename.includes("\\") ||
-      /[\u0000-\u001f\u007f]/.test(data.originalFilename)) return null;
+  if (!extension || !validExtensions[data.mimeType].includes(extension))
+    return null;
+  if (
+    data.originalFilename.includes("/") ||
+    data.originalFilename.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(data.originalFilename)
+  )
+    return null;
   if (data.sourceUrl) {
     try {
       const url = new URL(data.sourceUrl);
-      if (url.protocol !== "https:" || url.username || url.password) return null;
-    } catch { return null; }
+      if (url.protocol !== "https:" || url.username || url.password)
+        return null;
+    } catch {
+      return null;
+    }
   }
   return { ...data, policy };
 }
 
 export function validMediaId(value: unknown): value is string {
-  return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+  return (
+    typeof value === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      value,
+    )
+  );
 }
 
 export function safeDownloadName(name: string) {
-  const clean = name.replace(/[\r\n"\\\/\u0000-\u001f\u007f]/g, "_").slice(0, 180);
+  const clean = name
+    .replace(/[\r\n"\\\/\u0000-\u001f\u007f]/g, "_")
+    .slice(0, 180);
   return clean || "mapiap-media";
 }

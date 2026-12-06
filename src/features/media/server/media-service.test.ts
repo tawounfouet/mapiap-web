@@ -21,7 +21,11 @@ vi.mock("@aws-sdk/s3-request-presigner", () => ({
   getSignedUrl: mocks.presign,
 }));
 
-import { reserveMediaUpload, privateMediaDownload, publishMedia } from "./media-service";
+import {
+  reserveMediaUpload,
+  privateMediaDownload,
+  publishMedia,
+} from "./media-service";
 
 const valid = {
   originalFilename: "test.png",
@@ -47,14 +51,19 @@ describe("B04 RBAC media access", () => {
   });
 
   it("never creates signed URLs for unauthenticated visitors", async () => {
-    expect(await reserveMediaUpload(valid)).toMatchObject({ ok: false, status: 401 });
+    expect(await reserveMediaUpload(valid)).toMatchObject({
+      ok: false,
+      status: 401,
+    });
     expect(mocks.db).not.toHaveBeenCalled();
     expect(mocks.presign).not.toHaveBeenCalled();
   });
 
   it("denies public publication to editor-only session", async () => {
     mocks.auth.mockResolvedValue({ status: "forbidden" });
-    expect(await publishMedia("a7e4f29b-9299-467e-9ccd-a5a2c448ea86")).toMatchObject({
+    expect(
+      await publishMedia("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"),
+    ).toMatchObject({
       ok: false,
       status: 403,
     });
@@ -68,11 +77,13 @@ describe("B04 RBAC media access", () => {
       displayName: "QA",
       roles: ["editor"],
     });
-    expect(await reserveMediaUpload({
-      ...valid,
-      originalFilename: "finance.pdf",
-      mimeType: "application/pdf",
-    })).toMatchObject({ ok: false, status: 403 });
+    expect(
+      await reserveMediaUpload({
+        ...valid,
+        originalFilename: "finance.pdf",
+        mimeType: "application/pdf",
+      }),
+    ).toMatchObject({ ok: false, status: 403 });
     expect(mocks.presign).not.toHaveBeenCalled();
   });
 
@@ -83,14 +94,21 @@ describe("B04 RBAC media access", () => {
       displayName: "QA",
       roles: ["admin"],
     });
-    mocks.storage.mockReturnValue({ branch: "br-wrong", client: { send: vi.fn() } });
-    expect(await reserveMediaUpload(valid)).toMatchObject({ ok: false, status: 503 });
+    mocks.storage.mockReturnValue({
+      branch: "br-wrong",
+      client: { send: vi.fn() },
+    });
+    expect(await reserveMediaUpload(valid)).toMatchObject({
+      ok: false,
+      status: 503,
+    });
     expect(mocks.presign).not.toHaveBeenCalled();
   });
 
   it("never reveals a private URL to a non-privileged visitor", async () => {
-    expect(await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"))
-      .toMatchObject({ ok: false, status: 401 });
+    expect(
+      await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"),
+    ).toMatchObject({ ok: false, status: 401 });
     expect(mocks.presign).not.toHaveBeenCalled();
   });
 });

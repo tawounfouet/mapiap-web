@@ -9,11 +9,18 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  if (!isSameOriginMutation(request)) return Response.json({ error: "CROSS_ORIGIN_REQUEST" }, { status: 403, headers: { "Cache-Control": "private, no-store" } });
+  if (!isSameOriginMutation(request))
+    return Response.json(
+      { error: "CROSS_ORIGIN_REQUEST" },
+      { status: 403, headers: { "Cache-Control": "private, no-store" } },
+    );
   const result = await finalizeMediaUpload(id);
   const headers = { "Cache-Control": "private, no-store" };
   if (!result.ok) {
-    return Response.json({ error: result.code }, { status: result.status, headers });
+    return Response.json(
+      { error: result.code },
+      { status: result.status, headers },
+    );
   }
   return Response.json({ id: result.id, state: result.state }, { headers });
 }

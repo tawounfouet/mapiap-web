@@ -10,12 +10,15 @@ export async function GET(
   const result = await privateMediaDownload((await params).id);
   const headers = { "Cache-Control": "private, no-store" };
   if (!result.ok) {
-    return Response.json({ error: result.code }, { status: result.status, headers });
+    return Response.json(
+      { error: result.code },
+      { status: result.status, headers },
+    );
   }
   return new Response(null, {
     status: 303,
     headers: {
-      "Location": result.url,
+      Location: result.url,
       "Cache-Control": "private, no-store",
       "Referrer-Policy": "no-referrer",
     },

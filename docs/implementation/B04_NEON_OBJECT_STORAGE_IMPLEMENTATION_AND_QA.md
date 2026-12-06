@@ -11,16 +11,16 @@
 
 ## 2. Ressources et séparation
 
-| Ressource | Branche Development | Accès |
-| --- | --- | --- |
-| Projet Neon | `red-surf-55645358` | Dédié MAPIAP |
-| Database PostgreSQL | `mapiap` | PostgreSQL 17 |
-| Branche Neon | `br-tiny-lab-bgnhrra9` | Non-production |
-| Région | `eu-central-1` | Francfort |
-| Endpoint Object Storage | `https://br-tiny-lab-bgnhrra9.storage.c-9.eu-central-1.aws.neon.tech` | S3-compatible |
-| `mapiap-private-documents` | Bucket créé | `private` |
-| `mapiap-public-media` | Bucket créé | `public_read` |
-| `mapiap-contact-attachments` | **Non créé** | Hors P0 |
+| Ressource                    | Branche Development                                                   | Accès          |
+| ---------------------------- | --------------------------------------------------------------------- | -------------- |
+| Projet Neon                  | `red-surf-55645358`                                                   | Dédié MAPIAP   |
+| Database PostgreSQL          | `mapiap`                                                              | PostgreSQL 17  |
+| Branche Neon                 | `br-tiny-lab-bgnhrra9`                                                | Non-production |
+| Région                       | `eu-central-1`                                                        | Francfort      |
+| Endpoint Object Storage      | `https://br-tiny-lab-bgnhrra9.storage.c-9.eu-central-1.aws.neon.tech` | S3-compatible  |
+| `mapiap-private-documents`   | Bucket créé                                                           | `private`      |
+| `mapiap-public-media`        | Bucket créé                                                           | `public_read`  |
+| `mapiap-contact-attachments` | **Non créé**                                                          | Hors P0        |
 
 **Règle de confidentialité :** les fichiers nouveaux vont exclusivement en bucket privé. Le bucket public est utilisé uniquement après `media.publish` et autorisation admin, texte alternatif, droits et revalidation des octets. Les PDF sont privés, jamais publiés.
 
@@ -38,18 +38,18 @@ Le rôle serveur `mapiap_media_runtime_dev` possède SELECT/INSERT/UPDATE sur `m
 
 ## 4. Contrat API applicatif
 
-| Route | Méthode | Capacité | Résultat |
-| --- | --- | --- | --- |
-| `/admin/medias` | GET page | `media.read` | Galerie privée |
-| `/api/admin/media` | GET | `media.read` | 100 derniers fichiers visibles par le rôle |
-| `/api/admin/media/uploads` | POST | `media.write` | Média en attente, presigned PUT 120s |
-| `/api/admin/media/{id}/finalize` | POST | `media.write` et auteur | Validation + stockage immuable |
-| `/api/admin/media/{id}/preview` | GET | `media.read`, restrictions | Presigned GET image 60s |
-| `/api/admin/media/{id}/download` | GET | `media.read`, restrictions | Presigned GET en téléchargement |
-| `/api/admin/media/{id}/publish` | POST | `media.publish` admin | Copie publique re-encodée |
-| `/api/admin/media/{id}/unpublish` | POST | `media.publish` admin | Retrait objet public d'abord |
-| `/api/admin/media/{id}/archive` | POST | `media.publish` admin | Archivage si aucune référence |
-| `/api/admin/media/maintenance` | POST | `media.publish` admin | Nettoyage des uploads staging expirés |
+| Route                             | Méthode  | Capacité                   | Résultat                                   |
+| --------------------------------- | -------- | -------------------------- | ------------------------------------------ |
+| `/admin/medias`                   | GET page | `media.read`               | Galerie privée                             |
+| `/api/admin/media`                | GET      | `media.read`               | 100 derniers fichiers visibles par le rôle |
+| `/api/admin/media/uploads`        | POST     | `media.write`              | Média en attente, presigned PUT 120s       |
+| `/api/admin/media/{id}/finalize`  | POST     | `media.write` et auteur    | Validation + stockage immuable             |
+| `/api/admin/media/{id}/preview`   | GET      | `media.read`, restrictions | Presigned GET image 60s                    |
+| `/api/admin/media/{id}/download`  | GET      | `media.read`, restrictions | Presigned GET en téléchargement            |
+| `/api/admin/media/{id}/publish`   | POST     | `media.publish` admin      | Copie publique re-encodée                  |
+| `/api/admin/media/{id}/unpublish` | POST     | `media.publish` admin      | Retrait objet public d'abord               |
+| `/api/admin/media/{id}/archive`   | POST     | `media.publish` admin      | Archivage si aucune référence              |
+| `/api/admin/media/maintenance`    | POST     | `media.publish` admin      | Nettoyage des uploads staging expirés      |
 
 Toute route POST requiert une origine strictement identique à l'application et une session validée par Neon Auth avec rôle actif. Les échecs n'exposent jamais des credentials, un objet ou une URL signée.
 
@@ -103,23 +103,23 @@ MAPIAP_STORAGE_SECRET_ACCESS_KEY=
 
 ## 8. Recette obligatoire
 
-| Test | Résultat exigé | Preuve |
-| --- | --- | --- |
-| Visiteur anonyme sur `/admin/medias` | Redirigé | Playwright |
-| Anonyme/reader sur `/api/admin/media/uploads` | 401/403, pas d'URL | Test E2E |
-| Editor import JPEG/PNG/WebP | Upload privé puis `ready` | Session de recette réelle |
-| Editor import PDF | 403 | Test RBAC |
-| Admin import PDF | Téléchargement privé forcé, jamais publié | Test réel |
-| Mauvais MIME/extension, SVG, fichier trop gros | 400 ou `rejected` | Vitest + recette |
-| Deux finalisations concurrentes | Une seule transition réussie | SQL + test |
-| URL PUT réutilisée après finalisation | Ne change pas `private/` | Test réel |
-| URL GET privée expirée | Expire et refuse l'accès | Test réel |
-| Admin publie sans alt/licence | 409 | Test DB |
-| Admin publie image approuvée | Bucket public accessible ; EXIF absent | Test réel |
-| Unpublish | Copie publique retirée, original privé conservé | Test réel |
-| Archive média utilisé | 409 | SQL test |
-| Cleanup staging expiré | Nettoyage ciblé, original non touché | Test réel |
-| Branch Preview et Production | Aucun fichier/schéma Production modifié | Listage Neon |
+| Test                                           | Résultat exigé                                  | Preuve                    |
+| ---------------------------------------------- | ----------------------------------------------- | ------------------------- |
+| Visiteur anonyme sur `/admin/medias`           | Redirigé                                        | Playwright                |
+| Anonyme/reader sur `/api/admin/media/uploads`  | 401/403, pas d'URL                              | Test E2E                  |
+| Editor import JPEG/PNG/WebP                    | Upload privé puis `ready`                       | Session de recette réelle |
+| Editor import PDF                              | 403                                             | Test RBAC                 |
+| Admin import PDF                               | Téléchargement privé forcé, jamais publié       | Test réel                 |
+| Mauvais MIME/extension, SVG, fichier trop gros | 400 ou `rejected`                               | Vitest + recette          |
+| Deux finalisations concurrentes                | Une seule transition réussie                    | SQL + test                |
+| URL PUT réutilisée après finalisation          | Ne change pas `private/`                        | Test réel                 |
+| URL GET privée expirée                         | Expire et refuse l'accès                        | Test réel                 |
+| Admin publie sans alt/licence                  | 409                                             | Test DB                   |
+| Admin publie image approuvée                   | Bucket public accessible ; EXIF absent          | Test réel                 |
+| Unpublish                                      | Copie publique retirée, original privé conservé | Test réel                 |
+| Archive média utilisé                          | 409                                             | SQL test                  |
+| Cleanup staging expiré                         | Nettoyage ciblé, original non touché            | Test réel                 |
+| Branch Preview et Production                   | Aucun fichier/schéma Production modifié         | Listage Neon              |
 
 ## 9. Conditions de clôture et GO/NO-GO
 

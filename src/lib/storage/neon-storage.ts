@@ -19,15 +19,32 @@ export function getNeonStorage() {
   const accessKeyId = process.env.MAPIAP_STORAGE_ACCESS_KEY_ID;
   const secretAccessKey = process.env.MAPIAP_STORAGE_SECRET_ACCESS_KEY;
 
-  if (!branch || !B04_ALLOWED_BRANCHES.has(branch) ||
-      !endpoint || !region || !accessKeyId || !secretAccessKey) return null;
+  if (
+    !branch ||
+    !B04_ALLOWED_BRANCHES.has(branch) ||
+    !endpoint ||
+    !region ||
+    !accessKeyId ||
+    !secretAccessKey
+  )
+    return null;
 
   try {
     const url = new URL(endpoint);
-    if (url.protocol !== "https:" || url.port || url.search || url.pathname !== "/" ||
-        url.username || url.password || url.hash ||
-        url.hostname !== process.env.MAPIAP_STORAGE_NEON_BRANCH_ID + ".storage.c-9.eu-central-1.aws.neon.tech" ||
-        region !== "eu-central-1") return null;
+    if (
+      url.protocol !== "https:" ||
+      url.port ||
+      url.search ||
+      url.pathname !== "/" ||
+      url.username ||
+      url.password ||
+      url.hash ||
+      url.hostname !==
+        process.env.MAPIAP_STORAGE_NEON_BRANCH_ID +
+          ".storage.c-9.eu-central-1.aws.neon.tech" ||
+      region !== "eu-central-1"
+    )
+      return null;
   } catch {
     return null;
   }
@@ -47,9 +64,17 @@ export function getNeonStorage() {
 
 export function getPublicMediaUrl(storageEndpoint: string, key: string) {
   const segments = key.split("/");
-  if (!segments.length || segments.some((segment) => !/^[a-zA-Z0-9._-]+$/.test(segment))) {
+  if (
+    !segments.length ||
+    segments.some((segment) => !/^[a-zA-Z0-9._-]+$/.test(segment))
+  ) {
     throw new Error("INVALID_PUBLIC_OBJECT_KEY");
   }
-  return storageEndpoint.replace(/\/$/, "") + "/" + MEDIA_PUBLIC_BUCKET + "/" +
-    segments.map(encodeURIComponent).join("/");
+  return (
+    storageEndpoint.replace(/\/$/, "") +
+    "/" +
+    MEDIA_PUBLIC_BUCKET +
+    "/" +
+    segments.map(encodeURIComponent).join("/")
+  );
 }

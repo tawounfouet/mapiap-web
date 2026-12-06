@@ -22,18 +22,32 @@ describe("B04 media safety policy", () => {
   });
 
   it("rejects SVG, executable names, content type mismatch, oversize", () => {
-    expect(validateMediaUpload({ ...input, mimeType: "image/svg+xml" })).toBeNull();
-    expect(validateMediaUpload({ ...input, originalFilename: "photo.jpg" })).toBeNull();
-    expect(validateMediaUpload({ ...input, originalFilename: "../../photo.webp" })).toBeNull();
-    expect(validateMediaUpload({ ...input, sizeBytes: MEDIA_LIMIT_BYTES + 1 })).toBeNull();
+    expect(
+      validateMediaUpload({ ...input, mimeType: "image/svg+xml" }),
+    ).toBeNull();
+    expect(
+      validateMediaUpload({ ...input, originalFilename: "photo.jpg" }),
+    ).toBeNull();
+    expect(
+      validateMediaUpload({ ...input, originalFilename: "../../photo.webp" }),
+    ).toBeNull();
+    expect(
+      validateMediaUpload({ ...input, sizeBytes: MEDIA_LIMIT_BYTES + 1 }),
+    ).toBeNull();
     expect(validateMediaUpload({ ...input, sizeBytes: 0 })).toBeNull();
   });
 
   it("accepts PDF as private-only input, rejects non-HTTPS source", () => {
-    expect(validateMediaUpload({
-      ...input, originalFilename: "rapport.pdf", mimeType: "application/pdf",
-    })?.policy.kind).toBe("document");
-    expect(validateMediaUpload({ ...input, sourceUrl: "http://example.test/x" })).toBeNull();
+    expect(
+      validateMediaUpload({
+        ...input,
+        originalFilename: "rapport.pdf",
+        mimeType: "application/pdf",
+      })?.policy.kind,
+    ).toBe("document");
+    expect(
+      validateMediaUpload({ ...input, sourceUrl: "http://example.test/x" }),
+    ).toBeNull();
   });
 
   it("validates object ids and neutralizes download filenames", () => {
@@ -46,15 +60,27 @@ describe("B04 media safety policy", () => {
 
 describe("B04 same-origin mutation gate", () => {
   it("rejects missing and cross-origin Origin headers", () => {
-    expect(isSameOriginMutation(new Request("https://mapiap.test/api/admin/media/uploads"))).toBe(false);
-    expect(isSameOriginMutation(new Request("https://mapiap.test/api/admin/media/uploads", {
-      headers: { origin: "https://evil.example" },
-    }))).toBe(false);
+    expect(
+      isSameOriginMutation(
+        new Request("https://mapiap.test/api/admin/media/uploads"),
+      ),
+    ).toBe(false);
+    expect(
+      isSameOriginMutation(
+        new Request("https://mapiap.test/api/admin/media/uploads", {
+          headers: { origin: "https://evil.example" },
+        }),
+      ),
+    ).toBe(false);
   });
 
   it("accepts only matching origin", () => {
-    expect(isSameOriginMutation(new Request("https://mapiap.test/api/admin/media/uploads", {
-      headers: { origin: "https://mapiap.test" },
-    }))).toBe(true);
+    expect(
+      isSameOriginMutation(
+        new Request("https://mapiap.test/api/admin/media/uploads", {
+          headers: { origin: "https://mapiap.test" },
+        }),
+      ),
+    ).toBe(true);
   });
 });

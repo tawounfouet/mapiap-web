@@ -6,7 +6,14 @@ export interface MediaRecord {
   bucket: string;
   object_key: string;
   access_scope: "private" | "public";
-  upload_state: "pending" | "validating" | "ready" | "published" | "rejected" | "quarantined" | "archived";
+  upload_state:
+    | "pending"
+    | "validating"
+    | "ready"
+    | "published"
+    | "rejected"
+    | "quarantined"
+    | "archived";
   mime_type: string;
   original_filename: string;
   size_bytes: number;
@@ -28,13 +35,18 @@ export interface MediaRecord {
 export async function getMediaDb() {
   const url = process.env.MAPIAP_MEDIA_DATABASE_URL;
   const expectedBranch = process.env.MAPIAP_MEDIA_NEON_BRANCH_ID;
-  if (!url || !expectedBranch || ![
-    "br-tiny-lab-bgnhrra9",
-    "br-morning-waterfall-bgaag1y2",
-  ].includes(expectedBranch)) return null;
+  if (
+    !url ||
+    !expectedBranch ||
+    !["br-tiny-lab-bgnhrra9", "br-morning-waterfall-bgaag1y2"].includes(
+      expectedBranch,
+    )
+  )
+    return null;
   try {
     const sql = neon(url);
-    const rows = await sql`SELECT current_setting('neon.branch_id', true) AS branch_id`;
+    const rows =
+      await sql`SELECT current_setting('neon.branch_id', true) AS branch_id`;
     if (rows[0]?.branch_id !== expectedBranch) return null;
     return sql;
   } catch {

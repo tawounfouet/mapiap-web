@@ -28,7 +28,12 @@ function showSize(bytes: number) {
   return (Number(bytes) / 1024 / 1024).toFixed(2) + " Mo";
 }
 
-export function MediaManager({ initialItems, canUpload, canPublish, canUploadDocuments }: Props) {
+export function MediaManager({
+  initialItems,
+  canUpload,
+  canPublish,
+  canUploadDocuments,
+}: Props) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -81,10 +86,13 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
       });
       if (!uploaded.ok) throw new Error("STORAGE_UPLOAD_FAILED");
 
-      const finalized = await fetch("/api/admin/media/" + reservation.id + "/finalize", {
-        method: "POST",
-        cache: "no-store",
-      });
+      const finalized = await fetch(
+        "/api/admin/media/" + reservation.id + "/finalize",
+        {
+          method: "POST",
+          cache: "no-store",
+        },
+      );
       if (!finalized.ok) throw new Error("MEDIA_FINALIZATION_FAILED");
       setFeedback("Le fichier a été contrôlé et enregistré en privé.");
       if (fileRef.current) fileRef.current.value = "";
@@ -96,25 +104,32 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
       setLicenseNote("");
       router.refresh();
     } catch {
-      setFeedback("L'import n'a pas abouti. Vérifiez le format puis réessayez.");
+      setFeedback(
+        "L'import n'a pas abouti. Vérifiez le format puis réessayez.",
+      );
     } finally {
       setBusy(false);
     }
   }
 
-  async function action(id: string, operation: "publish" | "unpublish" | "archive") {
+  async function action(
+    id: string,
+    operation: "publish" | "unpublish" | "archive",
+  ) {
     if (!canPublish || busyId) return;
-    const message = operation === "publish"
-      ? "Confirmer la publication publique de ce visuel approuvé ?"
-      : operation === "unpublish"
-        ? "Retirer la copie publique de ce visuel ?"
-        : "Archiver ce média non utilisé ?";
+    const message =
+      operation === "publish"
+        ? "Confirmer la publication publique de ce visuel approuvé ?"
+        : operation === "unpublish"
+          ? "Retirer la copie publique de ce visuel ?"
+          : "Archiver ce média non utilisé ?";
     if (!window.confirm(message)) return;
     setBusyId(id);
     setFeedback(null);
     try {
       const res = await fetch("/api/admin/media/" + id + "/" + operation, {
-        method: "POST", cache: "no-store",
+        method: "POST",
+        cache: "no-store",
       });
       if (!res.ok) throw new Error("MEDIA_OPERATION_FAILED");
       setFeedback("Opération enregistrée.");
@@ -134,10 +149,13 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
           className="border-border rounded-xl border bg-white p-6 shadow-sm"
           aria-label="Importer un média"
         >
-          <h2 className="text-brand-navy text-xl font-semibold">Importer un fichier</h2>
+          <h2 className="text-brand-navy text-xl font-semibold">
+            Importer un fichier
+          </h2>
           <p className="text-brand-gray mt-2 text-sm leading-6">
             Images JPG, PNG ou WebP {canUploadDocuments ? "et PDF privé" : ""}.
-            Limite : 5 Mo. Les fichiers sont contrôlés côté serveur avant utilisation.
+            Limite : 5 Mo. Les fichiers sont contrôlés côté serveur avant
+            utilisation.
           </p>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <label className="text-brand-navy text-sm font-medium">
@@ -145,7 +163,11 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
               <input
                 ref={fileRef}
                 type="file"
-                accept={canUploadDocuments ? ".jpg,.jpeg,.png,.webp,.pdf" : ".jpg,.jpeg,.png,.webp"}
+                accept={
+                  canUploadDocuments
+                    ? ".jpg,.jpeg,.png,.webp,.pdf"
+                    : ".jpg,.jpeg,.png,.webp"
+                }
                 required
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -154,7 +176,11 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
                 }}
                 className="border-border mt-2 block min-h-11 w-full rounded-md border p-2 text-sm"
               />
-              {filename && <span className="text-brand-gray mt-1 block text-xs">{filename}</span>}
+              {filename && (
+                <span className="text-brand-gray mt-1 block text-xs">
+                  {filename}
+                </span>
+              )}
             </label>
             <label className="text-brand-navy text-sm font-medium">
               Titre *
@@ -218,22 +244,33 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
       )}
 
       {feedback && (
-        <p className="border-border text-brand-navy rounded-md border bg-white p-3" role="status" aria-live="polite">
+        <p
+          className="border-border text-brand-navy rounded-md border bg-white p-3"
+          role="status"
+          aria-live="polite"
+        >
           {feedback}
         </p>
       )}
 
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-brand-navy text-xl font-semibold">Fichiers enregistrés</h2>
-          <span className="text-brand-gray text-sm">{initialItems.length} média(s)</span>
+          <h2 className="text-brand-navy text-xl font-semibold">
+            Fichiers enregistrés
+          </h2>
+          <span className="text-brand-gray text-sm">
+            {initialItems.length} média(s)
+          </span>
         </div>
         <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {initialItems.map((item) => (
-            <article key={item.id} className="border-border overflow-hidden rounded-xl border bg-white shadow-sm">
+            <article
+              key={item.id}
+              className="border-border overflow-hidden rounded-xl border bg-white shadow-sm"
+            >
               <div className="bg-surface-muted relative h-40">
                 {item.mime_type.startsWith("image/") &&
-                 ["ready", "published"].includes(item.upload_state) ? (
+                ["ready", "published"].includes(item.upload_state) ? (
                   <Image
                     unoptimized
                     src={"/api/admin/media/" + item.id + "/preview"}
@@ -243,19 +280,25 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
                   />
                 ) : (
                   <div className="text-brand-gray flex h-full items-center justify-center">
-                    {item.mime_type === "application/pdf" ? "Document PDF privé" : "Aperçu indisponible"}
+                    {item.mime_type === "application/pdf"
+                      ? "Document PDF privé"
+                      : "Aperçu indisponible"}
                   </div>
                 )}
               </div>
               <div className="space-y-2 p-5">
-                <h3 className="text-brand-navy break-words font-semibold">
+                <h3 className="text-brand-navy font-semibold break-words">
                   {item.title || item.original_filename}
                 </h3>
-                <p className="text-brand-gray text-xs">{STATE_LABELS[item.upload_state]}</p>
+                <p className="text-brand-gray text-xs">
+                  {STATE_LABELS[item.upload_state]}
+                </p>
                 <p className="text-brand-gray text-xs">
                   {showSize(item.size_bytes)} - {item.mime_type}
                 </p>
-                {item.alt_text && <p className="text-brand-gray text-sm">{item.alt_text}</p>}
+                {item.alt_text && (
+                  <p className="text-brand-gray text-sm">{item.alt_text}</p>
+                )}
                 <div className="flex flex-wrap gap-3 pt-2 text-sm">
                   {["ready", "published"].includes(item.upload_state) && (
                     <a
@@ -267,18 +310,23 @@ export function MediaManager({ initialItems, canUpload, canPublish, canUploadDoc
                       Télécharger
                     </a>
                   )}
-                  {canPublish && item.upload_state === "ready" &&
-                   item.mime_type.startsWith("image/") && (
-                    <button
-                      className="text-brand-teal-dark underline underline-offset-2 disabled:opacity-50"
-                      disabled={!!busyId || !item.alt_text?.trim() || !item.license_note?.trim()}
-                      onClick={() => action(item.id, "publish")}
-                      title="Texte alternatif et licence obligatoires avant publication"
-                      type="button"
-                    >
-                      Publier
-                    </button>
-                  )}
+                  {canPublish &&
+                    item.upload_state === "ready" &&
+                    item.mime_type.startsWith("image/") && (
+                      <button
+                        className="text-brand-teal-dark underline underline-offset-2 disabled:opacity-50"
+                        disabled={
+                          !!busyId ||
+                          !item.alt_text?.trim() ||
+                          !item.license_note?.trim()
+                        }
+                        onClick={() => action(item.id, "publish")}
+                        title="Texte alternatif et licence obligatoires avant publication"
+                        type="button"
+                      >
+                        Publier
+                      </button>
+                    )}
                   {canPublish && item.upload_state === "published" && (
                     <button
                       className="text-brand-teal-dark underline underline-offset-2 disabled:opacity-50"

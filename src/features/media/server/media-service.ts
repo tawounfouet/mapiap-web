@@ -18,10 +18,16 @@ import {
   validateMediaUpload,
 } from "@/features/media/model/media-policy";
 import type { MediaRecord } from "@/features/media/server/media-db";
-import { makePublicImage, verifyMediaBytes } from "@/features/media/server/verify-media";
+import {
+  makePublicImage,
+  verifyMediaBytes,
+} from "@/features/media/server/verify-media";
 import { getMediaDb } from "@/features/media/server/media-db";
 import { getAdminAccess } from "@/lib/auth/authorization";
-import { hasAdminPermission, type AdminPermission } from "@/lib/auth/permissions";
+import {
+  hasAdminPermission,
+  type AdminPermission,
+} from "@/lib/auth/permissions";
 import {
   getNeonStorage,
   MEDIA_PRIVATE_BUCKET,
@@ -42,13 +48,21 @@ function fail(status: MediaFailure["status"], code: string): MediaFailure {
 async function resolveContext(permission: AdminPermission) {
   const access = await getAdminAccess(permission);
   if (access.status !== "authorized") {
-    const status = access.status === "unauthenticated" ? 401 :
-      access.status === "forbidden" ? 403 : 503;
+    const status =
+      access.status === "unauthenticated"
+        ? 401
+        : access.status === "forbidden"
+          ? 403
+          : 503;
     return fail(status, "MEDIA_ACCESS_DENIED");
   }
   const sql = await getMediaDb();
   const storage = getNeonStorage();
-  if (!sql || !storage || process.env.MAPIAP_MEDIA_NEON_BRANCH_ID !== storage.branch) {
+  if (
+    !sql ||
+    !storage ||
+    process.env.MAPIAP_MEDIA_NEON_BRANCH_ID !== storage.branch
+  ) {
     return fail(503, "MEDIA_STORAGE_NOT_CONFIGURED");
   }
   return { ok: true as const, sql, storage, access };
@@ -59,7 +73,10 @@ export async function listMedia() {
   if (!ctx.ok) return ctx;
 
   const canWrite = hasAdminPermission(ctx.access.roles, "media.write");
-  const canReadDocuments = hasAdminPermission(ctx.access.roles, "media.documents.read");
+  const canReadDocuments = hasAdminPermission(
+    ctx.access.roles,
+    "media.documents.read",
+  );
   try {
     const rows = await ctx.sql`
       SELECT m.*
@@ -79,8 +96,10 @@ export async function reserveMediaUpload(input: unknown) {
   if (!validated) return fail(400, "INVALID_MEDIA_UPLOAD");
   const ctx = await resolveContext("media.write");
   if (!ctx.ok) return ctx;
-  if (validated.policy.kind === "document" &&
-      !hasAdminPermission(ctx.access.roles, "media.documents.write")) {
+  if (
+    validated.policy.kind === "document" &&
+    !hasAdminPermission(ctx.access.roles, "media.documents.write")
+  ) {
     return fail(403, "DOCUMENT_UPLOAD_FORBIDDEN");
   }
 
@@ -194,18 +213,26 @@ export async function finalizeMediaUpload(id: string) {
   let rejected = false;
 
   try {
-    const head = await ctx.storage.client.send(new HeadObjectCommand({
-      Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-    }));
-    if (Number(head.ContentLength) !== Number(row.size_bytes) ||
-        Number(head.ContentLength) > MEDIA_LIMIT_BYTES ||
-        head.ContentType !== row.mime_type) {
+    const head = await ctx.storage.client.send(
+      new HeadObjectCommand({
+        Bucket: MEDIA_PRIVATE_BUCKET,
+        Key: row.object_key,
+      }),
+    );
+    if (
+      Number(head.ContentLength) !== Number(row.size_bytes) ||
+      Number(head.ContentLength) > MEDIA_LIMIT_BYTES ||
+      head.ContentType !== row.mime_type
+    ) {
       rejected = true;
       throw new Error("BAD_MEDIA_HEADER");
     }
-    const received = await ctx.storage.client.send(new GetObjectCommand({
-      Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-    }));
+    const received = await ctx.storage.client.send(
+      new GetObjectCommand({
+        Bucket: MEDIA_PRIVATE_BUCKET,
+        Key: row.object_key,
+      }),
+    );
     const raw = await received.Body?.transformToByteArray();
     if (!raw) throw new Error("MEDIA_EMPTY_BODY");
     const buffer = Buffer.from(raw);
@@ -224,16 +251,19 @@ export async function finalizeMediaUpload(id: string) {
 
     // Commit validated bytes to a DIFFERENT immutable key. The presigned PUT
     // can still be reused until expiry, but only on the untrusted incoming key.
-    await ctx.storage.client.send(new PutObjectCommand({
-      Bucket: MEDIA_PRIVATE_BUCKET,
-      Key: finalKey,
-      Body: buffer,
-      ContentLength: buffer.length,
-      ContentType: row.mime_type,
-      ContentDisposition: row.mime_type === "application/pdf" ? "attachment" : "inline",
-      CacheControl: "private, no-store",
-      Metadata: { sha256 },
-    }));
+    await ctx.storage.client.send(
+      new PutObjectCommand({
+        Bucket: MEDIA_PRIVATE_BUCKET,
+        Key: finalKey,
+        Body: buffer,
+        ContentLength: buffer.length,
+        ContentType: row.mime_type,
+        ContentDisposition:
+          row.mime_type === "application/pdf" ? "attachment" : "inline",
+        CacheControl: "private, no-store",
+        Metadata: { sha256 },
+      }),
+    );
     finalObjectWritten = true;
 
     const saved = await ctx.sql`
@@ -257,24 +287,37 @@ export async function finalizeMediaUpload(id: string) {
     // Staging cleanup is best effort. A failed cleanup NEVER removes the
     // validated private original, and is handled by the maintenance runbook.
     try {
-      await ctx.storage.client.send(new DeleteObjectCommand({
-        Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-      }));
-    } catch { /* staging residue only */ }
+      await ctx.storage.client.send(
+        new DeleteObjectCommand({
+          Bucket: MEDIA_PRIVATE_BUCKET,
+          Key: row.object_key,
+        }),
+      );
+    } catch {
+      /* staging residue only */
+    }
 
     return { ok: true as const, id, state: "ready" as const, sha256 };
   } catch {
     if (!completed) {
       if (finalObjectWritten) {
         try {
-          await ctx.storage.client.send(new DeleteObjectCommand({
-            Bucket: MEDIA_PRIVATE_BUCKET, Key: finalKey,
-          }));
-        } catch { /* orphan reconciliation */ }
+          await ctx.storage.client.send(
+            new DeleteObjectCommand({
+              Bucket: MEDIA_PRIVATE_BUCKET,
+              Key: finalKey,
+            }),
+          );
+        } catch {
+          /* orphan reconciliation */
+        }
       }
       await rejectOrReleaseValidation(ctx, id, rejected);
     }
-    return fail(rejected ? 400 : 503, rejected ? "MEDIA_CONTENT_REJECTED" : "MEDIA_FINALIZE_UNAVAILABLE");
+    return fail(
+      rejected ? 400 : 503,
+      rejected ? "MEDIA_CONTENT_REJECTED" : "MEDIA_FINALIZE_UNAVAILABLE",
+    );
   }
 }
 
@@ -305,21 +348,31 @@ export async function publishMedia(id: string) {
   const publicKey = "published/" + id + "." + extension;
   let written = false;
   try {
-    const object = await ctx.storage.client.send(new GetObjectCommand({
-      Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-    }));
+    const object = await ctx.storage.client.send(
+      new GetObjectCommand({
+        Bucket: MEDIA_PRIVATE_BUCKET,
+        Key: row.object_key,
+      }),
+    );
     const raw = await object.Body?.transformToByteArray();
-    if (!raw || raw.length > MEDIA_LIMIT_BYTES) throw new Error("PRIVATE_OBJECT_MISSING");
+    if (!raw || raw.length > MEDIA_LIMIT_BYTES)
+      throw new Error("PRIVATE_OBJECT_MISSING");
     const bytes = Buffer.from(raw);
     const sha = createHash("sha256").update(bytes).digest("hex");
     if (sha !== row.checksum_sha256) throw new Error("PRIVATE_OBJECT_TAMPERED");
     await verifyMediaBytes(bytes, row.mime_type);
     const publicBytes = await makePublicImage(bytes, row.mime_type);
-    await ctx.storage.client.send(new PutObjectCommand({
-      Bucket: MEDIA_PUBLIC_BUCKET, Key: publicKey,
-      Body: publicBytes, ContentLength: publicBytes.length, ContentType: row.mime_type,
-      ContentDisposition: "inline", CacheControl: "public, max-age=60",
-    }));
+    await ctx.storage.client.send(
+      new PutObjectCommand({
+        Bucket: MEDIA_PUBLIC_BUCKET,
+        Key: publicKey,
+        Body: publicBytes,
+        ContentLength: publicBytes.length,
+        ContentType: row.mime_type,
+        ContentDisposition: "inline",
+        CacheControl: "public, max-age=60",
+      }),
+    );
     written = true;
 
     const updated = await ctx.sql`
@@ -335,20 +388,31 @@ export async function publishMedia(id: string) {
       RETURNING media_id
     `;
     if (updated.length !== 1) throw new Error("PUBLICATION_COMMIT_FAILED");
-    return { ok: true as const, id, state: "published" as const,
-      url: getPublicMediaUrl(ctx.storage.endpoint, publicKey) };
+    return {
+      ok: true as const,
+      id,
+      state: "published" as const,
+      url: getPublicMediaUrl(ctx.storage.endpoint, publicKey),
+    };
   } catch {
     if (written) {
       try {
-        await ctx.storage.client.send(new DeleteObjectCommand({
-          Bucket: MEDIA_PUBLIC_BUCKET, Key: publicKey,
-        }));
-      } catch { /* Never report publication success on uncertain state */ }
+        await ctx.storage.client.send(
+          new DeleteObjectCommand({
+            Bucket: MEDIA_PUBLIC_BUCKET,
+            Key: publicKey,
+          }),
+        );
+      } catch {
+        /* Never report publication success on uncertain state */
+      }
     }
     try {
       await ctx.sql`UPDATE public.media_assets SET upload_state = 'ready', updated_at = now()
         WHERE id = ${id}::uuid AND upload_state = 'validating'`;
-    } catch { /* manual reconciliation */ }
+    } catch {
+      /* manual reconciliation */
+    }
     return fail(503, "MEDIA_PUBLICATION_UNAVAILABLE");
   }
 }
@@ -369,9 +433,12 @@ export async function unpublishMedia(id: string) {
     }
     const key = String(claimed[0].public_object_key);
     // Delete the globally readable copy BEFORE updating the DB.
-    await ctx.storage.client.send(new DeleteObjectCommand({
-      Bucket: MEDIA_PUBLIC_BUCKET, Key: key,
-    }));
+    await ctx.storage.client.send(
+      new DeleteObjectCommand({
+        Bucket: MEDIA_PUBLIC_BUCKET,
+        Key: key,
+      }),
+    );
     const result = await ctx.sql`
       WITH changed AS (
         UPDATE public.media_assets
@@ -429,12 +496,16 @@ export async function privateMediaDownload(id: string, preview = false) {
     if (preview && !row.mime_type.startsWith("image/")) {
       return fail(400, "PREVIEW_RESTRICTED_TO_IMAGES");
     }
-    if (row.mime_type === "application/pdf" &&
-        !hasAdminPermission(ctx.access.roles, "media.documents.read")) {
+    if (
+      row.mime_type === "application/pdf" &&
+      !hasAdminPermission(ctx.access.roles, "media.documents.read")
+    ) {
       return fail(403, "PRIVATE_DOCUMENT_FORBIDDEN");
     }
-    if (row.upload_state !== "published" &&
-        !hasAdminPermission(ctx.access.roles, "media.write")) {
+    if (
+      row.upload_state !== "published" &&
+      !hasAdminPermission(ctx.access.roles, "media.write")
+    ) {
       return fail(403, "PRIVATE_MEDIA_FORBIDDEN");
     }
 
@@ -447,19 +518,28 @@ export async function privateMediaDownload(id: string, preview = false) {
     `;
     if (logged.length !== 1) return fail(503, "MEDIA_AUDIT_FAILED");
 
-    const url = await getSignedUrl(ctx.storage.client, new GetObjectCommand({
-      Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-      ResponseContentDisposition: preview ? "inline" : 'attachment; filename="' +
-        safeDownloadName(row.original_filename) + '"',
-      ResponseContentType: row.mime_type === "application/pdf"
-        ? "application/octet-stream" : row.mime_type,
-    }), { expiresIn: 60 });
+    const url = await getSignedUrl(
+      ctx.storage.client,
+      new GetObjectCommand({
+        Bucket: MEDIA_PRIVATE_BUCKET,
+        Key: row.object_key,
+        ResponseContentDisposition: preview
+          ? "inline"
+          : 'attachment; filename="' +
+            safeDownloadName(row.original_filename) +
+            '"',
+        ResponseContentType:
+          row.mime_type === "application/pdf"
+            ? "application/octet-stream"
+            : row.mime_type,
+      }),
+      { expiresIn: 60 },
+    );
     return { ok: true as const, url };
   } catch {
     return fail(503, "MEDIA_DOWNLOAD_UNAVAILABLE");
   }
 }
-
 
 export async function cleanupAbandonedUploads() {
   const ctx = await resolveContext("media.publish");
@@ -482,9 +562,12 @@ export async function cleanupAbandonedUploads() {
       const key = String(row.object_key);
       if (!/^incoming\/[0-9a-f-]{36}\.(jpg|png|webp|pdf)$/.test(key)) continue;
       try {
-        await ctx.storage.client.send(new DeleteObjectCommand({
-          Bucket: MEDIA_PRIVATE_BUCKET, Key: key,
-        }));
+        await ctx.storage.client.send(
+          new DeleteObjectCommand({
+            Bucket: MEDIA_PRIVATE_BUCKET,
+            Key: key,
+          }),
+        );
         const done = await ctx.sql`
           WITH changed AS (
             UPDATE public.media_assets
