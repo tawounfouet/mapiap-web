@@ -39,15 +39,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Format B02 changed files and export proof (temporary)
-        run: |
-          pnpm exec prettier --write "src/lib/auth/**/*.{ts,tsx}" "src/app/admin/**/*.{ts,tsx}" "src/app/api/auth/**/*.{ts,tsx}" "src/app/api/admin/**/*.{ts,tsx}" "src/features/admin/**/*.{ts,tsx}" tests/e2e/admin-access.spec.ts docs/implementation/B02_NEON_AUTH_AND_RBAC_IMPLEMENTATION.md
-          git diff --name-only | while IFS= read -r file; do
-            echo "MAPIAP_B02_FMT_BEGIN:$file"
-            base64 -w 256 "$file"
-            echo "MAPIAP_B02_FMT_END"
-          done
-
       - name: Format check
         run: pnpm format:check
 
