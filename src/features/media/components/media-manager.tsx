@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 
 import { MEDIA_LIMIT_BYTES } from "@/features/media/model/media-policy";
-import type { MediaListItem, MediaRecord } from "@/features/media/server/media-db";
+import type {
+  MediaListItem,
+  MediaRecord,
+} from "@/features/media/server/media-db";
 
 type Props = {
   initialItems: MediaListItem[];
