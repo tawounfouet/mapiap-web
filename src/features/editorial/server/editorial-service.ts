@@ -164,10 +164,10 @@ export async function transitionEditorialArticle(
       FROM actor
       WHERE a.id = ${id}::uuid AND a.status = ${previous}
         AND (a.author_id = actor.id OR ${isAdmin})
-      RETURNING a.id
+      RETURNING a.id, a.slug
     `;
     if (!rows.length) return fail(409, "INVALID_STATE_OR_FORBIDDEN");
-    return { ok: true as const, id };
+    return { ok: true as const, id, slug: String(rows[0].slug) };
   } catch {
     return fail(503, "TRANSITION_UNAVAILABLE");
   }
