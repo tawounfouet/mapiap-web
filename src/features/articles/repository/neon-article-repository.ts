@@ -38,6 +38,7 @@ async function getPublicSql() {
   const url = process.env.MAPIAP_ARTICLE_PUBLIC_DATABASE_URL;
   const branch = process.env.MAPIAP_ARTICLE_PUBLIC_NEON_BRANCH_ID;
   if (!url || !branch || !PUBLIC_ROLES[branch]) return null;
+  if (process.env.MAPIAP_EDITORIAL_NEON_BRANCH_ID !== branch) return null;
 
   try {
     const sql = neon(url);
