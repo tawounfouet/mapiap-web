@@ -7,7 +7,9 @@ const apply = process.argv.includes("--apply");
 
 if (!apply) {
   console.log("B02 dry run: no SQL executed and no account created.");
-  console.log("For a reviewed bootstrap, follow docs/implementation/B02_FIRST_ADMIN_RUNBOOK.md.");
+  console.log(
+    "For a reviewed bootstrap, follow docs/implementation/B02_FIRST_ADMIN_RUNBOOK.md.",
+  );
   process.exit(0);
 }
 
@@ -31,7 +33,9 @@ if (
   approval.trim().length < 8 ||
   !connection
 ) {
-  console.error("B02 bootstrap refused: missing review, subject, or development branch.");
+  console.error(
+    "B02 bootstrap refused: missing review, subject, or development branch.",
+  );
   process.exit(1);
 }
 
@@ -119,9 +123,13 @@ if (
   result.error ||
   result.stdout?.trim().split("\n").at(-1)?.trim() !== "1"
 ) {
-  console.error("B02 bootstrap refused or failed; no successful grant confirmed.");
+  console.error(
+    "B02 bootstrap refused or failed; no successful grant confirmed.",
+  );
   process.exit(1);
 }
 
 console.log("B02 first administrator role granted on Neon DEVELOPMENT only.");
-console.log("Record the approval reference in the private project decision log.");
+console.log(
+  "Record the approval reference in the private project decision log.",
+);
