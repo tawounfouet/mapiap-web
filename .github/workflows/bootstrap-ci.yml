@@ -36,6 +36,13 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: Generate pinned B03 lockfile for GitHub transfer (temporary)
+        run: |
+          pnpm install --lockfile-only --no-frozen-lockfile
+          echo "MAPIAP_B03_LOCK_BEGIN"
+          base64 -w 256 pnpm-lock.yaml
+          echo "MAPIAP_B03_LOCK_END"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
