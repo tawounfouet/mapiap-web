@@ -78,16 +78,16 @@ Le shell protégé `src/app/admin/(protected)/layout.tsx` restera la source d'id
 
 ## 4. Parcours par rôle
 
-| Action | Administrateur | Éditeur | Lecteur |
-| --- | --- | --- | --- |
-| Voir les articles | Oui | Oui | Oui |
-| Rechercher et filtrer | Oui | Oui | Oui |
-| Prévisualiser | Oui | Oui | Oui |
-| Créer et modifier un brouillon | Oui | Oui | Non |
-| Soumettre en relecture | Oui | Oui | Non |
-| Valider une relecture | Oui | Non | Non |
-| Simuler une publication | Oui | Non | Non |
-| Publier réellement | Non dans le prototype | Non | Non |
+| Action                         | Administrateur        | Éditeur | Lecteur |
+| ------------------------------ | --------------------- | ------- | ------- |
+| Voir les articles              | Oui                   | Oui     | Oui     |
+| Rechercher et filtrer          | Oui                   | Oui     | Oui     |
+| Prévisualiser                  | Oui                   | Oui     | Oui     |
+| Créer et modifier un brouillon | Oui                   | Oui     | Non     |
+| Soumettre en relecture         | Oui                   | Oui     | Non     |
+| Valider une relecture          | Oui                   | Non     | Non     |
+| Simuler une publication        | Oui                   | Non     | Non     |
+| Publier réellement             | Non dans le prototype | Non     | Non     |
 
 Les rôles du prototype restent des **personas UX**. Ils ne doivent pas être considérés comme la matrice RBAC B02 définitive tant qu'Yves ne l'a pas approuvée.
 
@@ -122,23 +122,23 @@ Les transitions sont uniquement en mémoire React. Avant toute future intégrati
 
 ## 7. Critères de recette UX B05
 
-| ID | Scénario | Critère d'acceptation |
-| --- | --- | --- |
-| B05-UX-01 | Ouvrir `/demo/b05` local/Preview | Interface accessible et bannière "prototype" |
-| B05-UX-02 | Ouvrir en production | `404` |
-| B05-UX-03 | Parcourir tableau de bord et liste | Navigation sans rechargement |
-| B05-UX-04 | Rechercher un article | Filtres cohérents, état vide |
-| B05-UX-05 | Créer un brouillon | Modification locale visible dans la liste |
-| B05-UX-06 | Soumettre en relecture | Statut `review` simulé |
-| B05-UX-07 | Tester le rôle Lecteur | Actions d'écriture désactivées |
-| B05-UX-08 | Tester le rôle Éditeur | Publication/validation indisponibles |
-| B05-UX-09 | Tester le rôle Admin | Validation puis publication locale |
-| B05-UX-10 | Choisir un visuel fictif | Vignette dans l'aperçu |
-| B05-UX-11 | Recharger la page | Retour aux données synthétiques initiales |
-| B05-UX-12 | Inspecter le site public `/actualites` | Aucun contenu fictif ajouté |
-| B05-UX-13 | Vérifier mobile et clavier | Navigation exploitable, contraste et labels |
-| B05-UX-14 | Contrôler les réseaux navigateur | Aucune requête Neon/Resend/Storage |
-| B05-UX-15 | Contrôler les logs | Aucun secret ou message client |
+| ID        | Scénario                               | Critère d'acceptation                        |
+| --------- | -------------------------------------- | -------------------------------------------- |
+| B05-UX-01 | Ouvrir `/demo/b05` local/Preview       | Interface accessible et bannière "prototype" |
+| B05-UX-02 | Ouvrir en production                   | `404`                                        |
+| B05-UX-03 | Parcourir tableau de bord et liste     | Navigation sans rechargement                 |
+| B05-UX-04 | Rechercher un article                  | Filtres cohérents, état vide                 |
+| B05-UX-05 | Créer un brouillon                     | Modification locale visible dans la liste    |
+| B05-UX-06 | Soumettre en relecture                 | Statut `review` simulé                       |
+| B05-UX-07 | Tester le rôle Lecteur                 | Actions d'écriture désactivées               |
+| B05-UX-08 | Tester le rôle Éditeur                 | Publication/validation indisponibles         |
+| B05-UX-09 | Tester le rôle Admin                   | Validation puis publication locale           |
+| B05-UX-10 | Choisir un visuel fictif               | Vignette dans l'aperçu                       |
+| B05-UX-11 | Recharger la page                      | Retour aux données synthétiques initiales    |
+| B05-UX-12 | Inspecter le site public `/actualites` | Aucun contenu fictif ajouté                  |
+| B05-UX-13 | Vérifier mobile et clavier             | Navigation exploitable, contraste et labels  |
+| B05-UX-14 | Contrôler les réseaux navigateur       | Aucune requête Neon/Resend/Storage           |
+| B05-UX-15 | Contrôler les logs                     | Aucun secret ou message client               |
 
 **Statut :** ces scénarios sont la recette **à exécuter**. Ils ne sont pas présumés validés au seul motif que la route compile.
 
