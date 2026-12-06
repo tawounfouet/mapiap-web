@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 
 import { signOutAdmin } from "@/features/admin/server/actions";
 import { getAdminAccess } from "@/lib/auth/authorization";
+import { hasAdminPermission } from "@/lib/auth/permissions";
 
 export const dynamic = "force-dynamic";
 
@@ -34,11 +35,22 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
               width={190}
             />
           </Link>
-          <div className="mt-9 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold">
+          <Link
+            className="mt-9 block rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold"
+            href="/admin"
+          >
             Tableau de bord
-          </div>
+          </Link>
+          {hasAdminPermission(access.roles, "contacts.read") && (
+            <Link
+              className="mt-2 block rounded-lg px-4 py-3 text-sm text-white hover:bg-white/10"
+              href="/admin/messages"
+            >
+              Messages
+            </Link>
+          )}
           <p className="mt-6 text-xs leading-6 text-white/75">
-            Actualités, pages, médias, messages et paramètres seront activés
+            Actualités, pages, médias et paramètres seront activés
             dans les lots B05 à B09.
           </p>
           <Link
