@@ -20,7 +20,7 @@ export default function ResetPasswordPage() {
       {state.success ? (
         <div aria-live="polite" className="mt-7 space-y-4" role="status">
           <p className="text-brand-navy text-sm leading-6">
-            Mot de passe modifié. Si votre e-mail n'est pas encore vérifié,
+            Mot de passe modifié. Si votre e-mail n&apos;est pas encore vérifié,
             validez-le avant votre première connexion.
           </p>
           <Link
