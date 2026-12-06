@@ -70,8 +70,7 @@ des credentials uniques placés dans un coffre :
 - Contrôler `has_table_privilege` et `current_user` sur chaque rôle avant raccordement.
 - Aucun identifiant ou mot de passe n'est consigné dans ce document.
 
-Les rôles listés ci-dessus sont des **prérequis**, ils ne sont pas déclarés créés
-par la présente modification de code.
+**Mise à jour vérifiée le 6 décembre 2026 :** en Development uniquement,\n`mapiap_editorial_dev` et `mapiap_editorial_public_dev` ont été créés\navec `NOLOGIN`. Leurs autorisations ont été contrôlées directement dans\nPostgreSQL : lecture Contact refusée pour les deux, écriture des rôles\nutilisateurs refusée, et lecture des articles bruts refusée au rôle public.\nIls ne sont pas connectables et **aucun secret runtime n'a été configuré**.\nLes scripts de reprise sont\n`db/permissions/B05_EDITORIAL_ROLES_DEVELOPMENT.sql` et\n`db/permissions/B05_EDITORIAL_ROLES_PREVIEW.sql`.
 
 ## 4. Paramètres et modes
 
@@ -112,9 +111,7 @@ node scripts/db-migrate.mjs --dry-run
 node scripts/db-migrate.mjs
 ```
 
-La création des rôles, leurs credentials et leurs grants doivent être contrôlés
-séparément. **Aucune migration n'a été appliquée automatiquement lors de la création
-de cette PR**.
+**Mise à jour opérationnelle :** la migration `0009` a été exécutée\ntransactionnellement sur Neon Development (`br-tiny-lab-bgnhrra9`) et sa\nversion apparaît au registre de migrations. Les rôles Dev à privilèges\nlimités existent mais sont `NOLOGIN`.\nAucun de ces changements n'a concerné Staging ou Production.
 
 ## 6. Matrice de recette B05 connecté
 
@@ -176,3 +173,15 @@ déploiement production et NO-GO clôture B00-B04.**
    fermer artificiellement les blockers `release/production-inputs.json`.
 
 Aucune fusion sur `main` ni changement de production n'est inclus dans cette tranche.
+
+## 10. Vérifications Neon Development effectuées
+
+- Migration `0009` appliquée uniquement sur `development`.
+- Vue `public.published_articles` créée avec `security_barrier=true`.
+- Deux rôles NOLOGIN créés, sans droits SUPERUSER, CREATEDB, CREATEROLE ou BYPASSRLS.
+- `mapiap_editorial_dev` : SELECT/UPDATE articles et INSERT révisions autorisés ; SELECT Contact et UPDATE des rôles refusés.
+- `mapiap_editorial_public_dev` : SELECT sur la vue publié autorisé ; SELECT sur table articles, SELECT Contact et UPDATE rôles refusés.
+- Vérification directe des données sur Development : **0 utilisateur, 0 rôle attribué, 0 article, 0 révision**.
+- Production : aucune table métier MAPIAP à la date du contrôle.
+
+**Pas de session réelle, pas de test d'écriture métier, pas de migration Staging et pas de GO production.**
