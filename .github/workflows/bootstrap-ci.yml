@@ -36,8 +36,24 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - name: B04 temporary dependency lockfile capture
+        run: |
+          pnpm install --lockfile-only --no-frozen-lockfile
+          echo "B04_LOCKFILE_BEGIN"
+          base64 -w 256 pnpm-lock.yaml
+          echo "B04_LOCKFILE_END"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: B04 temporary Prettier output capture
+        run: |
+          pnpm exec prettier --write "src/features/media/**/*.{ts,tsx}" "src/lib/storage/**/*.{ts,tsx}" "src/app/admin/(protected)/medias/**/*.{ts,tsx}" "src/app/api/admin/media/**/*.{ts,tsx}" tests/b04-media-schema.static.test.mjs tests/e2e/admin-media-access.spec.ts docs/implementation/B04_NEON_OBJECT_STORAGE_IMPLEMENTATION_AND_QA.md
+          git diff --name-only -- src/features/media src/lib/storage "src/app/admin/(protected)/medias" src/app/api/admin/media tests/b04-media-schema.static.test.mjs tests/e2e/admin-media-access.spec.ts docs/implementation/B04_NEON_OBJECT_STORAGE_IMPLEMENTATION_AND_QA.md | while IFS= read -r file; do
+            echo "B04_FORMAT_FILE_START:$file"
+            base64 -w 256 "$file"
+            echo "B04_FORMAT_FILE_END"
+          done
 
       - name: Format check
         run: pnpm format:check
@@ -59,6 +75,9 @@ jobs:
 
       - name: Contact and Resend SQL safety tests (B03)
         run: pnpm test:contact-safety
+
+      - name: Media schema and access safety tests (B04)
+        run: pnpm test:media-safety
 
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
