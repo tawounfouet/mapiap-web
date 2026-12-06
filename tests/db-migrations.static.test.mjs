@@ -19,6 +19,7 @@ test("les migrations sont numérotées et ordonnées", () => {
     "0007_media_exclusive_validation.sql",
     "0008_media_unpublish_transition.sql",
     "0009_published_articles_read_model.sql",
+    "0010_contact_tracking_history.sql",
   ]);
 });
 
