@@ -1,0 +1,39 @@
+name: B02 activation JSX format once
+
+on:
+  push:
+    branches:
+      - feat/mapiap-admin-messages-inbox
+    paths:
+      - .github/workflows/b02-last-format.yml
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: feat/mapiap-admin-messages-inbox
+          persist-credentials: true
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 12.5.1
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write src/app/admin/activation/page.tsx
+      - name: Commit only corrected page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/app/admin/activation/page.tsx
+          if ! git diff --cached --quiet; then
+            git commit -m "style(b02): normalize JSX text following ESLint fix"
+            git push origin HEAD:feat/mapiap-admin-messages-inbox
+          fi
