@@ -53,3 +53,15 @@ export async function getMediaDb() {
     return null;
   }
 }
+
+export type MediaListItem = Pick<
+  MediaRecord,
+  | "id"
+  | "mime_type"
+  | "original_filename"
+  | "size_bytes"
+  | "title"
+  | "alt_text"
+  | "license_note"
+  | "upload_state"
+>;

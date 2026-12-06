@@ -17,7 +17,7 @@ import {
   validMediaId,
   validateMediaUpload,
 } from "@/features/media/model/media-policy";
-import type { MediaRecord } from "@/features/media/server/media-db";
+import type { MediaListItem, MediaRecord } from "@/features/media/server/media-db";
 import {
   makePublicImage,
   verifyMediaBytes,
@@ -79,13 +79,14 @@ export async function listMedia() {
   );
   try {
     const rows = await ctx.sql`
-      SELECT m.*
+      SELECT m.id, m.mime_type, m.original_filename, m.size_bytes,
+        m.title, m.alt_text, m.license_note, m.upload_state
       FROM public.media_assets AS m
       WHERE (m.upload_state = 'published' OR ${canWrite})
         AND (m.mime_type <> 'application/pdf' OR ${canReadDocuments})
       ORDER BY m.created_at DESC LIMIT 100
     `;
-    return { ok: true as const, items: rows as unknown as MediaRecord[] };
+    return { ok: true as const, items: rows as unknown as MediaListItem[] };
   } catch {
     return fail(503, "MEDIA_LIST_UNAVAILABLE");
   }
@@ -506,11 +507,20 @@ export async function privateMediaDownload(id: string, preview = false) {
     ) {
       return fail(403, "PRIVATE_DOCUMENT_FORBIDDEN");
     }
-    if (
-      row.upload_state !== "published" &&
-      !hasAdminPermission(ctx.access.roles, "media.write")
-    ) {
-      return fail(403, "PRIVATE_MEDIA_FORBIDDEN");
+    if (!hasAdminPermission(ctx.access.roles, "media.write")) {
+      // Readers may access the explicitly released public image only.
+      // Never issue a signed URL for the private original to a reader.
+      if (
+        row.upload_state !== "published" ||
+        row.mime_type === "application/pdf" ||
+        !row.public_object_key
+      ) {
+        return fail(403, "PRIVATE_MEDIA_FORBIDDEN");
+      }
+      return {
+        ok: true as const,
+        url: getPublicMediaUrl(ctx.storage.endpoint, row.public_object_key),
+      };
     }
 
     // Private GET is audited before issuing a capability URL.
