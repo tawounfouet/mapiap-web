@@ -36,13 +36,6 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Generate B02 lockfile and print it for safe transfer (temporary)
-        run: |
-          pnpm install --lockfile-only --no-frozen-lockfile
-          echo "MAPIAP_B02_LOCKFILE_BEGIN"
-          base64 -w 256 pnpm-lock.yaml
-          echo "MAPIAP_B02_LOCKFILE_END"
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
