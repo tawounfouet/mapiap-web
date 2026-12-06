@@ -49,8 +49,16 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
               Messages
             </Link>
           )}
+          {hasAdminPermission(access.roles, "media.read") && (
+            <Link
+              className="mt-2 block rounded-lg px-4 py-3 text-sm text-white hover:bg-white/10"
+              href="/admin/medias"
+            >
+              Médiathèque
+            </Link>
+          )}
           <p className="mt-6 text-xs leading-6 text-white/75">
-            Actualités, pages, médias et paramètres seront activés dans les lots
+            Actualités, pages et paramètres seront activés dans les lots
             B05 à B09.
           </p>
           <Link
