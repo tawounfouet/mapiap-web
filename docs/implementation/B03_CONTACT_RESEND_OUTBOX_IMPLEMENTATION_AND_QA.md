@@ -14,7 +14,7 @@ Date : 2026-12-06. Statut : **développement et recette technique en cours**, sa
 | Tranche | Réalisé en développement                                                          | Limites                                      |
 | ------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
 | MAIL-00 | Formulaire public et transport legacy audités                                     | Réception cabinet non confirmée              |
-| MAIL-01 | Migrations `0001`-`0004`, contact/events/outbox                                   | Production non migrée                        |
+| MAIL-01 | Migrations `0001`-`0005`, contact/events/outbox                                   | Production non migrée                        |
 | MAIL-02 | `mapiap_submit_contact` atomique, ID stable, rate gates SQL                       | Flag `neon_outbox` non activé sur production |
 | MAIL-03 | Adaptateur Resend 6.42.0 et notification sans message complet                     | Clé et domaine Resend non configurés         |
 | MAIL-04 | Claim/lease, MAX 5 tentatives, erreur ambiguë `unknown`, retries, mise en attente | Scheduling à qualifier avant GO              |
@@ -69,3 +69,7 @@ Le test a explicitement levé l'exception `B03_TRANSACTION_ROLLBACK_OK`, annulan
 Laisser `CONTACT_NOTIFICATIONS_ENABLED=false` coupe l'envoi sans supprimer les demandes. Remettre `CONTACT_BACKEND_MODE=legacy_webhook` réactive uniquement le transport historique, si son URL et sa sécurité sont encore valides. Garder les migrations et l'outbox pour réconciliation, sans suppression SQL. Ne jamais purger des demandes non traitées pendant un rollback.
 
 **Aucun compte de production ou clé Resend n'est inventé, aucun email réel envoyé avant approbation.**
+
+## Ajustement de sécurité 0005
+
+La fonction de claim d'outbox traite exclusivement `contact_notification` pour l'agrégat `contact_request`. Elle ignore les futures tâches d'invitation ou éditoriales et ne modifie pas leurs leases expirés.
