@@ -57,6 +57,9 @@ jobs:
       - name: Initial admin bootstrap safety tests (B02)
         run: pnpm test:auth-bootstrap
 
+      - name: Contact and Resend SQL safety tests (B03)
+        run: pnpm test:contact-safety
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 

@@ -31,6 +31,7 @@ export const contactFormSchema = z.object({
       "Confirmez l’utilisation de ces informations pour répondre à votre demande.",
   }),
   website: z.string().max(0).optional(),
+  submissionId: z.uuid().optional(),
 });
 
 export type ContactFormInput = z.infer<typeof contactFormSchema>;
