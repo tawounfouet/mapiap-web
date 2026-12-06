@@ -18,7 +18,7 @@ import {
   validateMediaUpload,
 } from "@/features/media/model/media-policy";
 import type { MediaRecord } from "@/features/media/server/media-db";
-import { verifyMediaBytes } from "@/features/media/server/verify-media";
+import { makePublicImage, verifyMediaBytes } from "@/features/media/server/verify-media";
 import { getMediaDb } from "@/features/media/server/media-db";
 import { getAdminAccess } from "@/lib/auth/authorization";
 import { hasAdminPermission, type AdminPermission } from "@/lib/auth/permissions";
@@ -314,9 +314,10 @@ export async function publishMedia(id: string) {
     const sha = createHash("sha256").update(bytes).digest("hex");
     if (sha !== row.checksum_sha256) throw new Error("PRIVATE_OBJECT_TAMPERED");
     await verifyMediaBytes(bytes, row.mime_type);
+    const publicBytes = await makePublicImage(bytes, row.mime_type);
     await ctx.storage.client.send(new PutObjectCommand({
       Bucket: MEDIA_PUBLIC_BUCKET, Key: publicKey,
-      Body: bytes, ContentLength: bytes.length, ContentType: row.mime_type,
+      Body: publicBytes, ContentLength: publicBytes.length, ContentType: row.mime_type,
       ContentDisposition: "inline", CacheControl: "public, max-age=60",
     }));
     written = true;
