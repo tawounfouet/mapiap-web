@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ sql: vi.fn(), neon: vi.fn(), send: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  sql: vi.fn(),
+  neon: vi.fn(),
+  send: vi.fn(),
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("@neondatabase/serverless", () => ({ neon: mocks.neon }));
 vi.mock("resend", () => ({
@@ -27,7 +31,10 @@ describe("B03 email dispatcher", () => {
     vi.resetAllMocks();
     vi.stubEnv("CONTACT_NOTIFICATIONS_ENABLED", "true");
     vi.stubEnv("MAPIAP_DISPATCH_NEON_BRANCH_ID", "br-test");
-    vi.stubEnv("MAPIAP_DISPATCH_DATABASE_URL", "postgresql://test:pass@localhost/mapiap");
+    vi.stubEnv(
+      "MAPIAP_DISPATCH_DATABASE_URL",
+      "postgresql://test:pass@localhost/mapiap",
+    );
     vi.stubEnv("RESEND_API_KEY", "re_test");
     vi.stubEnv("CONTACT_NOTIFICATION_TO", "cabinet@example.test");
     vi.stubEnv("CONTACT_NOTIFICATION_FROM", "notifications@example.test");
@@ -37,16 +44,28 @@ describe("B03 email dispatcher", () => {
       if (strings.join("").includes("mapiap_claim_email_outbox")) return [job];
       return [{ done: true }];
     });
-    mocks.send.mockResolvedValue({ data: { id: "resend-email-1" }, error: null });
+    mocks.send.mockResolvedValue({
+      data: { id: "resend-email-1" },
+      error: null,
+    });
   });
 
   afterEach(() => vi.unstubAllEnvs());
 
   it("sends a fixed minimal email with a stable Resend idempotency key", async () => {
     const stats = await dispatchContactNotifications();
-    expect(stats).toEqual({ claimed: 1, accepted: 1, retry: 0, failed: 0, unknown: 0 });
+    expect(stats).toEqual({
+      claimed: 1,
+      accepted: 1,
+      retry: 0,
+      failed: 0,
+      unknown: 0,
+    });
     expect(mocks.send).toHaveBeenCalledWith(
-      expect.objectContaining({ to: ["cabinet@example.test"], from: "notifications@example.test" }),
+      expect.objectContaining({
+        to: ["cabinet@example.test"],
+        from: "notifications@example.test",
+      }),
       { idempotencyKey: "mapiap/contact/" + id },
     );
     expect(mocks.sql).toHaveBeenCalledTimes(2);
