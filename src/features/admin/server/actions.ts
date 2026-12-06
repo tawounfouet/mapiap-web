@@ -4,17 +4,12 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getManagedAuth } from "@/lib/auth/server";
+import type { SignInState } from "@/features/admin/model/sign-in-state";
 
 const credentialsSchema = z.object({
   email: z.email().max(254),
   password: z.string().min(1).max(512),
 });
-
-export interface SignInState {
-  error: string | null;
-}
-
-export const initialSignInState: SignInState = { error: null };
 
 export async function signInAdmin(
   _previous: SignInState,

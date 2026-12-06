@@ -3,10 +3,10 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 
-import {
-  initialSignInState,
-  signInAdmin,
-} from "@/features/admin/server/actions";
+import { signInAdmin } from "@/features/admin/server/actions";
+import type { SignInState } from "@/features/admin/model/sign-in-state";
+
+const initialSignInState: SignInState = { error: null };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
