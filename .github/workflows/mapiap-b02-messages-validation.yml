@@ -1,0 +1,51 @@
+name: MAPIAP B02 and Messages validation
+
+on:
+  push:
+    branches:
+      - feat/mapiap-admin-messages-inbox
+  pull_request:
+    branches:
+      - feat/mapiap-b05-neon-editorial-integration
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mapiap-admin-messages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with:
+          version: 12.5.1
+          run_install: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install exact dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Activation security contracts
+        run: pnpm test:admin-activation
+      - name: Messages workflow security contracts
+        run: pnpm test:messages-admin
+      - name: Unit tests
+        run: pnpm test:run
+      - name: Build Next.js
+        run: pnpm build

@@ -38,6 +38,15 @@ export default function AdminSignInPage() {
           donne pas de droits de publication.
         </p>
         <SignInForm />
+        <p className="text-brand-gray mt-5 text-center text-sm">
+          Première connexion sans mot de passe ?{" "}
+          <Link
+            className="text-brand-teal-dark font-semibold underline"
+            href="/admin/activation"
+          >
+            Recevoir un lien temporaire
+          </Link>
+        </p>
         <p className="text-brand-gray mt-6 text-xs">
           Aucun compte ne peut être créé librement depuis cette page.
         </p>

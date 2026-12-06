@@ -66,6 +66,12 @@ jobs:
       - name: B05 editorial backend security contract tests
         run: pnpm test:editorial-safety
 
+      - name: First admin Magic Link activation safety tests
+        run: pnpm test:admin-activation
+
+      - name: Admin messages inbox and workflow safety tests
+        run: pnpm test:messages-admin
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 
