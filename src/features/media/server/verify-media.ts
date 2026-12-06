@@ -24,3 +24,23 @@ export async function verifyMediaBytes(bytes: Buffer, declaredType: string) {
   return { width: meta.width, height: meta.height };
 }
 
+
+
+export async function makePublicImage(bytes: Buffer, mime: string) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) {
+    throw new Error("PUBLIC_IMAGE_ONLY");
+  }
+  const sharp = (await import("sharp")).default;
+  const instance = sharp(bytes, { failOn: "error", limitInputPixels: 40_000_000 }).rotate();
+  const output = mime === "image/jpeg"
+    ? await instance.jpeg({ quality: 85 }).toBuffer()
+    : mime === "image/webp"
+      ? await instance.webp({ quality: 85 }).toBuffer()
+      : await instance.png({ compressionLevel: 9 }).toBuffer();
+  if (output.length < 1 || output.length > MEDIA_LIMIT_BYTES) {
+    throw new Error("PUBLIC_IMAGE_TOO_LARGE");
+  }
+  // Sharp strips EXIF/GPS and other metadata unless keepMetadata is requested.
+  await verifyMediaBytes(output, mime);
+  return output;
+}
