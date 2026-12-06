@@ -46,5 +46,9 @@ export async function transitionArticleAction(form: FormData) {
   }
   revalidatePath("/admin/actualites");
   revalidatePath("/admin/actualites/" + result.id);
+  if (next === "published") {
+    revalidatePath("/actualites");
+    revalidatePath("/actualites/" + result.slug);
+  }
   redirect("/admin/actualites/" + result.id);
 }
