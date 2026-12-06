@@ -63,6 +63,9 @@ jobs:
       - name: Media schema and access safety tests (B04)
         run: pnpm test:media-safety
 
+      - name: B05 editorial backend security contract tests
+        run: pnpm test:editorial-safety
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 
