@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 
-const script = new URL("../scripts/b02-bootstrap-first-admin.mjs", import.meta.url);
+const script = new URL(
+  "../scripts/b02-bootstrap-first-admin.mjs",
+  import.meta.url,
+);
 
 test("B02 bootstrap dry-run does not need secrets or mutate a DB", () => {
   const result = spawnSync(process.execPath, [script.pathname, "--dry-run"], {
