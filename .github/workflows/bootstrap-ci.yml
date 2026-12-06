@@ -60,6 +60,9 @@ jobs:
       - name: Contact and Resend SQL safety tests (B03)
         run: pnpm test:contact-safety
 
+      - name: Media schema and access safety tests (B04)
+        run: pnpm test:media-safety
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 
