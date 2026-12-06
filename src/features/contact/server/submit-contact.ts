@@ -124,6 +124,23 @@ export async function submitContactForm(
     }
     const outcome = await persistContact(result.data);
     if (outcome === "saved" || outcome === "duplicate") {
+      // Best-effort near-real-time dispatch, but never block Contact on email.
+      // Scheduled recovery independently handles known provider rejections.
+      if (outcome === "saved" && process.env.CONTACT_NOTIFICATIONS_ENABLED === "true") {
+        try {
+          const { after } = await import("next/server");
+          after(async () => {
+            try {
+              const { dispatchContactNotifications } = await import("@/features/email/server/dispatcher");
+              await dispatchContactNotifications();
+            } catch {
+              // The durable outbox remains the source of truth.
+            }
+          });
+        } catch {
+          // No timer in memory; the scheduled worker remains the fallback.
+        }
+      }
       return { status: "success", message: "Votre demande a bien été enregistrée par le cabinet." };
     }
     if (outcome === "rate_limited") {
