@@ -19,10 +19,10 @@ Neon Auth ne détermine pas automatiquement les droits métiers : prévoir la v�
 
 ## Neon Object Storage
 
-| Bucket sur development | Accès | Rôle |
-|---|---|---|
-| `mapiap-public-media` | `public_read` | Médias publics approuvés uniquement |
-| `mapiap-private-documents` | `private` | Documents réservés aux administrateurs et médias en préparation |
+| Bucket sur development     | Accès         | Rôle                                                            |
+| -------------------------- | ------------- | --------------------------------------------------------------- |
+| `mapiap-public-media`      | `public_read` | Médias publics approuvés uniquement                             |
+| `mapiap-private-documents` | `private`     | Documents réservés aux administrateurs et médias en préparation |
 
 Buckets créés mais vides à cette étape. Aucun document du cabinet n'a été déposé. L'upload signé, la validation MIME et taille, les scans, la vérification d'autorisation, la promotion contrôlée et la purge restent **à implémenter** dans B04.
 
