@@ -2,9 +2,9 @@
 
 - Projet : MAPIAP Audit & Conseils
 - Date d'ouverture : 2026-12-06
-- Baseline GitHub : \`main\` @ \`bf3668f9bffbcfdb96dce20800e61eb60b417bb2\`
+- Baseline GitHub : `main` @ `bf3668f9bffbcfdb96dce20800e61eb60b417bb2`
 - Statut : EXÉCUTION TECHNIQUE EN COURS - AUCUN GO PRODUCTION
-- Découpage de référence : \`MAPIAP_BACKEND_ADMIN_AND_EMAIL_IMPLEMENTATION_PLAN.md\` (hors dépôt au début de B00).
+- Découpage de référence : `MAPIAP_BACKEND_ADMIN_AND_EMAIL_IMPLEMENTATION_PLAN.md` (hors dépôt au début de B00).
 - Propriétaire métier des décisions : MAPIAP (validation requise). Responsable d'exécution technique : WebTech.
 
 ## Inventaire vérifié
@@ -12,9 +12,9 @@
 | Domaine | Existant sur main | Travail ciblé |
 |---|---|---|
 | Frontend | Next.js 16.3.6, React 19.3.0, Zod 4.6.5 | Conserver et étendre |
-| Design | \`src/design-system/{tokens,typography,motion}.css\`, \`public/brand\` | Réutilisation, RC-010 ouvert |
-| Contact | \`src/features/contact/server/submit-contact.ts\` (webhook HTTPS) | Postgres + outbox + Resend |
-| Editorial | \`ArticleRepository\` local/CMS HTTP ; Draft Mode + revalidation | Adapter Neon sans régression |
+| Design | `src/design-system/{tokens,typography,motion}.css`, `public/brand` | Réutilisation, RC-010 ouvert |
+| Contact | `src/features/contact/server/submit-contact.ts` (webhook HTTPS) | Postgres + outbox + Resend |
+| Editorial | `ArticleRepository` local/CMS HTTP ; Draft Mode + revalidation | Adapter Neon sans régression |
 | Site public | Accueil, Cabinet, Expertises, Actualités, Contact, pages légales | URLs inchangées |
 | Qualité | Vitest, Playwright, ESLint, TypeScript, release check | Tests ajoutés par lot |
 | Admin / Neon / Resend | Pas de backend intégré identifié sur main | À implémenter |
@@ -22,15 +22,15 @@
 
 ## Ressources Neon effectivement créées
 
-- Projet **dédié** : \`mapiap-backend\`, identifiant \`red-surf-55645358\`
-- Région : \`aws-eu-central-1\` (Francfort), PostgreSQL 17
-- Branche par défaut : \`production\` (\`br-purple-cloud-bg4w0dl1\`)
-- Branche de développement : \`development\` (\`br-tiny-lab-bgnhrra9\`)
-- Branche de prévisualisation : \`staging-preview\` (\`br-morning-waterfall-bgaag1y2\`)
+- Projet **dédié** : `mapiap-backend`, identifiant `red-surf-55645358`
+- Région : `aws-eu-central-1` (Francfort), PostgreSQL 17
+- Branche par défaut : `production` (`br-purple-cloud-bg4w0dl1`)
+- Branche de développement : `development` (`br-tiny-lab-bgnhrra9`)
+- Branche de prévisualisation : `staging-preview` (`br-morning-waterfall-bgaag1y2`)
 - Date : 2026-12-06
 - Aucun mot de passe ni chaîne de connexion dans ce document.
 
-**Limitation du plan Neon :** la protection native de branche a échoué avec la réponse de forfait « Protected branches aren't available on your current plan ». La branche \`production\` reste **non protégée au niveau fournisseur**. Interdiction contractuelle d'exécuter des migrations ou de brancher une Preview à \`production\` tant que cette limitation n'a pas été compensée et explicitement acceptée.
+**Limitation du plan Neon :** la protection native de branche a échoué avec la réponse de forfait « Protected branches aren't available on your current plan ». La branche `production` reste **non protégée au niveau fournisseur**. Interdiction contractuelle d'exécuter des migrations ou de brancher une Preview à `production` tant que cette limitation n'a pas été compensée et explicitement acceptée.
 
 ## Décisions de travail (non équivalentes à validation client)
 
@@ -66,7 +66,7 @@
 2. Aucun secret, token, email réel ni donnée personnelle en dépôt ou logs.
 3. Aucune migration destructive ou initialisation de données réelles.
 4. Le statut READY Vercel, une CI verte et les maquettes Admin ne valent pas GO.
-5. Conserver les gates \`RC-001\` à \`RC-013\` de \`release/production-inputs.json\`.
+5. Conserver les gates `RC-001` à `RC-013` de `release/production-inputs.json`.
 
 ## État de sortie du lot
 
