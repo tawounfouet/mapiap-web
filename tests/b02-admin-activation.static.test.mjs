@@ -13,6 +13,11 @@ test("first-admin activation uses official Neon client Magic Link without open s
   assert.match(form, /signIn.magicLink/);
   assert.match(form, /callbackURL: "\/admin\/activation-verification"/);
   assert.doesNotMatch(form, /\b(updateUserRole|app_user_roles|INSERT INTO)\b/);
+  const proxy = read("src/app/api/auth/[...path]/route.ts");
+  assert.match(proxy, /sign-in\/magic-link/);
+  assert.match(proxy, /MAPIAP_FIRST_ADMIN_EMAIL/);
+  assert.match(proxy, /VERCEL_ENV === "production"/);
+  assert.match(proxy, /MAPIAP_AUTHZ_NEON_BRANCH_ID/);
 });
 
 test("session confirmation does not grant privileges and requires verified email", () => {
