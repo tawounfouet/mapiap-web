@@ -38,6 +38,20 @@ export default function AdminSignInPage() {
           donne pas de droits de publication.
         </p>
         <SignInForm />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <Link
+            className="text-brand-teal-dark font-medium underline underline-offset-4"
+            href="/admin/mot-de-passe-oublie"
+          >
+            Mot de passe oublié ?
+          </Link>
+          <Link
+            className="text-brand-teal-dark font-medium underline underline-offset-4"
+            href="/admin/verifier-email"
+          >
+            Vérifier mon e-mail
+          </Link>
+        </div>
         <p className="text-brand-gray mt-6 text-xs">
           Aucun compte ne peut être créé librement depuis cette page.
         </p>
