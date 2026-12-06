@@ -21,7 +21,7 @@ type OtpResult = { error?: unknown };
 interface NeonEmailOtp {
   sendVerificationOtp(input: {
     email: string;
-    type: "forget-password" | "email-verification";
+    type: "email-verification";
   }): Promise<OtpResult>;
   resetPassword(input: {
     email: string;
