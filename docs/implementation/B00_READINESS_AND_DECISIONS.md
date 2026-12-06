@@ -77,3 +77,8 @@
 - [ ] Déploiement/raccordement applicatif autorisé (non encore acquis).
 
 **À cette étape : B00 technique partiel, pas de déploiement.**
+## Mise à jour du 2026-12-06 - Bootstrap de développement
+
+- Neon Managed Auth (Better Auth) a été provisionné sur `development`, avec inscription publique désactivée, vérification email requise et révocation des sessions au reset du mot de passe.
+- Buckets `mapiap-public-media` (`public_read`) et `mapiap-private-documents` (`private`) créés sur `development`, sans fichier réel.
+- Cette opération ne vaut pas implémentation du back-office ou des uploads. Voir `B02_B04_DEV_RESOURCE_BOOTSTRAP.md` pour les contrôles et les tests restant à produire.
