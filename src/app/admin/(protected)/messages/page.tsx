@@ -27,7 +27,7 @@ export default async function AdminMessagesPage() {
       </p>
       <h1 className="text-brand-navy mt-2 text-3xl font-semibold">Messages</h1>
       <p className="text-brand-gray mt-2 leading-7">
-        Demandes enregistrées dans Neon. L'état du message est distinct de sa
+        Demandes enregistrées dans Neon. L&apos;état du message est distinct de sa
         notification Resend.
       </p>
       <div className="border-border mt-8 overflow-x-auto rounded-lg border bg-white">
