@@ -27,7 +27,8 @@
     "db:dry-run": "node scripts/db-migrate.mjs --dry-run",
     "test:db-schema": "node --test tests/db-migrations.static.test.mjs",
     "auth:bootstrap:dry-run": "node scripts/b02-bootstrap-first-admin.mjs --dry-run",
-    "test:auth-bootstrap": "node --test tests/b02-admin-bootstrap.static.test.mjs"
+    "test:auth-bootstrap": "node --test tests/b02-admin-bootstrap.static.test.mjs",
+    "test:contact-safety": "node --test tests/b03-sql-security.static.test.mjs"
   },
   "dependencies": {
     "@neon/auth": "0.8.2",
@@ -37,6 +38,7 @@
     "next": "16.3.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "resend": "6.42.0",
     "server-only": "0.0.1",
     "tailwind-merge": "3.7.0",
     "zod": "4.6.5"
