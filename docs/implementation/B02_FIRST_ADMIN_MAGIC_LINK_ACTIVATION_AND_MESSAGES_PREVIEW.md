@@ -37,7 +37,7 @@ Les routes ajoutées :
 - `/admin/connexion` : conserve le parcours mot de passe et propose
   le parcours du lien temporaire.
 
-La Server Action est limitée à l'e-mail exact fixé dans
+La route serveur `/api/auth/[...path]` filtre les demandes Magic Link sur l'e-mail exact fixé dans
 `MAPIAP_FIRST_ADMIN_EMAIL` sur la branche Preview et refuse Vercel Production,
 les autres branches Neon et l'absence de configuration d'authentification.
 
@@ -116,3 +116,9 @@ NO-GO publication et clôture métier tant que les tests ne sont pas prouvés.**
 - La configuration automatique du mot de passe SQL du rôle de gestion a été refusée par le contrôle de sécurité de l'outil ; **`mapiap_messages_manage_dev` a été remis et vérifié en `NOLOGIN`**. Ce secret doit être provisionné dans le processus approuvé, sans récupération ou transfert automatisé de credentials.
 
 Aucune étape de ce dossier ne permet de contourner `emailVerified` ou l'approbation du premier administrateur.
+
+La demande de lien utilise le client officiel `@neon/auth/next` :
+le proxy serveur autorise uniquement l'e-mail approuvé sur la branche Development,
+retourne une réponse neutre aux autres adresses et ne permet jamais de création
+de compte. Le SDK serveur ne propose pas `signIn.magicLink` dans la version
+installée, d'où cette séparation client / proxy serveur.
