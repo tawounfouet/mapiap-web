@@ -27,17 +27,17 @@ Date : 2026-12-06. Statut du lot : **implémenté et qualifié sur Preview, réc
 
 ## Inventaire de sécurité vérifié sur Neon Development
 
-| Contrôle | Constat |
-| --- | --- |
-| Inscription publique Neon Auth | Désactivée |
-| Email vérifié requis | Oui |
-| Rôle SQL `mapiap_authz_dev` | Présent, SELECT limité à `app_users` et `app_user_roles` |
-| SELECT sur `contact_requests` | Refusé |
-| UPDATE sur `app_user_roles` | Refusé |
-| CREATE dans `public` | Refusé |
-| Utilisateurs applicatifs au dernier contrôle | 0 |
-| Attributions applicatives au dernier contrôle | 0 |
-| Tables applicatives sur Neon Production | 0, aucune migration B02 de production |
+| Contrôle                                      | Constat                                                  |
+| --------------------------------------------- | -------------------------------------------------------- |
+| Inscription publique Neon Auth                | Désactivée                                               |
+| Email vérifié requis                          | Oui                                                      |
+| Rôle SQL `mapiap_authz_dev`                   | Présent, SELECT limité à `app_users` et `app_user_roles` |
+| SELECT sur `contact_requests`                 | Refusé                                                   |
+| UPDATE sur `app_user_roles`                   | Refusé                                                   |
+| CREATE dans `public`                          | Refusé                                                   |
+| Utilisateurs applicatifs au dernier contrôle  | 0                                                        |
+| Attributions applicatives au dernier contrôle | 0                                                        |
+| Tables applicatives sur Neon Production       | 0, aucune migration B02 de production                    |
 
 ## Preuves automatisées
 
@@ -49,13 +49,13 @@ Date : 2026-12-06. Statut du lot : **implémenté et qualifié sur Preview, réc
 
 ## Scénarios de recette fonctionnelle avec un vrai titulaire
 
-| Scénario | Statut |
-| --- | --- |
-| Login réel email vérifié | En attente de titulaire confirmé |
-| Accès réel `admin` : 200 et dashboard | En attente de compte habilité |
-| Compte réel sans rôle : 403 | En attente de compte d'essai autorisé |
-| Suspension et révocation du compte d'essai | En attente de compte d'essai autorisé |
-| Déconnexion, session invalidée et réaccès refusé | En attente de compte d'essai autorisé |
+| Scénario                                          | Statut                                   |
+| ------------------------------------------------- | ---------------------------------------- |
+| Login réel email vérifié                          | En attente de titulaire confirmé         |
+| Accès réel `admin` : 200 et dashboard             | En attente de compte habilité            |
+| Compte réel sans rôle : 403                       | En attente de compte d'essai autorisé    |
+| Suspension et révocation du compte d'essai        | En attente de compte d'essai autorisé    |
+| Déconnexion, session invalidée et réaccès refusé  | En attente de compte d'essai autorisé    |
 | Contrôle effectif 503 quand Neon est indisponible | Test simulé, chaos-test réel à planifier |
 
 ## Décisions et validations bloquantes
