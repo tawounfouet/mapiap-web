@@ -10,7 +10,7 @@ Ce dossier contient les migrations SQL **forward-only**. L'application Next.js p
 - `development` : `br-tiny-lab-bgnhrra9` - migrations 0001/0002 appliquées, vérifiées.
 - `staging-preview` : `br-morning-waterfall-bgaag1y2` - pas encore migrée ni reliée à Vercel.
 
-**Attention :** la branche production n'est pas protégée nativement sur ce forfait. Le script refuse tout ID différent des deux branches non-production connues. Il reste impératif de vérifier que la `DATABASE_URL` cible réellement cette branche ; la variable d'ID seule ne vérifie pas le réseau.
+**Attention :** la branche production n'est pas protégée nativement sur ce forfait. Le script refuse tout ID différent des deux branches non-production connues. Le script vérifie directement `current_setting('neon.branch_id', true)` sur la connexion PostgreSQL et exige une égalité stricte avec `MAPIAP_NEON_BRANCH_ID` avant toute migration. La revue humaine du mapping reste obligatoire.
 
 ## Exécuter sur une branche non-production
 
