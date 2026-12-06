@@ -39,15 +39,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Temporary format B03 files for review
-        run: |
-          pnpm exec prettier --write docs/implementation/B03_CONTACT_RESEND_OUTBOX_IMPLEMENTATION_AND_QA.md "src/app/admin/(protected)/messages/**/*.{ts,tsx}" "src/app/api/internal/email-dispatch/**/*.{ts,tsx}" "src/app/api/webhooks/resend/**/*.{ts,tsx}" src/components/forms/contact-form.tsx "src/features/contact/**/*.{ts,tsx}" "src/features/email/**/*.{ts,tsx}" tests/b03-sql-security.static.test.mjs tests/db-migrations.static.test.mjs
-          git diff --name-only -- docs/implementation/B03_CONTACT_RESEND_OUTBOX_IMPLEMENTATION_AND_QA.md src/app src/components/forms/contact-form.tsx src/features/contact src/features/email tests | while IFS= read -r file; do
-            echo "B03_FORMAT_FILE_START:$file"
-            base64 -w 256 "$file"
-            echo "B03_FORMAT_FILE_END"
-          done
-
       - name: Format check
         run: pnpm format:check
 
