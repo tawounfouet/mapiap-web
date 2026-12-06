@@ -1,3 +1,4 @@
+import { isSameOriginMutation } from "@/features/media/model/media-origin";
 import { reserveMediaUpload } from "@/features/media/server/media-service";
 
 export const runtime = "nodejs";
@@ -5,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "private, no-store" };
+  if (!isSameOriginMutation(request)) return Response.json({ error: "CROSS_ORIGIN_REQUEST" }, { status: 403, headers });
   if (Number(request.headers.get("content-length")) > 16_384) {
     return Response.json({ error: "UPLOAD_METADATA_TOO_LARGE" }, { status: 413, headers });
   }
