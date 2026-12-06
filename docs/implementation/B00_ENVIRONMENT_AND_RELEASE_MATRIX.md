@@ -42,3 +42,6 @@ Les autres gates restent présents et inchangés dans `release/production-inputs
 4. Rôle runtime à privilège limité, aucun droit DDL.
 5. Runbook de restauration essayé sur branche non-production.
 6. Aucun changement de l'état de release sans preuve de réception effective ou validation client.
+## Mise à jour du 2026-12-06
+
+Auth et Object Storage ont été provisionnés **sur development uniquement**. Les buckets `mapiap-public-media` et `mapiap-private-documents` existent sur cette branche. Les lignes de la matrice ci-dessus décrivent encore les exigences d'isolation applicative et les destinations à relier dans Vercel. Aucun compte de production ou bucket de production n'a été configuré.
