@@ -1,4 +1,4 @@
-export type ContentSource = "local" | "cms";
+export type ContentSource = "local" | "cms" | "neon";
 
 export interface CmsContentConfig {
   endpoint: URL;
@@ -8,6 +8,14 @@ export interface CmsContentConfig {
 export function getContentSource(): ContentSource {
   const configuredSource = process.env.CONTENT_SOURCE?.trim() || "local";
 
+  if (configuredSource === "neon") {
+    if (process.env.VERCEL_ENV === "production") {
+      throw new Error(
+        "Neon editorial publication is not approved for production.",
+      );
+    }
+    return "neon";
+  }
   if (configuredSource === "local" || configuredSource === "cms") {
     return configuredSource;
   }
