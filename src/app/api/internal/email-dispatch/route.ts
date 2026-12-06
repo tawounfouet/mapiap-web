@@ -6,17 +6,22 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function isAuthorized(request: Request) {
-  const secret = process.env.EMAIL_DISPATCHER_SECRET;
-  if (!secret || secret.length < 32) return false;
+  const allowedSecrets = [process.env.EMAIL_DISPATCHER_SECRET, process.env.CRON_SECRET]
+    .filter((secret): secret is string => !!secret && secret.length >= 32);
+  if (allowedSecrets.length === 0) return false;
   const token = request.headers.get("authorization")?.replace(/^Bearer /i, "") ?? "";
-  const expected = createHash("sha256").update(secret).digest();
   const supplied = createHash("sha256").update(token).digest();
-  return timingSafeEqual(expected, supplied);
+  return allowedSecrets.some((secret) => {
+    const expected = createHash("sha256").update(secret).digest();
+    return timingSafeEqual(expected, supplied);
+  });
 }
 
 async function run(request: Request) {
   const headers = { "Cache-Control": "no-store" };
-  if (!process.env.EMAIL_DISPATCHER_SECRET || process.env.EMAIL_DISPATCHER_SECRET.length < 32) {
+  if (![process.env.EMAIL_DISPATCHER_SECRET, process.env.CRON_SECRET].some(
+    (secret) => !!secret && secret.length >= 32,
+  )) {
     return Response.json({ error: "DISPATCH_NOT_CONFIGURED" }, { status: 503, headers });
   }
   if (!isAuthorized(request)) {
