@@ -288,6 +288,8 @@ export async function publishMedia(id: string) {
       WHERE m.id = ${id}::uuid AND m.upload_state = 'ready'
         AND m.mime_type IN ('image/jpeg', 'image/png', 'image/webp')
         AND m.checksum_sha256 IS NOT NULL
+        AND length(btrim(coalesce(m.alt_text, ''))) > 0
+        AND length(btrim(coalesce(m.license_note, ''))) > 0
       RETURNING m.*
     `;
     if (rows.length !== 1) return fail(409, "MEDIA_NOT_PUBLISHABLE");
@@ -408,7 +410,7 @@ export async function archiveMedia(id: string) {
   }
 }
 
-export async function privateMediaDownload(id: string) {
+export async function privateMediaDownload(id: string, preview = false) {
   if (!validMediaId(id)) return fail(400, "INVALID_MEDIA_ID");
   const ctx = await resolveContext("media.read");
   if (!ctx.ok) return ctx;
@@ -420,6 +422,9 @@ export async function privateMediaDownload(id: string) {
     `;
     if (rows.length !== 1) return fail(404, "MEDIA_NOT_FOUND");
     const row = rows[0] as unknown as MediaRecord;
+    if (preview && !row.mime_type.startsWith("image/")) {
+      return fail(400, "PREVIEW_RESTRICTED_TO_IMAGES");
+    }
     if (row.mime_type === "application/pdf" &&
         !hasAdminPermission(ctx.access.roles, "media.documents.read")) {
       return fail(403, "PRIVATE_DOCUMENT_FORBIDDEN");
@@ -440,7 +445,7 @@ export async function privateMediaDownload(id: string) {
 
     const url = await getSignedUrl(ctx.storage.client, new GetObjectCommand({
       Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
-      ResponseContentDisposition: 'attachment; filename="' +
+      ResponseContentDisposition: preview ? "inline" : 'attachment; filename="' +
         safeDownloadName(row.original_filename) + '"',
     }), { expiresIn: 60 });
     return { ok: true as const, url };
