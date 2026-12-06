@@ -73,6 +73,15 @@ function psql(args) {
 }
 
 try {
+  const connectedBranchId = psql([
+    "-t",
+    "-A",
+    "-c",
+    "SELECT current_setting('neon.branch_id', true)",
+  ]);
+  if (connectedBranchId !== branchId) {
+    throw new Error("Branche Neon réelle différente de MAPIAP_NEON_BRANCH_ID.");
+  }
   let hasJournal =
     psql([
       "-t",
