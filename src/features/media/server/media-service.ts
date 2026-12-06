@@ -459,3 +459,50 @@ export async function privateMediaDownload(id: string, preview = false) {
     return fail(503, "MEDIA_DOWNLOAD_UNAVAILABLE");
   }
 }
+
+
+export async function cleanupAbandonedUploads() {
+  const ctx = await resolveContext("media.publish");
+  if (!ctx.ok) return ctx;
+
+  try {
+    // Cleanup is intentionally limited to the untrusted incoming/ prefix.
+    // Never delete a validated private original, even if its status is
+    // "validating" after a failed publish or unpublish.
+    const rows = await ctx.sql`
+      SELECT id, object_key
+      FROM public.media_assets
+      WHERE object_key LIKE 'incoming/%'
+        AND upload_state IN ('pending', 'validating')
+        AND pending_expires_at < now() - interval '24 hours'
+      ORDER BY created_at ASC LIMIT 20
+    `;
+    let cleaned = 0;
+    for (const row of rows) {
+      const key = String(row.object_key);
+      if (!/^incoming\/[0-9a-f-]{36}\.(jpg|png|webp|pdf)$/.test(key)) continue;
+      try {
+        await ctx.storage.client.send(new DeleteObjectCommand({
+          Bucket: MEDIA_PRIVATE_BUCKET, Key: key,
+        }));
+        const done = await ctx.sql`
+          WITH changed AS (
+            UPDATE public.media_assets
+            SET upload_state = 'rejected', updated_at = now()
+            WHERE id = ${row.id}::uuid AND object_key = ${key}
+              AND upload_state IN ('pending', 'validating')
+            RETURNING id
+          )
+          INSERT INTO public.media_events(media_id, event_type)
+          SELECT id, 'cleanup' FROM changed RETURNING media_id
+        `;
+        if (done.length === 1) cleaned++;
+      } catch {
+        // Retry through a later admin-invoked maintenance request.
+      }
+    }
+    return { ok: true as const, examined: rows.length, cleaned };
+  } catch {
+    return fail(503, "MEDIA_CLEANUP_UNAVAILABLE");
+  }
+}
