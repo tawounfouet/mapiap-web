@@ -52,28 +52,6 @@ export function validMediaId(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-export async function verifyMediaBytes(bytes: Buffer, declaredType: string) {
-  if (bytes.length < 1 || bytes.length > MEDIA_LIMIT_BYTES || !MEDIA_TYPES[declaredType]) {
-    throw new Error("INVALID_MEDIA_SIZE");
-  }
-  const { fileTypeFromBuffer } = await import("file-type");
-  const sniffed = await fileTypeFromBuffer(bytes);
-  if (!sniffed || sniffed.mime !== declaredType) {
-    throw new Error("MIME_MISMATCH");
-  }
-  if (declaredType === "application/pdf") {
-    // PDFs never enter the public bucket in B04 P0.
-    return { width: null, height: null };
-  }
-  const sharp = (await import("sharp")).default;
-  const meta = await sharp(bytes, { failOn: "error", limitInputPixels: 40_000_000 }).metadata();
-  if (!meta.width || !meta.height || meta.width > 8192 || meta.height > 8192 ||
-      meta.pages && meta.pages > 1 || meta.width * meta.height > 40_000_000) {
-    throw new Error("INVALID_IMAGE_DIMENSIONS");
-  }
-  return { width: meta.width, height: meta.height };
-}
-
 export function safeDownloadName(name: string) {
   const clean = name.replace(/[\r\n"\\\/\u0000-\u001f\u007f]/g, "_").slice(0, 180);
   return clean || "mapiap-media";
