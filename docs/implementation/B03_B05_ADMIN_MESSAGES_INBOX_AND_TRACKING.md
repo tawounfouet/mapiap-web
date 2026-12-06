@@ -152,3 +152,24 @@ sont des prérequis à la recette de mise à jour des messages.
 
 **Décision : GO poursuite développement UI/BDD sur branche dédiée ;
 NO-GO déploiement production et NO-GO clôture B02/B03/B05.**
+
+## 9. Mise à jour opérationnelle - Neon Development
+
+Le 6 décembre 2026, la migration additive `0010` et le script de permissions
+Development ont été appliqués transactionnellement sur la branche Neon
+`br-tiny-lab-bgnhrra9` du projet `mapiap-backend`.
+
+Vérifications directes PostgreSQL :
+
+- `contact_request_events` existe et le registre contient `0010`.
+- `mapiap_messages_read_dev` peut consulter `contact_requests` et
+  `contact_request_events`, sans droit de modification ni exécution du workflow.
+- `mapiap_messages_manage_dev` possède seulement `EXECUTE` sur
+  `mapiap_manage_contact`, aucun droit direct SELECT/UPDATE sur les messages,
+  et reste **NOLOGIN**.
+- Inventaire de recette : **0 message Contact, 0 événement de suivi**.
+- Aucune migration sur `staging-preview` ou Production.
+
+La mutation en ligne reste délibérément indisponible jusqu'à création des
+credentials limités, configuration serveur sur la branche de Preview et
+recette d'un compte administrateur réellement authentifié.
