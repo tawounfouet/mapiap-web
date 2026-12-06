@@ -338,8 +338,8 @@ export function EditorialUiDemo() {
           ))}
         </nav>
         <div className="hidden px-6 pb-6 text-xs leading-6 text-white/70 lg:block">
-          Les pages, paramètres et messages de l&apos;administration réelle seront
-          intégrés après recette B00-B04.
+          Les pages, paramètres et messages de l&apos;administration réelle
+          seront intégrés après recette B00-B04.
         </div>
       </aside>
 
@@ -381,8 +381,8 @@ export function EditorialUiDemo() {
             role="note"
           >
             <strong>Prototype non connecté.</strong> Les boutons agissent
-            seulement sur l&apos;état de cette page. Il n&apos;y a ni sauvegarde durable,
-            ni envoi d&apos;email, ni publication réelle.
+            seulement sur l&apos;état de cette page. Il n&apos;y a ni sauvegarde
+            durable, ni envoi d&apos;email, ni publication réelle.
           </div>
           <p
             aria-live="polite"
