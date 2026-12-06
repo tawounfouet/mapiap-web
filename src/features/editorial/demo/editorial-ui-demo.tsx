@@ -338,7 +338,7 @@ export function EditorialUiDemo() {
           ))}
         </nav>
         <div className="hidden px-6 pb-6 text-xs leading-6 text-white/70 lg:block">
-          Les pages, paramètres et messages de l'administration réelle seront
+          Les pages, paramètres et messages de l&apos;administration réelle seront
           intégrés après recette B00-B04.
         </div>
       </aside>
@@ -381,8 +381,8 @@ export function EditorialUiDemo() {
             role="note"
           >
             <strong>Prototype non connecté.</strong> Les boutons agissent
-            seulement sur l'état de cette page. Il n'y a ni sauvegarde durable,
-            ni envoi d'email, ni publication réelle.
+            seulement sur l&apos;état de cette page. Il n&apos;y a ni sauvegarde durable,
+            ni envoi d&apos;email, ni publication réelle.
           </div>
           <p
             aria-live="polite"
@@ -402,7 +402,7 @@ export function EditorialUiDemo() {
                     className="mt-2 text-3xl font-semibold"
                     id="overview-title"
                   >
-                    Vue d'ensemble
+                    Vue d&apos;ensemble
                   </h1>
                   <p className="text-brand-gray mt-2">
                     Suivez la préparation des publications depuis un seul
@@ -463,7 +463,7 @@ export function EditorialUiDemo() {
                       Publications récentes
                     </h2>
                     <p className="text-brand-gray mt-1 text-sm">
-                      Exemples pour valider l'interface et les statuts.
+                      Exemples pour valider l&apos;interface et les statuts.
                     </p>
                   </div>
                   <Button
@@ -612,7 +612,7 @@ export function EditorialUiDemo() {
                     {editingId ? "Modifier un article" : "Nouvel article"}
                   </h1>
                   <p className="text-brand-gray mt-2">
-                    Rédaction guidée, aperçu et choix d'un média.
+                    Rédaction guidée, aperçu et choix d&apos;un média.
                   </p>
                 </div>
                 {currentArticle && (
@@ -627,7 +627,7 @@ export function EditorialUiDemo() {
                       className="mb-2 block text-sm font-semibold"
                       htmlFor="article-title"
                     >
-                      Titre de l'article
+                      Titre de l&apos;article
                     </label>
                     <input
                       className="border-border w-full rounded-md border p-3 text-base"
@@ -673,7 +673,7 @@ export function EditorialUiDemo() {
                       className="mb-2 block text-sm font-semibold"
                       htmlFor="article-body"
                     >
-                      Contenu de l'article
+                      Contenu de l&apos;article
                     </label>
                     <textarea
                       className="border-border min-h-72 w-full rounded-md border p-3 text-sm leading-7"
@@ -764,7 +764,7 @@ export function EditorialUiDemo() {
                         className="mb-2 block text-sm font-semibold"
                         htmlFor="article-slug"
                       >
-                        URL de l'article
+                        URL de l&apos;article
                       </label>
                       <div className="border-border flex items-center rounded-md border bg-white">
                         <span className="text-brand-gray px-3 text-xs">
@@ -855,7 +855,7 @@ export function EditorialUiDemo() {
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-brand-teal-dark text-xs font-bold tracking-widest uppercase">
-                    Aperçu de l'article
+                    Aperçu de l&apos;article
                   </p>
                   <h1
                     className="mt-2 text-3xl font-semibold"
@@ -914,14 +914,14 @@ export function EditorialUiDemo() {
           {view === "media" && (
             <section aria-labelledby="media-title">
               <p className="text-brand-teal-dark text-xs font-bold tracking-widest uppercase">
-                Banque d'illustrations de démonstration
+                Banque d&apos;illustrations de démonstration
               </p>
               <h1 className="mt-2 text-3xl font-semibold" id="media-title">
                 Médiathèque
               </h1>
               <p className="text-brand-gray mt-2">
                 Les illustrations ci-dessous sont des vignettes graphiques
-                fictives. Aucun objet Neon n'est chargé.
+                fictives. Aucun objet Neon n&apos;est chargé.
               </p>
               <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {mockMedia.map((media) => (
@@ -944,7 +944,7 @@ export function EditorialUiDemo() {
                       }}
                       variant="secondary"
                     >
-                      Utiliser pour l'article
+                      Utiliser pour l&apos;article
                     </Button>
                   </Card>
                 ))}
