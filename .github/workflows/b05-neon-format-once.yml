@@ -34,8 +34,6 @@ jobs:
       - name: Format B05 backend files
         run: |
           pnpm exec prettier --write \
-            .env.example \
-            db/migrations/0009_published_articles_read_model.sql \
             docs/implementation/B05_NEON_EDITORIAL_BACKEND_INTEGRATION_AND_ACCEPTANCE.md \
             src/config/content.ts \
             src/features/articles/repository/get-article-repository.ts \
