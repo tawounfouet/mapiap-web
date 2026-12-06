@@ -1,6 +1,5 @@
 "use server";
 
-import { createAuthClient } from "@neon/auth";
 import { z } from "zod";
 
 import { getManagedAuth } from "@/lib/auth/server";
@@ -62,10 +61,19 @@ export async function sendPasswordResetCode(
   try {
     const baseUrl = process.env.NEON_AUTH_BASE_URL;
     if (baseUrl) {
-      // Neon requires the forget-password plugin endpoint for reset OTPs.
-      // sendVerificationOtp supports sign-in and email-verification, not this flow.
-      const client = createAuthClient(baseUrl);
-      await client.forgetPassword.emailOtp({ email: email.data });
+      // @neon/auth@0.8.2 does not expose a typed reset-OTP request method.
+      // Neon Managed Better Auth uses the public plugin endpoint below.
+      const endpoint = new URL(
+        "email-otp/request-password-reset",
+        baseUrl.endsWith("/") ? baseUrl : baseUrl + "/",
+      );
+      await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.data }),
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000),
+      });
     }
   } catch {
     // Do not disclose whether the account exists or the OTP was dispatched.
