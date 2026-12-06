@@ -31,7 +31,7 @@ export default async function AdminMediaPage() {
       </h1>
       <p className="text-brand-gray mt-2 max-w-3xl leading-7">
         Import sécurisé de documents et visuels. Les brouillons restent privés
-        jusqu'à une publication expressément approuvée.
+        jusqu&apos;à une publication expressément approuvée.
       </p>
       <MediaManager
         initialItems={result.items}
