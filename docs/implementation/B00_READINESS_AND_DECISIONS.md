@@ -9,16 +9,16 @@
 
 ## Inventaire vérifié
 
-| Domaine | Existant sur main | Travail ciblé |
-|---|---|---|
-| Frontend | Next.js 16.3.6, React 19.3.0, Zod 4.6.5 | Conserver et étendre |
-| Design | `src/design-system/{tokens,typography,motion}.css`, `public/brand` | Réutilisation, RC-010 ouvert |
-| Contact | `src/features/contact/server/submit-contact.ts` (webhook HTTPS) | Postgres + outbox + Resend |
-| Editorial | `ArticleRepository` local/CMS HTTP ; Draft Mode + revalidation | Adapter Neon sans régression |
-| Site public | Accueil, Cabinet, Expertises, Actualités, Contact, pages légales | URLs inchangées |
-| Qualité | Vitest, Playwright, ESLint, TypeScript, release check | Tests ajoutés par lot |
-| Admin / Neon / Resend | Pas de backend intégré identifié sur main | À implémenter |
-| PR concurrente | PR #41 : Contact REM-07 | Ne pas écraser les travaux ; rebaser après revue |
+| Domaine               | Existant sur main                                                  | Travail ciblé                                    |
+| --------------------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| Frontend              | Next.js 16.3.6, React 19.3.0, Zod 4.6.5                            | Conserver et étendre                             |
+| Design                | `src/design-system/{tokens,typography,motion}.css`, `public/brand` | Réutilisation, RC-010 ouvert                     |
+| Contact               | `src/features/contact/server/submit-contact.ts` (webhook HTTPS)    | Postgres + outbox + Resend                       |
+| Editorial             | `ArticleRepository` local/CMS HTTP ; Draft Mode + revalidation     | Adapter Neon sans régression                     |
+| Site public           | Accueil, Cabinet, Expertises, Actualités, Contact, pages légales   | URLs inchangées                                  |
+| Qualité               | Vitest, Playwright, ESLint, TypeScript, release check              | Tests ajoutés par lot                            |
+| Admin / Neon / Resend | Pas de backend intégré identifié sur main                          | À implémenter                                    |
+| PR concurrente        | PR #41 : Contact REM-07                                            | Ne pas écraser les travaux ; rebaser après revue |
 
 ## Ressources Neon effectivement créées
 
@@ -34,18 +34,18 @@
 
 ## Décisions de travail (non équivalentes à validation client)
 
-| ID | Direction technique | Statut | Critère de validation |
-|---|---|---|---|
-| B00-D01 | Projet Neon distinct d'AssoLedger | Exécuté | Projet et branches listés |
-| B00-D02 | Database en région EU / Francfort | Exécuté techniquement | RGPD et sous-traitants à vérifier |
-| B00-D03 | Frontend public et admin dans le même Next.js | Proposé | Contrôle d'accès serveur prouvé |
-| B00-D04 | Neon Auth sans rôle implicite et sans inscription libre | Proposé | Bootstrap admin approuvé, tests négatifs |
-| B00-D05 | Admin publie, éditeur propose à relecture | Proposé | Validation Yves |
-| B00-D06 | Contact enregistré avec outbox atomique, puis email asynchrone | Proposé | Test de panne et idempotence |
-| B00-D07 | Stockage objet privé par défaut, promotion contrôlée vers public | Proposé | Tests MIME/quotas/accès |
-| B00-D08 | Livraison Resend sans confondre envoi transactionnel et boîte pro | Proposé | Domaine et destinataire prouvés |
-| B00-D09 | Pages CMS limitées à des champs autorisés ; mentions légales protégées | Proposé | Liste blanche validée |
-| B00-D10 | Pas de migration automatique sur la branche production | Mesure obligatoire | Audit CI/Vercel avant GO |
+| ID      | Direction technique                                                    | Statut                | Critère de validation                    |
+| ------- | ---------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
+| B00-D01 | Projet Neon distinct d'AssoLedger                                      | Exécuté               | Projet et branches listés                |
+| B00-D02 | Database en région EU / Francfort                                      | Exécuté techniquement | RGPD et sous-traitants à vérifier        |
+| B00-D03 | Frontend public et admin dans le même Next.js                          | Proposé               | Contrôle d'accès serveur prouvé          |
+| B00-D04 | Neon Auth sans rôle implicite et sans inscription libre                | Proposé               | Bootstrap admin approuvé, tests négatifs |
+| B00-D05 | Admin publie, éditeur propose à relecture                              | Proposé               | Validation Yves                          |
+| B00-D06 | Contact enregistré avec outbox atomique, puis email asynchrone         | Proposé               | Test de panne et idempotence             |
+| B00-D07 | Stockage objet privé par défaut, promotion contrôlée vers public       | Proposé               | Tests MIME/quotas/accès                  |
+| B00-D08 | Livraison Resend sans confondre envoi transactionnel et boîte pro      | Proposé               | Domaine et destinataire prouvés          |
+| B00-D09 | Pages CMS limitées à des champs autorisés ; mentions légales protégées | Proposé               | Liste blanche validée                    |
+| B00-D10 | Pas de migration automatique sur la branche production                 | Mesure obligatoire    | Audit CI/Vercel avant GO                 |
 
 ## Décisions et accès encore à confirmer
 
