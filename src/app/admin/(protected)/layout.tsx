@@ -41,7 +41,10 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
             Actualités, pages, médias, messages et paramètres seront activés
             dans les lots B05 à B09.
           </p>
-          <Link className="mt-9 inline-block text-xs underline underline-offset-4" href="/">
+          <Link
+            className="mt-9 inline-block text-xs underline underline-offset-4"
+            href="/"
+          >
             Voir le site public
           </Link>
         </div>
@@ -50,11 +53,16 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
       <div className="min-w-0 flex-1">
         <header className="border-border flex flex-wrap items-center justify-between gap-4 border-b bg-white px-6 py-5">
           <div>
-            <p className="text-brand-navy font-semibold">Administration MAPIAP</p>
+            <p className="text-brand-navy font-semibold">
+              Administration MAPIAP
+            </p>
             <p className="text-brand-gray text-sm">{access.displayName}</p>
           </div>
           <form action={signOutAdmin}>
-            <button className="border-border hover:bg-surface-muted min-h-11 rounded-md border px-4 text-sm font-semibold" type="submit">
+            <button
+              className="border-border hover:bg-surface-muted min-h-11 rounded-md border px-4 text-sm font-semibold"
+              type="submit"
+            >
               Se déconnecter
             </button>
           </form>
@@ -67,7 +75,11 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
   );
 }
 
-export default function AdminProtectedLayout({ children }: { children: ReactNode }) {
+export default function AdminProtectedLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return (
     <Suspense fallback={<main className="p-8">Vérification des accès...</main>}>
       <AuthorizedWorkspace>{children}</AuthorizedWorkspace>

@@ -27,7 +27,10 @@ export default function AdminSignInPage() {
         <p className="text-brand-teal-dark mt-8 text-xs font-bold tracking-widest uppercase">
           Espace réservé
         </p>
-        <h1 className="text-brand-navy mt-3 text-3xl font-semibold" id="admin-sign-in-title">
+        <h1
+          className="text-brand-navy mt-3 text-3xl font-semibold"
+          id="admin-sign-in-title"
+        >
           Administration MAPIAP
         </h1>
         <p className="text-brand-gray mt-2 text-sm leading-6">

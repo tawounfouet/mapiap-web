@@ -32,16 +32,13 @@ const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
     "media.read",
     "media.write",
   ],
-  reader: [
-    "dashboard.read",
-    "articles.read",
-    "pages.read",
-    "media.read",
-  ],
+  reader: ["dashboard.read", "articles.read", "pages.read", "media.read"],
 };
 
 export function isAdminRole(value: unknown): value is AdminRole {
-  return typeof value === "string" && ADMIN_ROLES.some((role) => role === value);
+  return (
+    typeof value === "string" && ADMIN_ROLES.some((role) => role === value)
+  );
 }
 
 export function evaluateMembership(

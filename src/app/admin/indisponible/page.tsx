@@ -9,7 +9,10 @@ export const metadata: Metadata = {
 export default function AdminUnavailablePage() {
   return (
     <main className="bg-surface-muted flex min-h-screen items-center justify-center px-5">
-      <section className="border-border w-full max-w-lg rounded-xl border bg-white p-8" role="alert">
+      <section
+        className="border-border w-full max-w-lg rounded-xl border bg-white p-8"
+        role="alert"
+      >
         <h1 className="text-brand-navy text-2xl font-semibold">
           Administration momentanément indisponible
         </h1>
@@ -17,7 +20,10 @@ export default function AdminUnavailablePage() {
           La vérification des accès ne peut pas aboutir. Aucun contenu privé
           n'est accessible pour le moment.
         </p>
-        <Link className="text-brand-teal-dark mt-6 inline-block underline" href="/">
+        <Link
+          className="text-brand-teal-dark mt-6 inline-block underline"
+          href="/"
+        >
           Retour au site public
         </Link>
       </section>

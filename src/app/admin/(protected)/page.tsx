@@ -20,14 +20,19 @@ export default function AdminDashboard() {
       <p className="text-brand-teal-dark text-xs font-bold tracking-widest uppercase">
         Espace sécurisé
       </p>
-      <h1 className="text-brand-navy mt-2 text-3xl font-semibold">Tableau de bord</h1>
+      <h1 className="text-brand-navy mt-2 text-3xl font-semibold">
+        Tableau de bord
+      </h1>
       <p className="text-brand-gray mt-2 leading-7">
         Votre identité et vos habilitations MAPIAP sont vérifiées côté serveur.
         Les modules métiers seront ajoutés par tranches indépendantes.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {modules.map(([name,detail]) => (
-          <section className="border-border rounded-lg border bg-white p-6" key={name}>
+        {modules.map(([name, detail]) => (
+          <section
+            className="border-border rounded-lg border bg-white p-6"
+            key={name}
+          >
             <h2 className="text-brand-navy text-lg font-semibold">{name}</h2>
             <p className="text-brand-gray mt-2 text-sm">{detail}</p>
             <p className="text-brand-teal-dark mt-4 text-xs font-semibold">

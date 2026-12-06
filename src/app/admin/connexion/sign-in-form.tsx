@@ -27,7 +27,10 @@ export function SignInForm() {
   return (
     <form action={action} className="mt-7 space-y-4">
       <div>
-        <label className="text-brand-navy mb-2 block text-sm font-semibold" htmlFor="admin-email">
+        <label
+          className="text-brand-navy mb-2 block text-sm font-semibold"
+          htmlFor="admin-email"
+        >
           Adresse email professionnelle
         </label>
         <input
@@ -40,7 +43,10 @@ export function SignInForm() {
         />
       </div>
       <div>
-        <label className="text-brand-navy mb-2 block text-sm font-semibold" htmlFor="admin-password">
+        <label
+          className="text-brand-navy mb-2 block text-sm font-semibold"
+          htmlFor="admin-password"
+        >
           Mot de passe
         </label>
         <input
@@ -53,7 +59,11 @@ export function SignInForm() {
         />
       </div>
       {state.error && (
-        <p aria-live="polite" className="text-sm font-medium text-red-700" role="alert">
+        <p
+          aria-live="polite"
+          className="text-sm font-medium text-red-700"
+          role="alert"
+        >
           {state.error}
         </p>
       )}

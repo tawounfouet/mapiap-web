@@ -16,8 +16,9 @@ describe("RBAC MAPIAP", () => {
 
   it("ignore les rôles inconnus, sans promotion automatique", () => {
     expect(isAdminRole("owner")).toBe(false);
-    expect(evaluateMembership("active", ["owner", "editor", "editor"]))
-      .toEqual(["editor"]);
+    expect(evaluateMembership("active", ["owner", "editor", "editor"])).toEqual(
+      ["editor"],
+    );
   });
 
   it("réserve la publication et les contacts aux administrateurs", () => {

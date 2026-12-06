@@ -17,7 +17,10 @@ export async function GET() {
     return Response.json({ error: "FORBIDDEN" }, { status: 403, headers });
   }
   if (access.status === "unavailable") {
-    return Response.json({ error: "SERVICE_UNAVAILABLE" }, { status: 503, headers });
+    return Response.json(
+      { error: "SERVICE_UNAVAILABLE" },
+      { status: 503, headers },
+    );
   }
 
   return Response.json(

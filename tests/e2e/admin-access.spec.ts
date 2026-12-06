@@ -1,9 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("une administration non configurée reste inaccessible", async ({ page }) => {
+test("une administration non configurée reste inaccessible", async ({
+  page,
+}) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/(indisponible|connexion)$/);
-  await expect(page.getByText("Tableau de bord", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Tableau de bord", { exact: true })).toHaveCount(
+    0,
+  );
 });
 
 test("l'API d'administration échoue fermée sans credentials", async ({
@@ -23,5 +27,7 @@ test("la connexion reste distincte de l'inscription", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByLabel("Adresse email professionnelle")).toBeVisible();
   await expect(page.getByLabel("Mot de passe")).toBeVisible();
-  await expect(page.getByText("Aucun compte ne peut être créé librement")).toBeVisible();
+  await expect(
+    page.getByText("Aucun compte ne peut être créé librement"),
+  ).toBeVisible();
 });
