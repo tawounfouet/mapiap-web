@@ -11,15 +11,15 @@ Date : 2026-12-06. Statut : **développement et recette technique en cours**, sa
 
 ## MAIL-00 à MAIL-06
 
-| Tranche | Réalisé en développement | Limites |
-| --- | --- | --- |
-| MAIL-00 | Formulaire public et transport legacy audités | Réception cabinet non confirmée |
-| MAIL-01 | Migrations `0001`-`0004`, contact/events/outbox | Production non migrée |
-| MAIL-02 | `mapiap_submit_contact` atomique, ID stable, rate gates SQL | Flag `neon_outbox` non activé sur production |
-| MAIL-03 | Adaptateur Resend 6.42.0 et notification sans message complet | Clé et domaine Resend non configurés |
-| MAIL-04 | Claim/lease, MAX 5 tentatives, erreur ambiguë `unknown`, retries, mise en attente | Scheduling à qualifier avant GO |
-| MAIL-05 | Webhook signé SDK, événement minimal, déduplication et réconciliation | Webhook Resend réel à configurer |
-| MAIL-06 | `/admin/messages` et détail, rôle `contacts.read` | Premier admin B02 en attente de validation |
+| Tranche | Réalisé en développement                                                          | Limites                                      |
+| ------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| MAIL-00 | Formulaire public et transport legacy audités                                     | Réception cabinet non confirmée              |
+| MAIL-01 | Migrations `0001`-`0004`, contact/events/outbox                                   | Production non migrée                        |
+| MAIL-02 | `mapiap_submit_contact` atomique, ID stable, rate gates SQL                       | Flag `neon_outbox` non activé sur production |
+| MAIL-03 | Adaptateur Resend 6.42.0 et notification sans message complet                     | Clé et domaine Resend non configurés         |
+| MAIL-04 | Claim/lease, MAX 5 tentatives, erreur ambiguë `unknown`, retries, mise en attente | Scheduling à qualifier avant GO              |
+| MAIL-05 | Webhook signé SDK, événement minimal, déduplication et réconciliation             | Webhook Resend réel à configurer             |
+| MAIL-06 | `/admin/messages` et détail, rôle `contacts.read`                                 | Premier admin B02 en attente de validation   |
 
 ### Contrainte de fiabilité
 

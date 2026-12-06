@@ -28,22 +28,49 @@ export default async function AdminMessageDetails({
 
   return (
     <article className="border-border max-w-3xl rounded-xl border bg-white p-8">
-      <Link className="text-brand-teal-dark text-sm underline" href="/admin/messages">
+      <Link
+        className="text-brand-teal-dark text-sm underline"
+        href="/admin/messages"
+      >
         Retour aux messages
       </Link>
-      <h1 className="text-brand-navy mt-6 text-2xl font-semibold">Demande de contact</h1>
+      <h1 className="text-brand-navy mt-6 text-2xl font-semibold">
+        Demande de contact
+      </h1>
       <p className="text-brand-gray mt-2 text-sm">Référence : {request.id}</p>
       <dl className="mt-8 grid gap-5 text-sm sm:grid-cols-2">
-        <div><dt className="text-brand-gray">Nom</dt><dd className="mt-1 font-medium">{request.full_name}</dd></div>
-        <div><dt className="text-brand-gray">Email</dt><dd className="mt-1 break-all">{request.email}</dd></div>
-        <div><dt className="text-brand-gray">Organisation</dt><dd className="mt-1">{request.organization || "Non renseignée"}</dd></div>
-        <div><dt className="text-brand-gray">Téléphone</dt><dd className="mt-1">{request.phone || "Non renseigné"}</dd></div>
-        <div><dt className="text-brand-gray">Statut de la demande</dt><dd className="mt-1">{request.status}</dd></div>
-        <div><dt className="text-brand-gray">Notification Resend</dt><dd className="mt-1">{request.notification_status || "En attente"}</dd></div>
+        <div>
+          <dt className="text-brand-gray">Nom</dt>
+          <dd className="mt-1 font-medium">{request.full_name}</dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Email</dt>
+          <dd className="mt-1 break-all">{request.email}</dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Organisation</dt>
+          <dd className="mt-1">{request.organization || "Non renseignée"}</dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Téléphone</dt>
+          <dd className="mt-1">{request.phone || "Non renseigné"}</dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Statut de la demande</dt>
+          <dd className="mt-1">{request.status}</dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Notification Resend</dt>
+          <dd className="mt-1">
+            {request.notification_status || "En attente"}
+          </dd>
+        </div>
       </dl>
       <section className="border-border mt-8 rounded-lg border p-5">
         <h2 className="text-brand-navy font-semibold">Message</h2>
-        <p className="mt-3 whitespace-pre-wrap break-words leading-7">{request.message}</p>
+        <p className="mt-3 leading-7 break-words whitespace-pre-wrap">
+          {request.message}
+        </p>
       </section>
     </article>
   );

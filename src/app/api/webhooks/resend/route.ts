@@ -19,22 +19,34 @@ export async function POST(request: Request) {
   const connection = process.env.MAPIAP_WEBHOOK_DATABASE_URL;
   const branch = process.env.MAPIAP_WEBHOOK_NEON_BRANCH_ID;
   if (!secret || !key || !connection || !branch) {
-    return Response.json({ error: "WEBHOOK_NOT_CONFIGURED" }, { status: 503, headers });
+    return Response.json(
+      { error: "WEBHOOK_NOT_CONFIGURED" },
+      { status: 503, headers },
+    );
   }
 
   const id = request.headers.get("svix-id");
   const timestamp = request.headers.get("svix-timestamp");
   const signature = request.headers.get("svix-signature");
   if (!id || !timestamp || !signature || id.length > 200) {
-    return Response.json({ error: "INVALID_SIGNATURE" }, { status: 400, headers });
+    return Response.json(
+      { error: "INVALID_SIGNATURE" },
+      { status: 400, headers },
+    );
   }
   // HTTP content-length may be missing or forged: enforce limit after reading.
   if (Number(request.headers.get("content-length")) > 100_000) {
-    return Response.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413, headers });
+    return Response.json(
+      { error: "PAYLOAD_TOO_LARGE" },
+      { status: 413, headers },
+    );
   }
   const raw = await request.text();
   if (Buffer.byteLength(raw, "utf8") > 100_000) {
-    return Response.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413, headers });
+    return Response.json(
+      { error: "PAYLOAD_TOO_LARGE" },
+      { status: 413, headers },
+    );
   }
 
   let verified: unknown;
@@ -46,7 +58,10 @@ export async function POST(request: Request) {
       webhookSecret: secret,
     });
   } catch {
-    return Response.json({ error: "INVALID_SIGNATURE" }, { status: 400, headers });
+    return Response.json(
+      { error: "INVALID_SIGNATURE" },
+      { status: 400, headers },
+    );
   }
 
   const event = eventSchema.safeParse(verified);
@@ -67,9 +82,15 @@ export async function POST(request: Request) {
         ${digest}
       ) AS inserted
     `;
-    return Response.json({ received: true, duplicate: rows[0]?.inserted === false }, { headers });
+    return Response.json(
+      { received: true, duplicate: rows[0]?.inserted === false },
+      { headers },
+    );
   } catch {
     // Let Resend retry; do not ack an event that was not durably recorded.
-    return Response.json({ error: "EVENT_PERSISTENCE_FAILED" }, { status: 503, headers });
+    return Response.json(
+      { error: "EVENT_PERSISTENCE_FAILED" },
+      { status: 503, headers },
+    );
   }
 }

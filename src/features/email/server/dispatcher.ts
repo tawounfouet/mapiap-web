@@ -4,7 +4,10 @@ import { randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { Resend } from "resend";
 
-import { classifyResendError, notificationTemplate } from "@/features/email/model/dispatch-policy";
+import {
+  classifyResendError,
+  notificationTemplate,
+} from "@/features/email/model/dispatch-policy";
 
 export interface DispatchStats {
   claimed: number;
@@ -21,12 +24,22 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
   const expectedRecipient = process.env.CONTACT_NOTIFICATION_TO;
   const expectedSender = process.env.CONTACT_NOTIFICATION_FROM;
   const base = process.env.CONTACT_ADMIN_BASE_URL;
-  if (process.env.CONTACT_NOTIFICATIONS_ENABLED !== "true" || !branch ||
-      !connection || !key || !expectedRecipient || !expectedSender || !base) {
+  if (
+    process.env.CONTACT_NOTIFICATIONS_ENABLED !== "true" ||
+    !branch ||
+    !connection ||
+    !key ||
+    !expectedRecipient ||
+    !expectedSender ||
+    !base
+  ) {
     return null;
   }
 
-  const batchSize = Math.min(10, Math.max(1, Number(process.env.EMAIL_DISPATCH_BATCH_SIZE) || 5));
+  const batchSize = Math.min(
+    10,
+    Math.max(1, Number(process.env.EMAIL_DISPATCH_BATCH_SIZE) || 5),
+  );
   const worker = randomUUID();
   const sql = neon(connection);
   const resend = new Resend(key);
@@ -34,19 +47,30 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
     SELECT * FROM public.mapiap_claim_email_outbox(${branch}, ${worker}, ${batchSize})
   `;
 
-  const stats: DispatchStats = { claimed: jobs.length, accepted: 0, failed: 0, retry: 0, unknown: 0 };
+  const stats: DispatchStats = {
+    claimed: jobs.length,
+    accepted: 0,
+    failed: 0,
+    retry: 0,
+    unknown: 0,
+  };
 
   for (const job of jobs) {
-    let outcome: "accepted" | "retry_pending" | "failed" | "unknown" = "unknown";
+    let outcome: "accepted" | "retry_pending" | "failed" | "unknown" =
+      "unknown";
     let providerId: string | null = null;
     let errorCode: string | null = null;
     let retryDelay = 0;
 
     // The address and template are server-controlled. Never send message bodies.
     try {
-      if (job.recipient !== expectedRecipient || job.sender_identity !== expectedSender ||
-          job.idempotency_key !== "mapiap/contact/" + job.payload_json?.requestId ||
-          job.attempt_count > 5) {
+      if (
+        job.recipient !== expectedRecipient ||
+        job.sender_identity !== expectedSender ||
+        job.idempotency_key !==
+          "mapiap/contact/" + job.payload_json?.requestId ||
+        job.attempt_count > 5
+      ) {
         outcome = "failed";
         errorCode = "OUTBOX_CONFIG_MISMATCH";
       } else {
@@ -55,13 +79,16 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
           String(job.payload_json.submittedAt),
           base,
         );
-        const { data, error } = await resend.emails.send({
-          from: job.sender_identity,
-          to: [job.recipient],
-          subject: rendered.subject,
-          html: rendered.html,
-          text: rendered.text,
-        }, { idempotencyKey: job.idempotency_key });
+        const { data, error } = await resend.emails.send(
+          {
+            from: job.sender_identity,
+            to: [job.recipient],
+            subject: rendered.subject,
+            html: rendered.html,
+            text: rendered.text,
+          },
+          { idempotencyKey: job.idempotency_key },
+        );
 
         if (error) {
           const decision = classifyResendError(error, job.attempt_count);

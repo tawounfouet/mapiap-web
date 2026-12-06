@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ verify: vi.fn(), sql: vi.fn(), neon: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  verify: vi.fn(),
+  sql: vi.fn(),
+  neon: vi.fn(),
+}));
 vi.mock("resend", () => ({
   Resend: class {
     webhooks = { verify: mocks.verify };
@@ -23,7 +27,10 @@ describe("Resend signed webhook", () => {
     vi.resetAllMocks();
     vi.stubEnv("RESEND_WEBHOOK_SECRET", "whsec_example_for_unit_test");
     vi.stubEnv("RESEND_API_KEY", "re_test_key");
-    vi.stubEnv("MAPIAP_WEBHOOK_DATABASE_URL", "postgresql://test:pass@localhost/mapiap");
+    vi.stubEnv(
+      "MAPIAP_WEBHOOK_DATABASE_URL",
+      "postgresql://test:pass@localhost/mapiap",
+    );
     vi.stubEnv("MAPIAP_WEBHOOK_NEON_BRANCH_ID", "br-dev");
     mocks.neon.mockReturnValue(mocks.sql);
     mocks.verify.mockReturnValue({
@@ -41,23 +48,29 @@ describe("Resend signed webhook", () => {
   });
 
   it("rejects invalid signatures without touching the database", async () => {
-    mocks.verify.mockImplementation(() => { throw new Error("signature invalid"); });
-    const response = await POST(request({
-      "svix-id": "event-1",
-      "svix-timestamp": "1796547600",
-      "svix-signature": "v1,invalid",
-    }));
+    mocks.verify.mockImplementation(() => {
+      throw new Error("signature invalid");
+    });
+    const response = await POST(
+      request({
+        "svix-id": "event-1",
+        "svix-timestamp": "1796547600",
+        "svix-signature": "v1,invalid",
+      }),
+    );
     expect(response.status).toBe(400);
     expect(mocks.sql).not.toHaveBeenCalled();
   });
 
   it("persists verified events and acknowledges duplicate delivery", async () => {
     mocks.sql.mockResolvedValue([{ inserted: false }]);
-    const response = await POST(request({
-      "svix-id": "event-1",
-      "svix-timestamp": "1796547600",
-      "svix-signature": "v1,valid_mock",
-    }));
+    const response = await POST(
+      request({
+        "svix-id": "event-1",
+        "svix-timestamp": "1796547600",
+        "svix-signature": "v1,valid_mock",
+      }),
+    );
     expect(response.status).toBe(200);
     expect((await response.json()).duplicate).toBe(true);
     expect(mocks.sql).toHaveBeenCalledTimes(1);
@@ -65,11 +78,13 @@ describe("Resend signed webhook", () => {
 
   it("never acknowledges a verified event if SQL fails", async () => {
     mocks.sql.mockRejectedValue(new Error("DB down"));
-    const response = await POST(request({
-      "svix-id": "event-1",
-      "svix-timestamp": "1796547600",
-      "svix-signature": "v1,valid_mock",
-    }));
+    const response = await POST(
+      request({
+        "svix-id": "event-1",
+        "svix-timestamp": "1796547600",
+        "svix-signature": "v1,valid_mock",
+      }),
+    );
     expect(response.status).toBe(503);
   });
 });

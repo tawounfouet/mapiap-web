@@ -76,7 +76,8 @@ export function ContactForm() {
     }
     if (state.status === "success") {
       formRef.current?.reset();
-      if (submissionIdRef.current) submissionIdRef.current.value = crypto.randomUUID();
+      if (submissionIdRef.current)
+        submissionIdRef.current.value = crypto.randomUUID();
     }
     if (state.status === "invalid") {
       formRef.current

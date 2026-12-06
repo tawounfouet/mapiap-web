@@ -26,7 +26,8 @@ export async function listAdminMessages(): Promise<MessageRow[] | null> {
   if (!config) return null;
   try {
     const sql = neon(config.url);
-    const branch = await sql`SELECT current_setting('neon.branch_id', true) AS id`;
+    const branch =
+      await sql`SELECT current_setting('neon.branch_id', true) AS id`;
     if (branch[0]?.id !== config.branch) return null;
     const rows = await sql`
       SELECT c.id, c.full_name, c.email, c.organization, c.phone, c.message,
@@ -49,7 +50,8 @@ export async function getAdminMessage(id: string): Promise<MessageRow | null> {
   if (!config || !/^[a-f0-9-]{36}$/i.test(id)) return null;
   try {
     const sql = neon(config.url);
-    const branch = await sql`SELECT current_setting('neon.branch_id', true) AS id`;
+    const branch =
+      await sql`SELECT current_setting('neon.branch_id', true) AS id`;
     if (branch[0]?.id !== config.branch) return null;
     const rows = await sql`
       SELECT c.id, c.full_name, c.email, c.organization, c.phone, c.message,

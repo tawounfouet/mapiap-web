@@ -126,12 +126,16 @@ export async function submitContactForm(
     if (outcome === "saved" || outcome === "duplicate") {
       // Best-effort near-real-time dispatch, but never block Contact on email.
       // Scheduled recovery independently handles known provider rejections.
-      if (outcome === "saved" && process.env.CONTACT_NOTIFICATIONS_ENABLED === "true") {
+      if (
+        outcome === "saved" &&
+        process.env.CONTACT_NOTIFICATIONS_ENABLED === "true"
+      ) {
         try {
           const { after } = await import("next/server");
           after(async () => {
             try {
-              const { dispatchContactNotifications } = await import("@/features/email/server/dispatcher");
+              const { dispatchContactNotifications } =
+                await import("@/features/email/server/dispatcher");
               await dispatchContactNotifications();
             } catch {
               // The durable outbox remains the source of truth.
@@ -141,15 +145,29 @@ export async function submitContactForm(
           // No timer in memory; the scheduled worker remains the fallback.
         }
       }
-      return { status: "success", message: "Votre demande a bien été enregistrée par le cabinet." };
+      return {
+        status: "success",
+        message: "Votre demande a bien été enregistrée par le cabinet.",
+      };
     }
     if (outcome === "rate_limited") {
-      return { status: "error", message: "Trop de demandes rapprochées. Réessayez plus tard." };
+      return {
+        status: "error",
+        message: "Trop de demandes rapprochées. Réessayez plus tard.",
+      };
     }
     if (outcome === "unavailable") {
-      return { status: "unavailable", message: "Service de réception indisponible. Aucun message n’a été enregistré." };
+      return {
+        status: "unavailable",
+        message:
+          "Service de réception indisponible. Aucun message n’a été enregistré.",
+      };
     }
-    return { status: "error", message: "Votre demande n’a pas pu être enregistrée. Réessayez ultérieurement." };
+    return {
+      status: "error",
+      message:
+        "Votre demande n’a pas pu être enregistrée. Réessayez ultérieurement.",
+    };
   }
 
   // Existing HTTPS webhook remains the fallback only when Neon is not enabled.

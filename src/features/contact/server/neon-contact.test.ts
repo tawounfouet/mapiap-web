@@ -20,14 +20,19 @@ const input = {
 
 describe("B03 atomic Contact persistence", () => {
   beforeEach(() => {
-    vi.stubEnv("MAPIAP_CONTACT_DATABASE_URL", "postgresql://test:pass@localhost/mapiap");
+    vi.stubEnv(
+      "MAPIAP_CONTACT_DATABASE_URL",
+      "postgresql://test:pass@localhost/mapiap",
+    );
     vi.stubEnv("MAPIAP_CONTACT_NEON_BRANCH_ID", "br-test-development");
     vi.stubEnv("CONTACT_NOTIFICATION_TO", "cabinet@example.test");
     vi.stubEnv("CONTACT_NOTIFICATION_FROM", "notifications@example.test");
     vi.stubEnv("CONTACT_PRIVACY_NOTICE_VERSION", "test-v1");
     vi.resetAllMocks();
     mocks.neon.mockReturnValue(mocks.sql);
-    mocks.sql.mockResolvedValue([{ request_id: "id-1", outbox_id: "job-1", created: true }]);
+    mocks.sql.mockResolvedValue([
+      { request_id: "id-1", outbox_id: "job-1", created: true },
+    ]);
   });
 
   afterEach(() => vi.unstubAllEnvs());
@@ -39,7 +44,9 @@ describe("B03 atomic Contact persistence", () => {
   });
 
   it("deduplicates retries using the same submission ID", async () => {
-    mocks.sql.mockResolvedValue([{ request_id: "id-1", outbox_id: "job-1", created: false }]);
+    mocks.sql.mockResolvedValue([
+      { request_id: "id-1", outbox_id: "job-1", created: false },
+    ]);
     expect(await persistContact(input)).toBe("duplicate");
   });
 

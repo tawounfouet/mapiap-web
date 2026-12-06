@@ -27,7 +27,8 @@ export default async function AdminMessagesPage() {
       </p>
       <h1 className="text-brand-navy mt-2 text-3xl font-semibold">Messages</h1>
       <p className="text-brand-gray mt-2 leading-7">
-        Demandes enregistrées dans Neon. L'état du message est distinct de sa notification Resend.
+        Demandes enregistrées dans Neon. L'état du message est distinct de sa
+        notification Resend.
       </p>
       <div className="border-border mt-8 overflow-x-auto rounded-lg border bg-white">
         <table className="w-full min-w-[680px] text-left text-sm">
@@ -43,12 +44,19 @@ export default async function AdminMessagesPage() {
           <tbody>
             {messages.map((item) => (
               <tr className="border-border border-t" key={item.id}>
-                <td className="p-4">{new Date(item.submitted_at).toLocaleDateString("fr-FR")}</td>
+                <td className="p-4">
+                  {new Date(item.submitted_at).toLocaleDateString("fr-FR")}
+                </td>
                 <td className="p-4 font-medium">{item.full_name}</td>
                 <td className="p-4">{item.status}</td>
-                <td className="p-4">{item.notification_status ?? "En attente"}</td>
                 <td className="p-4">
-                  <Link className="text-brand-teal-dark underline" href={"/admin/messages/" + item.id}>
+                  {item.notification_status ?? "En attente"}
+                </td>
+                <td className="p-4">
+                  <Link
+                    className="text-brand-teal-dark underline"
+                    href={"/admin/messages/" + item.id}
+                  >
                     Voir
                   </Link>
                 </td>
@@ -57,7 +65,9 @@ export default async function AdminMessagesPage() {
           </tbody>
         </table>
         {messages.length === 0 && (
-          <p className="text-brand-gray p-6">Aucune demande enregistrée pour le moment.</p>
+          <p className="text-brand-gray p-6">
+            Aucune demande enregistrée pour le moment.
+          </p>
         )}
       </div>
     </section>

@@ -3,12 +3,20 @@ import { classifyResendError, notificationTemplate } from "./dispatch-policy";
 
 describe("B03 Resend policy", () => {
   it("retries explicit provider rejections but bounds attempts", () => {
-    expect(classifyResendError({ name: "rate_limit_exceeded", statusCode: 429 }, 1))
-      .toEqual({ status: "retry_pending", code: "rate_limit_exceeded", seconds: 30 });
-    expect(classifyResendError({ name: "rate_limit_exceeded", statusCode: 429 }, 5).status)
-      .toBe("failed");
-    expect(classifyResendError({ name: "invalid_from", statusCode: 422 }, 1).status)
-      .toBe("failed");
+    expect(
+      classifyResendError({ name: "rate_limit_exceeded", statusCode: 429 }, 1),
+    ).toEqual({
+      status: "retry_pending",
+      code: "rate_limit_exceeded",
+      seconds: 30,
+    });
+    expect(
+      classifyResendError({ name: "rate_limit_exceeded", statusCode: 429 }, 5)
+        .status,
+    ).toBe("failed");
+    expect(
+      classifyResendError({ name: "invalid_from", statusCode: 422 }, 1).status,
+    ).toBe("failed");
   });
 
   it("does not blindly retry when provider acceptance is ambiguous", () => {
