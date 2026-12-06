@@ -180,9 +180,8 @@ export async function listAdminMessageEvents(id: string): Promise<MessageEvent[]
     const rows = await sql`
       SELECT e.id, e.previous_status, e.next_status,
         e.previous_priority, e.next_priority, e.internal_note, e.created_at,
-        u.display_name AS actor_name
+        NULL::text AS actor_name
       FROM public.contact_request_events AS e
-      LEFT JOIN public.app_users AS u ON u.id = e.actor_id
       WHERE e.request_id = ${id}::uuid
       ORDER BY e.created_at DESC, e.id DESC LIMIT 100
     `;
