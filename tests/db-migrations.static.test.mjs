@@ -4,7 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../db/migrations");
-const names = readdirSync(root).filter((x) => x.endsWith(".sql")).sort();
+const names = readdirSync(root)
+  .filter((x) => x.endsWith(".sql"))
+  .sort();
 
 test("les migrations sont numérotées et ordonnées", () => {
   assert.deepEqual(names, [
