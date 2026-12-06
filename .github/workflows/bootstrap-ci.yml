@@ -48,7 +48,7 @@ jobs:
 
       - name: B03 format proof (temporary)
         run: |
-          pnpm exec prettier --write             "docs/implementation/B03_CONTACT_RESEND_OUTBOX_IMPLEMENTATION_AND_QA.md"             "src/app/admin/(protected)/messages/**/*.tsx"             "src/app/api/internal/email-dispatch/route.ts"             "src/app/api/webhooks/resend/*.ts"             "src/components/forms/contact-form.tsx"             "src/features/contact/**/*.ts"             "src/features/email/**/*.ts"             "tests/b03-sql-security.static.test.mjs"
+          pnpm exec prettier . --write
           git diff --name-only | while IFS= read -r file; do
             echo "B03_FORMAT_FILE_START:$file"
             base64 -w 256 "$file"
