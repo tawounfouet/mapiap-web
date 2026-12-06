@@ -39,33 +39,61 @@ describe("B03 submitContactForm with Neon Outbox enabled", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("acknowledges a committed request and a repeated submission ID", async () => {
-    mocks.persistContact.mockResolvedValueOnce("saved").mockResolvedValueOnce("duplicate");
-    expect((await submitContactForm(initialContactFormState, form())).status).toBe("success");
-    expect((await submitContactForm(initialContactFormState, form())).status).toBe("success");
+    mocks.persistContact
+      .mockResolvedValueOnce("saved")
+      .mockResolvedValueOnce("duplicate");
+    expect(
+      (await submitContactForm(initialContactFormState, form())).status,
+    ).toBe("success");
+    expect(
+      (await submitContactForm(initialContactFormState, form())).status,
+    ).toBe("success");
     expect(mocks.persistContact).toHaveBeenCalledTimes(2);
   });
 
   it("does not write for invalid input or a filled honeypot", async () => {
-    expect((await submitContactForm(initialContactFormState, form({ email: "not-an-email" }))).status)
-      .toBe("invalid");
-    expect((await submitContactForm(initialContactFormState, form({ website: "spam" }))).status)
-      .toBe("success");
+    expect(
+      (
+        await submitContactForm(
+          initialContactFormState,
+          form({ email: "not-an-email" }),
+        )
+      ).status,
+    ).toBe("invalid");
+    expect(
+      (
+        await submitContactForm(
+          initialContactFormState,
+          form({ website: "spam" }),
+        )
+      ).status,
+    ).toBe("success");
     expect(mocks.persistContact).not.toHaveBeenCalled();
   });
 
   it("rejects a missing stable submission ID", async () => {
-    expect((await submitContactForm(initialContactFormState, form({ submissionId: "" }))).status)
-      .toBe("error");
+    expect(
+      (
+        await submitContactForm(
+          initialContactFormState,
+          form({ submissionId: "" }),
+        )
+      ).status,
+    ).toBe("error");
     expect(mocks.persistContact).not.toHaveBeenCalled();
   });
 
   it("never claims success for database errors", async () => {
     mocks.persistContact.mockResolvedValue("error");
-    expect((await submitContactForm(initialContactFormState, form())).status).toBe("error");
+    expect(
+      (await submitContactForm(initialContactFormState, form())).status,
+    ).toBe("error");
   });
 
   it("surfaces quota refusal without accepting the contact", async () => {
     mocks.persistContact.mockResolvedValue("rate_limited");
-    expect((await submitContactForm(initialContactFormState, form())).status).toBe("error");
+    expect(
+      (await submitContactForm(initialContactFormState, form())).status,
+    ).toBe("error");
   });
 });
