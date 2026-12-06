@@ -114,6 +114,9 @@ export async function reserveMediaUpload(input: unknown) {
           ${validated.licenseNote ?? null}, u.id, now() + interval '15 minutes'
         FROM public.app_users u
         WHERE u.auth_subject = ${ctx.access.subject} AND u.status = 'active'
+          AND (SELECT count(*) FROM public.media_assets existing
+               WHERE existing.uploaded_by = u.id
+                 AND existing.created_at > now() - interval '1 hour') < 20
         RETURNING id, uploaded_by
       )
       INSERT INTO public.media_events(media_id, actor_id, event_type)
@@ -447,6 +450,8 @@ export async function privateMediaDownload(id: string, preview = false) {
       Bucket: MEDIA_PRIVATE_BUCKET, Key: row.object_key,
       ResponseContentDisposition: preview ? "inline" : 'attachment; filename="' +
         safeDownloadName(row.original_filename) + '"',
+      ResponseContentType: row.mime_type === "application/pdf"
+        ? "application/octet-stream" : row.mime_type,
     }), { expiresIn: 60 });
     return { ok: true as const, url };
   } catch {
