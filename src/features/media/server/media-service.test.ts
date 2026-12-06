@@ -115,16 +115,26 @@ describe("B04 RBAC media access", () => {
   });
   it("a reader receives only the explicitly published copy, never the private original", async () => {
     mocks.auth.mockResolvedValue({
-      status: "authorized", subject: "reader-qa", displayName: "QA", roles: ["reader"],
+      status: "authorized",
+      subject: "reader-qa",
+      displayName: "QA",
+      roles: ["reader"],
     });
-    mocks.query.mockResolvedValue([{
-      upload_state: "published",
-      mime_type: "image/png",
-      public_object_key: "published/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.png",
-      object_key: "private/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.png",
-    }]);
-    const result = await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86");
-    expect(result).toEqual({ ok: true, url: "https://public.example.test/released.png" });
+    mocks.query.mockResolvedValue([
+      {
+        upload_state: "published",
+        mime_type: "image/png",
+        public_object_key: "published/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.png",
+        object_key: "private/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.png",
+      },
+    ]);
+    const result = await privateMediaDownload(
+      "a7e4f29b-9299-467e-9ccd-a5a2c448ea86",
+    );
+    expect(result).toEqual({
+      ok: true,
+      url: "https://public.example.test/released.png",
+    });
     expect(mocks.publicUrl).toHaveBeenCalledOnce();
     expect(mocks.presign).not.toHaveBeenCalled();
     expect(mocks.query).toHaveBeenCalledTimes(1);
@@ -132,26 +142,38 @@ describe("B04 RBAC media access", () => {
 
   it("a reader cannot obtain an unpublished private original", async () => {
     mocks.auth.mockResolvedValue({
-      status: "authorized", subject: "reader-qa", displayName: "QA", roles: ["reader"],
+      status: "authorized",
+      subject: "reader-qa",
+      displayName: "QA",
+      roles: ["reader"],
     });
-    mocks.query.mockResolvedValue([{ upload_state: "ready", mime_type: "image/png" }]);
-    expect(await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"))
-      .toMatchObject({ ok: false, status: 403 });
+    mocks.query.mockResolvedValue([
+      { upload_state: "ready", mime_type: "image/png" },
+    ]);
+    expect(
+      await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"),
+    ).toMatchObject({ ok: false, status: 403 });
     expect(mocks.presign).not.toHaveBeenCalled();
     expect(mocks.publicUrl).not.toHaveBeenCalled();
   });
 
   it("a reader cannot access an unpublished PDF even by guessing its ID", async () => {
     mocks.auth.mockResolvedValue({
-      status: "authorized", subject: "reader-qa", displayName: "QA", roles: ["reader"],
+      status: "authorized",
+      subject: "reader-qa",
+      displayName: "QA",
+      roles: ["reader"],
     });
-    mocks.query.mockResolvedValue([{
-      upload_state: "ready", mime_type: "application/pdf",
-      object_key: "private/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.pdf",
-    }]);
-    expect(await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"))
-      .toMatchObject({ ok: false, status: 403 });
+    mocks.query.mockResolvedValue([
+      {
+        upload_state: "ready",
+        mime_type: "application/pdf",
+        object_key: "private/a7e4f29b-9299-467e-9ccd-a5a2c448ea86.pdf",
+      },
+    ]);
+    expect(
+      await privateMediaDownload("a7e4f29b-9299-467e-9ccd-a5a2c448ea86"),
+    ).toMatchObject({ ok: false, status: 403 });
     expect(mocks.presign).not.toHaveBeenCalled();
   });
-
 });
