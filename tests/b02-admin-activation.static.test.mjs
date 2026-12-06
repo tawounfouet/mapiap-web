@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const read = (file) =>
+  readFileSync(new URL("../" + file, import.meta.url), "utf8");
 
 test("first-admin activation is restricted to Neon development and approved address", () => {
   const action = read("src/features/admin/server/activation-actions.ts");
@@ -11,7 +12,10 @@ test("first-admin activation is restricted to Neon development and approved addr
   assert.match(action, /br-tiny-lab-bgnhrra9/);
   assert.match(action, /auth.signIn.magicLink/);
   assert.match(action, /callbackURL: "\/admin\/activation-verification"/);
-  assert.doesNotMatch(action, /\b(updateUserRole|app_user_roles|INSERT INTO)\b/);
+  assert.doesNotMatch(
+    action,
+    /\b(updateUserRole|app_user_roles|INSERT INTO)\b/,
+  );
 });
 
 test("session confirmation does not grant privileges and requires verified email", () => {

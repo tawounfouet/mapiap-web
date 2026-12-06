@@ -29,7 +29,10 @@ export default function AdminActivationPage() {
         <p className="text-brand-gray mt-5 text-xs">
           Ne transmettez jamais votre lien de connexion à une autre personne.
         </p>
-        <Link className="text-brand-teal-dark mt-5 inline-block text-sm underline" href="/admin/connexion">
+        <Link
+          className="text-brand-teal-dark mt-5 inline-block text-sm underline"
+          href="/admin/connexion"
+        >
           Retour à la connexion
         </Link>
       </section>

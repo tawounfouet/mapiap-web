@@ -40,7 +40,10 @@ export default function AdminSignInPage() {
         <SignInForm />
         <p className="text-brand-gray mt-5 text-center text-sm">
           Première connexion sans mot de passe ?{" "}
-          <Link className="text-brand-teal-dark font-semibold underline" href="/admin/activation">
+          <Link
+            className="text-brand-teal-dark font-semibold underline"
+            href="/admin/activation"
+          >
             Recevoir un lien temporaire
           </Link>
         </p>

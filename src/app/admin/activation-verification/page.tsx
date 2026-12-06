@@ -41,11 +41,17 @@ export default async function AdminActivationVerification() {
               : "Aucune session vérifiée n'a été détectée. Demandez un nouveau lien de connexion puis ouvrez-le depuis votre boîte e-mail."}
         </p>
         {verified ? (
-          <Link className="text-brand-teal-dark mt-6 inline-block text-sm font-semibold underline" href="/admin">
+          <Link
+            className="text-brand-teal-dark mt-6 inline-block text-sm font-semibold underline"
+            href="/admin"
+          >
             Vérifier mon accès au back-office
           </Link>
         ) : (
-          <Link className="text-brand-teal-dark mt-6 inline-block text-sm font-semibold underline" href="/admin/activation">
+          <Link
+            className="text-brand-teal-dark mt-6 inline-block text-sm font-semibold underline"
+            href="/admin/activation"
+          >
             Demander un lien de connexion
           </Link>
         )}

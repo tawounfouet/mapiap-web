@@ -19,6 +19,7 @@ Statut : **développement / activation personnelle non effectuée / aucun GO pro
 ## 2. Solution de première connexion
 
 Managed Better Auth Magic Link est activé uniquement sur Neon Development :
+
 - `enabled=true`
 - `disable_sign_up=true`
 - expiration 10 minutes
@@ -29,6 +30,7 @@ Le domaine de Preview de la branche a été ajouté à la liste
 des domaines de redirection autorisés dans Neon Auth.
 
 Les routes ajoutées :
+
 - `/admin/activation` : saisie de l'adresse autorisée, demande de lien.
 - `/admin/activation-verification` : confirmation d'une session effective
   et du statut `emailVerified` **sans octroyer de rôle**.

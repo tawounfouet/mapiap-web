@@ -29,7 +29,10 @@ export function AdminActivationForm() {
   return (
     <form action={action} className="mt-6 space-y-4">
       <div>
-        <label className="text-brand-navy mb-2 block text-sm font-semibold" htmlFor="activation-email">
+        <label
+          className="text-brand-navy mb-2 block text-sm font-semibold"
+          htmlFor="activation-email"
+        >
           Adresse e-mail autorisée
         </label>
         <input
@@ -45,7 +48,11 @@ export function AdminActivationForm() {
       {state.status !== "idle" && (
         <p
           aria-live="polite"
-          className={state.status === "sent" ? "text-sm text-brand-teal-dark" : "text-sm text-red-700"}
+          className={
+            state.status === "sent"
+              ? "text-brand-teal-dark text-sm"
+              : "text-sm text-red-700"
+          }
           role="status"
         >
           {state.message}
