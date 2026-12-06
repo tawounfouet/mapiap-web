@@ -44,8 +44,8 @@ export default async function EditorialArticlesPage({
         )}
       </div>
       <p className="text-brand-gray mt-3 leading-7">
-        Articles enregistrés dans Neon PostgreSQL. Aucun article fictif n&apos;est
-        repris depuis la démonstration /demo/b05.
+        Articles enregistrés dans Neon PostgreSQL. Aucun article fictif
+        n&apos;est repris depuis la démonstration /demo/b05.
       </p>
       {erreur && (
         <p
