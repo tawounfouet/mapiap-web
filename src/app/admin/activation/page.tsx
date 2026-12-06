@@ -20,10 +20,10 @@ export default function AdminActivationPage() {
           Activer votre connexion
         </h1>
         <p className="text-brand-gray mt-4 text-sm leading-7">
-          Saisissez l'adresse autorisée par le cabinet. Si votre compte existe,
+          Saisissez l&apos;adresse autorisée par le cabinet. Si votre compte existe,
           vous recevrez un lien de connexion à usage temporaire par e-mail.
-          L'inscription libre est désactivée et aucune permission administrative
-          n'est attribuée par cette opération.
+          L&apos;inscription libre est désactivée et aucune permission administrative
+          n&apos;est attribuée par cette opération.
         </p>
         <AdminActivationForm />
         <p className="text-brand-gray mt-5 text-xs">
