@@ -50,8 +50,8 @@ async function AuthorizedWorkspace({ children }: { children: ReactNode }) {
             </Link>
           )}
           <p className="mt-6 text-xs leading-6 text-white/75">
-            Actualités, pages, médias et paramètres seront activés
-            dans les lots B05 à B09.
+            Actualités, pages, médias et paramètres seront activés dans les lots
+            B05 à B09.
           </p>
           <Link
             className="mt-9 inline-block text-xs underline underline-offset-4"
