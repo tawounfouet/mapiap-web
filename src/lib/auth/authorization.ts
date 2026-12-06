@@ -40,6 +40,9 @@ export async function getAdminAccess(
     if (!session?.user?.id) {
       return { status: "unauthenticated" };
     }
+    if (session.user.emailVerified !== true) {
+      return { status: "forbidden" };
+    }
 
     subject = session.user.id;
     displayName = session.user.name || "Collaborateur MAPIAP";
