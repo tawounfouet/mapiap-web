@@ -2,11 +2,11 @@
 
 Date : 2026-12-06. Cette matrice documente la cible et l'inventaire, **pas** des connexions déjà configurées.
 
-| Environnement MAPIAP | Vercel | Branche Git | Branche Neon | Object Storage | Resend | Politique |
-|---|---|---|---|---|---|---|
-| Local | localhost (machine développeur) | branches feat/* | development | bucket dev isolé à créer | clé de test à définir | jeu synthétique |
-| Preview | Preview Vercel à qualifier | PR/preview | staging-preview (ou branche éphémère) | média de preview isolé à créer | domaine/clé de test à définir | données synthétiques |
-| Production | Projet Vercel à vérifier | main après GO | production | buckets prod à créer | domaine validé à configurer | données réelles seulement après validation |
+| Environnement MAPIAP | Vercel                          | Branche Git     | Branche Neon                          | Object Storage                 | Resend                        | Politique                                  |
+| -------------------- | ------------------------------- | --------------- | ------------------------------------- | ------------------------------ | ----------------------------- | ------------------------------------------ |
+| Local                | localhost (machine développeur) | branches feat/* | development                           | bucket dev isolé à créer       | clé de test à définir         | jeu synthétique                            |
+| Preview              | Preview Vercel à qualifier      | PR/preview      | staging-preview (ou branche éphémère) | média de preview isolé à créer | domaine/clé de test à définir | données synthétiques                       |
+| Production           | Projet Vercel à vérifier        | main après GO   | production                            | buckets prod à créer           | domaine validé à configurer   | données réelles seulement après validation |
 
 Projet Neon : `red-surf-55645358`. Région : `aws-eu-central-1`.
 
@@ -22,15 +22,15 @@ Projet Neon : `red-surf-55645358`. Région : `aws-eu-central-1`.
 
 ## Registre RC existant
 
-| Gate | Situation après B00 | Règle |
-|---|---|---|
-| RC-001 | Domaine attendu `mapiap-conseils.com` | Vérifier routage DNS et hébergement effectifs |
-| RC-002 | Transport contact webhook existant | Reste ouvert jusqu'à Contact Neon+Resend prouvé |
-| RC-007 | Coordonnées Contact | Validation écrite d'Yves |
-| RC-010 | Tokens de marque encore provisoires | Ne pas changer le design sans master approuvé |
-| RC-012 | Mentions réglementées | Doivent être vérifiées et approuvées |
-| RC-013 | Politique RGPD | Adapter aux flux Neon/Resend réels |
-| RC-CMS-* | Conditionnels au CMS distant | Adapter au CMS Neon, sans affaiblir les contrôles |
+| Gate     | Situation après B00                   | Règle                                             |
+| -------- | ------------------------------------- | ------------------------------------------------- |
+| RC-001   | Domaine attendu `mapiap-conseils.com` | Vérifier routage DNS et hébergement effectifs     |
+| RC-002   | Transport contact webhook existant    | Reste ouvert jusqu'à Contact Neon+Resend prouvé   |
+| RC-007   | Coordonnées Contact                   | Validation écrite d'Yves                          |
+| RC-010   | Tokens de marque encore provisoires   | Ne pas changer le design sans master approuvé     |
+| RC-012   | Mentions réglementées                 | Doivent être vérifiées et approuvées              |
+| RC-013   | Politique RGPD                        | Adapter aux flux Neon/Resend réels                |
+| RC-CMS-* | Conditionnels au CMS distant          | Adapter au CMS Neon, sans affaiblir les contrôles |
 
 Les autres gates restent présents et inchangés dans `release/production-inputs.json`.
 
