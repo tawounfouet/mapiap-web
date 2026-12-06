@@ -24,7 +24,9 @@ describe("B02 - autorisation serveur", () => {
   let databaseUnavailable: boolean;
   let query: ReturnType<typeof vi.fn>;
 
-  function session(user: { id?: string; emailVerified?: boolean; name?: string } | null) {
+  function session(
+    user: { id?: string; emailVerified?: boolean; name?: string } | null,
+  ) {
     mocks.getManagedAuth.mockReturnValue({
       getSession: vi.fn().mockResolvedValue({
         data: user ? { user } : null,
@@ -35,27 +37,32 @@ describe("B02 - autorisation serveur", () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.stubEnv("MAPIAP_AUTHZ_DATABASE_URL", "postgresql://test:pass@localhost/mapiap");
+    vi.stubEnv(
+      "MAPIAP_AUTHZ_DATABASE_URL",
+      "postgresql://test:pass@localhost/mapiap",
+    );
     vi.stubEnv("MAPIAP_AUTHZ_NEON_BRANCH_ID", "br-test-development");
 
     records = [{ status: "active", role: "admin" }];
     actualBranch = "br-test-development";
     databaseUnavailable = false;
 
-    query = vi.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
-      if (databaseUnavailable) {
-        throw new Error("database down");
-      }
-      const statement = strings.join("$");
-      if (statement.includes("current_setting('neon.branch_id'")) {
-        return [{ branch_id: actualBranch }];
-      }
-      if (statement.includes("FROM public.app_users")) {
-        expect(values).toEqual(["neon-subject-123"]);
-        return records;
-      }
-      throw new Error("unexpected SQL");
-    });
+    query = vi.fn(
+      async (strings: TemplateStringsArray, ...values: unknown[]) => {
+        if (databaseUnavailable) {
+          throw new Error("database down");
+        }
+        const statement = strings.join("$");
+        if (statement.includes("current_setting('neon.branch_id'")) {
+          return [{ branch_id: actualBranch }];
+        }
+        if (statement.includes("FROM public.app_users")) {
+          expect(values).toEqual(["neon-subject-123"]);
+          return records;
+        }
+        throw new Error("unexpected SQL");
+      },
+    );
     mocks.neon.mockReturnValue(query);
     session({ id: "neon-subject-123", emailVerified: true, name: "QA MAPIAP" });
   });
