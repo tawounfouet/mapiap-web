@@ -14,6 +14,7 @@ test("les migrations sont numérotées et ordonnées", () => {
     "0002_contact_outbox.sql",
     "0003_contact_atomic_intake.sql",
     "0004_email_dispatch_webhooks.sql",
+    "0005_contact_dispatch_scope.sql",
   ]);
 });
 
