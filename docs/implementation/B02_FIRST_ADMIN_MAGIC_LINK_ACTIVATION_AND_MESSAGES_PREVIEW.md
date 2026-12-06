@@ -107,3 +107,12 @@ L'envoi de notification Resend reste désactivé.
 
 **Décision : GO activation utilisateur sur Preview après secrets dédiés ;
 NO-GO publication et clôture métier tant que les tests ne sont pas prouvés.**
+
+## 7. Références et restrictions vérifiées
+
+- Neon [Magic Link](https://neon.com/docs/auth/guides/plugins/magic-link) : lien de connexion expirant, contrôle `disable_sign_up`.
+- Neon [Password reset](https://neon.com/docs/auth/guides/password-reset) : pour les utilisateurs qui souhaitent ensuite définir un mot de passe, privilégier les composants UI officiels ; le SDK de reset n'est pas entièrement pris en charge.
+- Test SQL préalable du workflow Messages : rôle de gestion isolé, sans lecture directe des demandes, et transactions de test intégralement annulées.
+- La configuration automatique du mot de passe SQL du rôle de gestion a été refusée par le contrôle de sécurité de l'outil ; **`mapiap_messages_manage_dev` a été remis et vérifié en `NOLOGIN`**. Ce secret doit être provisionné dans le processus approuvé, sans récupération ou transfert automatisé de credentials.
+
+Aucune étape de ce dossier ne permet de contourner `emailVerified` ou l'approbation du premier administrateur.
