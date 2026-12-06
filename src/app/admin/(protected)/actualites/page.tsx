@@ -35,7 +35,10 @@ export default async function EditorialArticlesPage({
       <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-brand-navy text-3xl font-semibold">Actualités</h1>
         {hasAdminPermission(access.roles, "articles.write") && (
-          <Link className="bg-brand-navy rounded-md px-5 py-3 text-sm font-semibold text-white" href="/admin/actualites/nouveau">
+          <Link
+            className="bg-brand-navy rounded-md px-5 py-3 text-sm font-semibold text-white"
+            href="/admin/actualites/nouveau"
+          >
             Créer un article
           </Link>
         )}
@@ -45,7 +48,10 @@ export default async function EditorialArticlesPage({
         repris depuis la démonstration /demo/b05.
       </p>
       {erreur && (
-        <p className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm" role="alert">
+        <p
+          className="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm"
+          role="alert"
+        >
           Action non enregistrée ({erreur}). Vérifiez vos droits, le statut,
           l'unicité de l'adresse et la version de l'article.
         </p>
@@ -68,7 +74,10 @@ export default async function EditorialArticlesPage({
                   <td className="p-3">{article.status}</td>
                   <td className="p-3">{article.version}</td>
                   <td className="p-3">
-                    <Link className="text-brand-teal-dark underline" href={"/admin/actualites/" + article.id}>
+                    <Link
+                      className="text-brand-teal-dark underline"
+                      href={"/admin/actualites/" + article.id}
+                    >
                       Ouvrir
                     </Link>
                   </td>

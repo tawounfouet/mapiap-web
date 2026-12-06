@@ -10,7 +10,9 @@ export function getContentSource(): ContentSource {
 
   if (configuredSource === "neon") {
     if (process.env.VERCEL_ENV === "production") {
-      throw new Error("Neon editorial publication is not approved for production.");
+      throw new Error(
+        "Neon editorial publication is not approved for production.",
+      );
     }
     return "neon";
   }

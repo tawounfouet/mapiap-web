@@ -18,18 +18,18 @@ Les nouvelles pages `/admin/actualites` utilisent une véritable connexion Postg
 
 ## 2. Livrables applicatifs de cette tranche
 
-| Domaine | Fichier / point d'entrée | Contrat |
-| --- | --- | --- |
-| Navigation | `/admin/actualites` | Lien conditionné par `articles.read` |
-| Liste | `src/app/admin/(protected)/actualites/page.tsx` | Articles réellement présents en base |
-| Création | `/admin/actualites/nouveau` | `articles.write` côté serveur |
-| Fiche | `/admin/actualites/[id]` | Lecture RBAC et aperçu interne |
-| Édition | `editorial-service.ts` | Révision atomique + contrôle de version |
-| Workflow | `transitionEditorialArticle` | `draft -> in_review -> approved -> published` |
-| Publication | Flag `MAPIAP_EDITORIAL_PUBLISH_ENABLED` | Désactivé par défaut et refus de production |
-| Site public | `NeonArticleRepository` | Lecture seulement via la vue `published_articles` |
-| Prévisualisation | `findPreviewBySlug` | Accès via le Draft Mode/secret préexistant |
-| Migration | `0009_published_articles_read_model.sql` | Vue filtrée `status='published'` |
+| Domaine          | Fichier / point d'entrée                        | Contrat                                           |
+| ---------------- | ----------------------------------------------- | ------------------------------------------------- |
+| Navigation       | `/admin/actualites`                             | Lien conditionné par `articles.read`              |
+| Liste            | `src/app/admin/(protected)/actualites/page.tsx` | Articles réellement présents en base              |
+| Création         | `/admin/actualites/nouveau`                     | `articles.write` côté serveur                     |
+| Fiche            | `/admin/actualites/[id]`                        | Lecture RBAC et aperçu interne                    |
+| Édition          | `editorial-service.ts`                          | Révision atomique + contrôle de version           |
+| Workflow         | `transitionEditorialArticle`                    | `draft -> in_review -> approved -> published`     |
+| Publication      | Flag `MAPIAP_EDITORIAL_PUBLISH_ENABLED`         | Désactivé par défaut et refus de production       |
+| Site public      | `NeonArticleRepository`                         | Lecture seulement via la vue `published_articles` |
+| Prévisualisation | `findPreviewBySlug`                             | Accès via le Draft Mode/secret préexistant        |
+| Migration        | `0009_published_articles_read_model.sql`        | Vue filtrée `status='published'`                  |
 
 ## 3. Sécurité et invariants
 
@@ -118,23 +118,23 @@ de cette PR**.
 
 ## 6. Matrice de recette B05 connecté
 
-| Cas | Résultat requis | Preuve |
-| --- | --- | --- |
-| Anonyme sur `/admin/actualites` | Redirection `/admin/connexion` | Playwright |
-| Compte sans rôle | Refus 403 | Test réel B02 |
-| Compte lecteur | Liste et lecture, pas de création | Test réel |
-| Compte éditeur | Création d'un brouillon et soumission | Test réel |
-| Compte admin | Approbation d'un article en relecture | Test réel |
-| Édition d'un brouillon | Révision ajoutée, version incrémentée | SQL + UI |
-| Conflit de version | Écriture refusée (409 logique) | Test transactionnel |
-| Slug dupliqué | Refus et aucune révision additionnelle | SQL |
-| Concurrence des transitions | Seule la transition depuis le bon statut gagne | SQL |
-| Mauvaise branche / mauvais rôle | Backend indisponible, aucune donnée | Test réel |
-| Mode publication non activé | Refus même pour admin | Test réel |
-| Source publique locale | Aucune modification du site MAPIAP | Comparatif |
-| Source publique Neon en Preview | Uniquement les articles publiés | Test réel |
-| Retour au mode local | Public inchangé et contenu Neon conservé | Test réel |
-| Protection de production | Aucune migration, rôle ou article créé | Inventaire Neon |
+| Cas                             | Résultat requis                                | Preuve              |
+| ------------------------------- | ---------------------------------------------- | ------------------- |
+| Anonyme sur `/admin/actualites` | Redirection `/admin/connexion`                 | Playwright          |
+| Compte sans rôle                | Refus 403                                      | Test réel B02       |
+| Compte lecteur                  | Liste et lecture, pas de création              | Test réel           |
+| Compte éditeur                  | Création d'un brouillon et soumission          | Test réel           |
+| Compte admin                    | Approbation d'un article en relecture          | Test réel           |
+| Édition d'un brouillon          | Révision ajoutée, version incrémentée          | SQL + UI            |
+| Conflit de version              | Écriture refusée (409 logique)                 | Test transactionnel |
+| Slug dupliqué                   | Refus et aucune révision additionnelle         | SQL                 |
+| Concurrence des transitions     | Seule la transition depuis le bon statut gagne | SQL                 |
+| Mauvaise branche / mauvais rôle | Backend indisponible, aucune donnée            | Test réel           |
+| Mode publication non activé     | Refus même pour admin                          | Test réel           |
+| Source publique locale          | Aucune modification du site MAPIAP             | Comparatif          |
+| Source publique Neon en Preview | Uniquement les articles publiés                | Test réel           |
+| Retour au mode local            | Public inchangé et contenu Neon conservé       | Test réel           |
+| Protection de production        | Aucune migration, rôle ou article créé         | Inventaire Neon     |
 
 **État :** cette matrice indique les tests **à effectuer**, pas des tests déjà réalisés.
 
@@ -153,13 +153,13 @@ Ces limites empêchent de déclarer le CMS complet ou MAPIAP prêt à publier.
 
 ## 8. Clôture B00-B04 : bilan et réserves
 
-| Lot | Preuve observée | État de clôture |
-| --- | --- | --- |
-| B00 | Projet dédié, branches Neon, dossiers environnement/release | Recette métier/organisation incomplète |
-| B01 | Migrations `0001..0008` et tables en Development | Tests reproductibilité Preview et protection production à compléter |
-| B02 | Neon Auth et RBAC codés, contrôles automatisés | Aucun premier administrateur MAPIAP approuvé et testé |
-| B03 | Outbox/Resend codés, tests SQL synthétiques | Domaine, boîte de réception, clé, webhook et envoi réel absents |
-| B04 | Buckets DEV et médiathèque sécurisée codée | Recette upload/publish réelle par admin absent, Preview à qualifier |
+| Lot | Preuve observée                                             | État de clôture                                                     |
+| --- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| B00 | Projet dédié, branches Neon, dossiers environnement/release | Recette métier/organisation incomplète                              |
+| B01 | Migrations `0001..0008` et tables en Development            | Tests reproductibilité Preview et protection production à compléter |
+| B02 | Neon Auth et RBAC codés, contrôles automatisés              | Aucun premier administrateur MAPIAP approuvé et testé               |
+| B03 | Outbox/Resend codés, tests SQL synthétiques                 | Domaine, boîte de réception, clé, webhook et envoi réel absents     |
+| B04 | Buckets DEV et médiathèque sécurisée codée                  | Recette upload/publish réelle par admin absent, Preview à qualifier |
 
 **Décision à cette date : GO développement B05 sur branche dédiée, NO-GO
 déploiement production et NO-GO clôture B00-B04.**

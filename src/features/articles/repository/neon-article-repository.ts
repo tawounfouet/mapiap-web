@@ -45,7 +45,10 @@ async function getPublicSql() {
       SELECT current_setting('neon.branch_id', true) AS branch_id,
         current_user AS role_name
     `;
-    if (rows[0]?.branch_id !== branch || rows[0]?.role_name !== PUBLIC_ROLES[branch]) {
+    if (
+      rows[0]?.branch_id !== branch ||
+      rows[0]?.role_name !== PUBLIC_ROLES[branch]
+    ) {
       return null;
     }
     return sql;
@@ -72,7 +75,9 @@ export class NeonArticleRepository implements ArticleRepository {
       SELECT slug, title, excerpt, body
       FROM public.published_articles WHERE slug = ${slug} LIMIT 1
     `;
-    return rows.length ? normalizeRow(rows[0] as unknown as PublicRow) : undefined;
+    return rows.length
+      ? normalizeRow(rows[0] as unknown as PublicRow)
+      : undefined;
   }
 
   async findPreviewBySlug(slug: string) {
@@ -84,6 +89,8 @@ export class NeonArticleRepository implements ArticleRepository {
       SELECT slug, title, excerpt, body FROM public.articles
       WHERE slug = ${slug} AND status <> 'archived' LIMIT 1
     `;
-    return rows.length ? normalizeRow(rows[0] as unknown as PublicRow) : undefined;
+    return rows.length
+      ? normalizeRow(rows[0] as unknown as PublicRow)
+      : undefined;
   }
 }

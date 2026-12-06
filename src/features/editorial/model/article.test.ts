@@ -15,9 +15,15 @@ describe("B05 - contrat éditorial", () => {
   });
 
   it("refuse les slugs non normalisés et les textes vides", () => {
-    expect(articleDraftSchema.safeParse({ ...valid, slug: "../secret" }).success).toBe(false);
-    expect(articleDraftSchema.safeParse({ ...valid, title: "" }).success).toBe(false);
-    expect(articleDraftSchema.safeParse({ ...valid, body: " " }).success).toBe(false);
+    expect(
+      articleDraftSchema.safeParse({ ...valid, slug: "../secret" }).success,
+    ).toBe(false);
+    expect(articleDraftSchema.safeParse({ ...valid, title: "" }).success).toBe(
+      false,
+    );
+    expect(articleDraftSchema.safeParse({ ...valid, body: " " }).success).toBe(
+      false,
+    );
   });
 
   it("conserve l'ordre des paragraphes et élimine les blancs", () => {

@@ -41,23 +41,32 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
             {article ? " - Version " + article.version : ""}
           </p>
         </div>
-        <Link className="text-brand-teal-dark underline" href="/admin/actualites">
+        <Link
+          className="text-brand-teal-dark underline"
+          href="/admin/actualites"
+        >
           Retour aux actualités
         </Link>
       </div>
 
       <p className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
         Accès réservé aux collaborateurs habilités. La publication publique est
-        désactivée par défaut. Les actions sont limitées aux branches Neon non-production.
+        désactivée par défaut. Les actions sont limitées aux branches Neon
+        non-production.
       </p>
 
       <form action={saveArticleAction}>
         {article && <input name="id" type="hidden" value={article.id} />}
-        {article && <input name="version" type="hidden" value={article.version} />}
+        {article && (
+          <input name="version" type="hidden" value={article.version} />
+        )}
         <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(230px,1fr)]">
           <Card className="space-y-5">
             <div>
-              <label className="mb-2 block text-sm font-semibold" htmlFor="title">
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="title"
+              >
                 Titre
               </label>
               <input
@@ -71,7 +80,10 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm font-semibold" htmlFor="excerpt">
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="excerpt"
+              >
                 Résumé
               </label>
               <textarea
@@ -85,7 +97,10 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm font-semibold" htmlFor="body">
+              <label
+                className="mb-2 block text-sm font-semibold"
+                htmlFor="body"
+              >
                 Corps de l'article
               </label>
               <textarea
@@ -107,7 +122,10 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
             <Card className="space-y-4">
               <h2 className="text-lg font-semibold">Référencement</h2>
               <div>
-                <label className="mb-2 block text-sm font-semibold" htmlFor="slug">
+                <label
+                  className="mb-2 block text-sm font-semibold"
+                  htmlFor="slug"
+                >
                   Adresse de l'article
                 </label>
                 <p className="text-brand-gray mb-2 text-xs">/actualites/</p>
@@ -124,15 +142,15 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
                 />
               </div>
               <p className="text-brand-gray text-xs">
-                Slug unique. Il reste modifiable uniquement tant que l'article est
-                au statut brouillon.
+                Slug unique. Il reste modifiable uniquement tant que l'article
+                est au statut brouillon.
               </p>
             </Card>
             <Card>
               <h2 className="text-lg font-semibold">Révisions</h2>
               <p className="text-brand-gray mt-2 text-sm">
-                Chaque enregistrement crée une révision PostgreSQL atomique.
-                Les modifications concurrentes d'une ancienne version sont refusées.
+                Chaque enregistrement crée une révision PostgreSQL atomique. Les
+                modifications concurrentes d'une ancienne version sont refusées.
               </p>
               {editable && (
                 <Button className="mt-4 w-full" type="submit">
@@ -155,7 +173,9 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
               <form action={transitionArticleAction}>
                 <input name="id" type="hidden" value={article.id} />
                 <input name="next" type="hidden" value="in_review" />
-                <Button type="submit" variant="secondary">Soumettre en relecture</Button>
+                <Button type="submit" variant="secondary">
+                  Soumettre en relecture
+                </Button>
               </form>
             )}
             {article.status === "in_review" && canPublish && (
@@ -169,7 +189,9 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
               <form action={transitionArticleAction}>
                 <input name="id" type="hidden" value={article.id} />
                 <input name="next" type="hidden" value="published" />
-                <Button type="submit">Demander la publication non-production</Button>
+                <Button type="submit">
+                  Demander la publication non-production
+                </Button>
               </form>
             )}
           </div>
@@ -178,14 +200,19 @@ export function EditorialForm({ article, canWrite, canPublish }: Props) {
 
       {article && (
         <Card>
-          <h2 className="text-brand-navy text-xl font-semibold">Aperçu interne</h2>
+          <h2 className="text-brand-navy text-xl font-semibold">
+            Aperçu interne
+          </h2>
           <p className="text-brand-gray mt-1 text-xs">
-            Aperçu de la dernière révision enregistrée. Ceci n'est pas le site public.
+            Aperçu de la dernière révision enregistrée. Ceci n'est pas le site
+            public.
           </p>
           <h3 className="mt-6 text-2xl font-semibold">{article.title}</h3>
           <p className="text-brand-gray mt-3 text-lg">{article.excerpt}</p>
           <div className="mt-6 space-y-4 leading-7">
-            {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </div>
         </Card>
       )}

@@ -11,13 +11,22 @@ import {
   type EditorialArticle,
 } from "@/features/editorial/model/article";
 
-type Failure = { ok: false; status: 400 | 401 | 403 | 404 | 409 | 503; code: string };
-const fail = (status: Failure["status"], code: string): Failure => ({ ok: false, status, code });
+type Failure = {
+  ok: false;
+  status: 400 | 401 | 403 | 404 | 409 | 503;
+  code: string;
+};
+const fail = (status: Failure["status"], code: string): Failure => ({
+  ok: false,
+  status,
+  code,
+});
 
 async function context(permission: AdminPermission) {
   const access = await getAdminAccess(permission);
   if (access.status !== "authorized") {
-    if (access.status === "unauthenticated") return fail(401, "UNAUTHENTICATED");
+    if (access.status === "unauthenticated")
+      return fail(401, "UNAUTHENTICATED");
     if (access.status === "forbidden") return fail(403, "FORBIDDEN");
     return fail(503, "AUTH_UNAVAILABLE");
   }
@@ -34,7 +43,10 @@ export async function listEditorialArticles() {
       SELECT id, slug, title, excerpt, body, status, version, updated_at, published_at
       FROM public.articles ORDER BY updated_at DESC LIMIT 100
     `;
-    return { ok: true as const, articles: rows as unknown as EditorialArticle[] };
+    return {
+      ok: true as const,
+      articles: rows as unknown as EditorialArticle[],
+    };
   } catch {
     return fail(503, "ARTICLES_LIST_UNAVAILABLE");
   }
@@ -50,7 +62,10 @@ export async function getEditorialArticle(id: string) {
       FROM public.articles WHERE id = ${id}::uuid LIMIT 1
     `;
     if (!rows.length) return fail(404, "ARTICLE_NOT_FOUND");
-    return { ok: true as const, article: rows[0] as unknown as EditorialArticle };
+    return {
+      ok: true as const,
+      article: rows[0] as unknown as EditorialArticle,
+    };
   } catch {
     return fail(503, "ARTICLE_READ_UNAVAILABLE");
   }
@@ -63,7 +78,12 @@ export async function saveEditorialDraft(
 ) {
   const parsed = articleDraftSchema.safeParse(input);
   if (!parsed.success) return fail(400, "INVALID_ARTICLE");
-  if (id && (!articleIdSchema.safeParse(id).success || !Number.isInteger(expectedVersion) || (expectedVersion ?? 0) < 1)) {
+  if (
+    id &&
+    (!articleIdSchema.safeParse(id).success ||
+      !Number.isInteger(expectedVersion) ||
+      (expectedVersion ?? 0) < 1)
+  ) {
     return fail(400, "INVALID_VERSION_OR_ID");
   }
   const ctx = await context("articles.write");
@@ -96,7 +116,11 @@ export async function saveEditorialDraft(
           ON revision.article_id = added.id
       `;
       if (!rows.length) return fail(403, "ACCOUNT_NOT_ACTIVE");
-      return { ok: true as const, id: String(rows[0].id), version: Number(rows[0].version) };
+      return {
+        ok: true as const,
+        id: String(rows[0].id),
+        version: Number(rows[0].version),
+      };
     }
 
     const rows = await ctx.sql`
@@ -124,7 +148,11 @@ export async function saveEditorialDraft(
         ON revision.article_id = changed.id
     `;
     if (!rows.length) return fail(409, "CONFLICT_OR_FORBIDDEN");
-    return { ok: true as const, id: String(rows[0].id), version: Number(rows[0].version) };
+    return {
+      ok: true as const,
+      id: String(rows[0].id),
+      version: Number(rows[0].version),
+    };
   } catch {
     return fail(409, "SAVE_FAILED_OR_DUPLICATE_SLUG");
   }
@@ -144,10 +172,18 @@ export async function transitionEditorialArticle(
   if (!ctx.ok) return ctx;
 
   // Publishing is off by default even in dev and never enabled in Production.
-  if (next === "published" && process.env.MAPIAP_EDITORIAL_PUBLISH_ENABLED !== "true") {
+  if (
+    next === "published" &&
+    process.env.MAPIAP_EDITORIAL_PUBLISH_ENABLED !== "true"
+  ) {
     return fail(403, "PUBLISHING_DISABLED");
   }
-  const previous = next === "in_review" ? "draft" : next === "approved" ? "in_review" : "approved";
+  const previous =
+    next === "in_review"
+      ? "draft"
+      : next === "approved"
+        ? "in_review"
+        : "approved";
   const isAdmin = hasAdminPermission(ctx.access.roles, "articles.publish");
 
   try {

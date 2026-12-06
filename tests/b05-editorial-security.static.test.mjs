@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const read = (file) =>
+  readFileSync(new URL("../" + file, import.meta.url), "utf8");
 
 test("B05 refuses production and unknown Neon branches", () => {
   const text = read("src/features/editorial/server/editorial-db.ts");
@@ -22,10 +23,14 @@ test("B05 publishes only after explicit non-production opt-in", () => {
 });
 
 test("B05 public source reads published view, not draft table", () => {
-  const text = read("src/features/articles/repository/neon-article-repository.ts");
+  const text = read(
+    "src/features/articles/repository/neon-article-repository.ts",
+  );
   assert.match(text, /FROM public\.published_articles/);
   assert.match(text, /MAPIAP_ARTICLE_PUBLIC_DATABASE_URL/);
-  const migration = read("db/migrations/0009_published_articles_read_model.sql");
+  const migration = read(
+    "db/migrations/0009_published_articles_read_model.sql",
+  );
   assert.match(migration, /status = 'published'/);
   assert.match(migration, /security_barrier = true/);
 });
