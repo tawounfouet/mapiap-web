@@ -63,3 +63,7 @@ jobs:
         run: node --test tests/b02-recovery-safety.static.test.mjs
       - name: Build
         run: pnpm build
+      - name: Install Chromium for B02 browser acceptance
+        run: pnpm exec playwright install --with-deps chromium
+      - name: B02 recovery navigation browser acceptance
+        run: pnpm exec playwright test tests/e2e/b02-password-recovery.spec.ts --project=chromium
