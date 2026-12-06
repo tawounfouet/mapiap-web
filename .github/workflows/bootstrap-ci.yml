@@ -39,12 +39,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Temporary Markdown style diagnostic (B00)
-        run: |
-          pnpm exec prettier docs/implementation/B00_ENVIRONMENT_AND_RELEASE_MATRIX.md docs/implementation/B00_READINESS_AND_DECISIONS.md --write
-          git diff -- docs/implementation/B00_ENVIRONMENT_AND_RELEASE_MATRIX.md docs/implementation/B00_READINESS_AND_DECISIONS.md
-          git restore -- docs/implementation/B00_ENVIRONMENT_AND_RELEASE_MATRIX.md docs/implementation/B00_READINESS_AND_DECISIONS.md
-
       - name: Format check
         run: pnpm format:check
 
