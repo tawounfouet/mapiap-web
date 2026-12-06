@@ -47,6 +47,7 @@ jobs:
             base64 -w 256 "$file"
             echo "B04_READER_FORMAT_END"
           done
+          exit 1 # capture proof early; remove after applying canonical formatting
 
       - name: Format check
         run: pnpm format:check
