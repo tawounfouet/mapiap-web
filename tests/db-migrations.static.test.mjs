@@ -37,3 +37,12 @@ test("aucune migration ne contient d'instruction SQL destructive", () => {
     assert.doesNotMatch(sql, /\b(DROP\s+TABLE|TRUNCATE|DELETE\s+FROM)\b/i);
   }
 });
+
+test("le script compare la branche Neon réelle avant toute migration", () => {
+  const script = readFileSync(
+    resolve(import.meta.dirname, "../scripts/db-migrate.mjs"),
+    "utf8",
+  );
+  assert.match(script, /current_setting\('neon\.branch_id', true\)/);
+  assert.match(script, /connectedBranchId !== branchId/);
+});
