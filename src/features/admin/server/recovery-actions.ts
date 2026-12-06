@@ -1,5 +1,6 @@
 "use server";
 
+import { createAuthClient } from "@neon/auth";
 import { z } from "zod";
 
 import { getManagedAuth } from "@/lib/auth/server";
@@ -56,13 +57,16 @@ export async function sendPasswordResetCode(
   const email = emailSchema.safeParse(formData.get("email"));
   if (!email.success)
     return { error: "Adresse e-mail invalide.", success: false };
-  const otp = getEmailOtpApi();
-  if (!otp) return { error: "Authentification indisponible.", success: false };
+  const auth = getManagedAuth();
+  if (!auth) return { error: "Authentification indisponible.", success: false };
   try {
-    await otp.sendVerificationOtp({
-      email: email.data,
-      type: "forget-password",
-    });
+    const baseUrl = process.env.NEON_AUTH_BASE_URL;
+    if (baseUrl) {
+      // Neon requires the forget-password plugin endpoint for reset OTPs.
+      // sendVerificationOtp supports sign-in and email-verification, not this flow.
+      const client = createAuthClient(baseUrl);
+      await client.forgetPassword.emailOtp({ email: email.data });
+    }
   } catch {
     // Do not disclose whether the account exists or the OTP was dispatched.
   }
