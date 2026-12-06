@@ -87,7 +87,7 @@ VALUES (:'auth_subject', :'display_name', 'active');
 INSERT INTO public.app_user_roles (user_id, role)
 SELECT id, 'admin' FROM public.app_users
 WHERE auth_subject = :'auth_subject';
-SELECT count(*) FROM public.app_user_roles r
+SELECT 'B02_ADMIN_ROLE_CREATED:' || count(*) FROM public.app_user_roles r
 JOIN public.app_users u ON u.id = r.user_id
 WHERE u.auth_subject = :'auth_subject'
 AND u.status = 'active' AND r.role = 'admin';
@@ -102,6 +102,7 @@ const result = spawnSync(
     "--single-transaction",
     "-A",
     "-t",
+    "-q",
     "--set",
     "auth_subject=" + subject,
     "--set",
@@ -121,7 +122,7 @@ const result = spawnSync(
 if (
   result.status !== 0 ||
   result.error ||
-  result.stdout?.trim().split("\n").at(-1)?.trim() !== "1"
+  !result.stdout?.split("\n").some((line) => line.trim() === "B02_ADMIN_ROLE_CREATED:1")
 ) {
   console.error(
     "B02 bootstrap refused or failed; no successful grant confirmed.",
