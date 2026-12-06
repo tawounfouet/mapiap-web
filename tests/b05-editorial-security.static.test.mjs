@@ -28,6 +28,7 @@ test("B05 public source reads published view, not draft table", () => {
   );
   assert.match(text, /FROM public\.published_articles/);
   assert.match(text, /MAPIAP_ARTICLE_PUBLIC_DATABASE_URL/);
+  assert.match(text, /MAPIAP_EDITORIAL_NEON_BRANCH_ID/);
   const migration = read(
     "db/migrations/0009_published_articles_read_model.sql",
   );
