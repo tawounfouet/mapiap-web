@@ -36,24 +36,8 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Generate pinned B03 lockfile for GitHub transfer (temporary)
-        run: |
-          pnpm install --lockfile-only --no-frozen-lockfile
-          echo "MAPIAP_B03_LOCK_BEGIN"
-          base64 -w 256 pnpm-lock.yaml
-          echo "MAPIAP_B03_LOCK_END"
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: B03 format proof (temporary)
-        run: |
-          pnpm exec prettier . --write
-          git diff --name-only | while IFS= read -r file; do
-            echo "B03_FORMAT_FILE_START:$file"
-            base64 -w 256 "$file"
-            echo "B03_FORMAT_FILE_END"
-          done
 
       - name: Format check
         run: pnpm format:check
