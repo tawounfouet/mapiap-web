@@ -6,6 +6,7 @@ import {
   type ContactFormInput,
   type ContactFormState,
 } from "@/features/contact/model/contact";
+import { persistContact } from "@/features/contact/server/neon-contact";
 
 function readString(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -22,6 +23,7 @@ function toCandidate(formData: FormData) {
     message: readString(formData, "message"),
     privacyAccepted: formData.get("privacyAccepted") === "on",
     website: readString(formData, "website"),
+    submissionId: readString(formData, "submissionId") || undefined,
   };
 }
 
@@ -116,6 +118,24 @@ export async function submitContactForm(
     };
   }
 
+  if (process.env.CONTACT_BACKEND_MODE === "neon_outbox") {
+    if (!result.data.submissionId) {
+      return { status: "error", message: "Actualisez la page puis réessayez." };
+    }
+    const outcome = await persistContact(result.data);
+    if (outcome === "saved" || outcome === "duplicate") {
+      return { status: "success", message: "Votre demande a bien été enregistrée par le cabinet." };
+    }
+    if (outcome === "rate_limited") {
+      return { status: "error", message: "Trop de demandes rapprochées. Réessayez plus tard." };
+    }
+    if (outcome === "unavailable") {
+      return { status: "unavailable", message: "Service de réception indisponible. Aucun message n’a été enregistré." };
+    }
+    return { status: "error", message: "Votre demande n’a pas pu être enregistrée. Réessayez ultérieurement." };
+  }
+
+  // Existing HTTPS webhook remains the fallback only when Neon is not enabled.
   const delivery = await deliverContactRequest(result.data);
 
   if (delivery.status === "unavailable") {
