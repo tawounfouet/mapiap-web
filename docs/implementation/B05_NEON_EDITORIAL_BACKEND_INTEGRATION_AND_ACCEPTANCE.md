@@ -40,6 +40,7 @@ Les nouvelles pages `/admin/actualites` utilisent une véritable connexion Postg
 - Les branches autorisées sont **exclusivement** :
   - `development` : `br-tiny-lab-bgnhrra9` ;
   - `staging-preview` : `br-morning-waterfall-bgaag1y2`.
+- Les branches Auth, Editorial et lecture publique doivent correspondre ; les connexions croisées Dev/Preview sont refusées.
 - Chaque requête vérifie `current_setting('neon.branch_id', true)` et `current_user`.
   Un propriétaire de base ou une connexion vers `production` est refusé.
 - Le runtime de rédaction attend le rôle `mapiap_editorial_dev` en Development
