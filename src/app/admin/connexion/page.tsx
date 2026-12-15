@@ -3,13 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SignInForm } from "@/app/admin/connexion/sign-in-form";
+import { adminReturnPath } from "@/features/admin/model/return-path";
 
 export const metadata: Metadata = {
   title: "Connexion à l'administration",
   robots: { index: false, follow: false },
 };
 
-export default function AdminSignInPage() {
+export default async function AdminSignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const next = adminReturnPath((await searchParams).next);
   return (
     <main className="bg-surface-muted flex min-h-screen items-center justify-center px-5 py-12">
       <section
@@ -37,7 +43,12 @@ export default function AdminSignInPage() {
           Accès réservé aux collaborateurs habilités. La connexion seule ne
           donne pas de droits de publication.
         </p>
-        <SignInForm />
+        <SignInForm
+          next={next}
+          magicLinkEnabled={
+            process.env.MAPIAP_ADMIN_MAGIC_LINK_ENABLED === "true"
+          }
+        />
         <p className="text-brand-gray mt-6 text-xs">
           Aucun compte ne peut être créé librement depuis cette page.
         </p>

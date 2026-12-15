@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
+import { adminReturnPath } from "@/features/admin/model/return-path";
 import { getManagedAuth } from "@/lib/auth/server";
 import type { SignInState } from "@/features/admin/model/sign-in-state";
 
@@ -40,7 +41,7 @@ export async function signInAdmin(
 
   // This redirect is not proof of application authorization. The /admin
   // layout queries the MAPIAP roles on every subsequent request.
-  redirect("/admin");
+  redirect(adminReturnPath(formData.get("next")));
 }
 
 export async function signOutAdmin() {
