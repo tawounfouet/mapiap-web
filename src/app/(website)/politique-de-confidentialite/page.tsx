@@ -176,9 +176,11 @@ export default function PolitiqueConfidentialitePage() {
             <p>
               Lorsque les notifications sont activées, Resend envoie un accusé
               de réception à l’adresse indiquée dans le formulaire et une
-              notification au cabinet. Le texte de la demande reste dans
-              l’administration. Seule la notification interne contient un lien
-              vers la demande, accessible après connexion à un compte habilité.
+              notification à l’adresse de réception désignée par le cabinet.
+              Cette notification comprend les champs renseignés, le message et
+              un lien vers la demande, accessible après connexion à un compte
+              habilité. Une copie est donc conservée dans la messagerie du
+              cabinet.
             </p>
           </PrivacyTopic>
 

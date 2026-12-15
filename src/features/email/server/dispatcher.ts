@@ -51,8 +51,9 @@ export async function dispatchContactNotifications(
   const sql = neon(connection);
   const resend = new Resend(key);
   const jobs = await sql`
-    SELECT * FROM public.mapiap_claim_contact_emails(
-      ${branch}, ${worker}, ${batchSize}, ${submissionId ?? null}::uuid, ${allowReceipts}
+    SELECT * FROM public.mapiap_claim_contact_emails_with_details(
+      ${branch}, ${worker}, ${batchSize}, ${submissionId ?? null}::uuid, ${allowReceipts},
+      ${expectedRecipient}, ${expectedSender}
     )
   `;
 
@@ -72,7 +73,7 @@ export async function dispatchContactNotifications(
     let retryDelay = 0;
 
     // Neon binds a receipt to the submitting address. Internal mail stays fixed.
-    // Neither template includes the visitor's message or contact details.
+    // Only the internal template receives the visitor’s details.
     try {
       const requestId = String(job.payload_json?.requestId ?? "");
       const receipt = job.message_type === "contact_ack";
@@ -97,6 +98,7 @@ export async function dispatchContactNotifications(
               requestId,
               String(job.payload_json.submittedAt),
               base,
+              job.contact_details ?? undefined,
             );
         const { data, error } = await resend.emails.send(
           {

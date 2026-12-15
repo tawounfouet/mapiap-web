@@ -18,6 +18,7 @@ test("les migrations sont numérotées et ordonnées", () => {
     "0011_contact_delivery_reconciliation.sql",
     "0012_contact_receipts.sql",
     "0013_contact_reader_role.sql",
+    "0014_contact_notification_details.sql",
   ]);
 });
 

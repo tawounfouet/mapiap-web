@@ -102,6 +102,8 @@ describe("B03 email dispatcher", () => {
       2,
       id,
       true,
+      "cabinet@example.test",
+      "notifications@example.test",
     ]);
     expect(mocks.send).toHaveBeenNthCalledWith(
       2,

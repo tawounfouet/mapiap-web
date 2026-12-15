@@ -40,10 +40,29 @@ export function classifyResendError(
   };
 }
 
+interface NotificationContact {
+  fullName: string;
+  email: string;
+  organization: string | null;
+  phone: string | null;
+  message: string;
+  privacyNoticeVersion: string;
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 export function notificationTemplate(
   reference: string,
   createdAt: string,
   adminBaseUrl: string,
+  contact?: NotificationContact,
 ) {
   const validId = /^[a-f0-9-]{36}$/i.test(reference);
   const base = new URL(adminBaseUrl);
@@ -56,6 +75,37 @@ export function notificationTemplate(
     throw new Error("INVALID_NOTIFICATION_TEMPLATE");
   }
   const link = new URL("/admin/messages/" + reference, base).toString();
+  if (contact) {
+    const details = [
+      ["Référence", reference],
+      ["Date", createdAt],
+      ["Nom complet", contact.fullName],
+      ["Adresse email", contact.email],
+      ["Organisation", contact.organization || "Non renseignée"],
+      ["Téléphone", contact.phone || "Non renseigné"],
+      [
+        "Confirmation de la notice de confidentialité",
+        `Oui (version ${contact.privacyNoticeVersion})`,
+      ],
+    ];
+    const text = [
+      "Nouvelle demande de contact MAPIAP",
+      ...details.map(([label, value]) => `${label} : ${value}`),
+      `\nMessage :\n${contact.message}`,
+      `\nOuvrir la demande dans l’administration : ${link}`,
+    ].join("\n");
+    const htmlDetails = details
+      .map(
+        ([label, value]) =>
+          `<dt><strong>${label}</strong></dt><dd>${escapeHtml(value)}</dd>`,
+      )
+      .join("");
+    const message = escapeHtml(contact.message).replace(/\r\n|\r|\n/g, "<br>");
+    const html = `<div style="font-family:Arial,sans-serif;color:#01324b"><h1>Nouvelle demande de contact MAPIAP</h1><dl>${htmlDetails}</dl><h2>Message</h2><p>${message}</p><p><a href="${escapeHtml(link)}">Ouvrir la demande dans l’administration</a></p></div>`;
+    return { subject: "MAPIAP - Nouvelle demande de contact", html, text };
+  }
+
+  // Older attempts retain their original body and Resend idempotency key.
   const text =
     "Nouvelle demande de contact MAPIAP.\nRéférence : " +
     reference +
