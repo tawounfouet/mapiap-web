@@ -51,6 +51,9 @@ jobs:
       - name: Unit tests
         run: pnpm test:run
 
+      - name: Database schema static tests (B01)
+        run: pnpm test:db-schema
+
       - name: GitHub ruleset CLI contract tests
         run: bash tests/scripts/test_configure_main_ruleset.sh
 
