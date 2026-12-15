@@ -90,7 +90,63 @@ if (!siteUrl) {
   }
 }
 
-if (!process.env.CONTACT_WEBHOOK_URL?.trim()) {
+if (process.env.CONTACT_BACKEND_MODE === "neon_outbox") {
+  const required = [
+    "MAPIAP_CONTACT_DATABASE_URL",
+    "MAPIAP_CONTACT_NEON_BRANCH_ID",
+    "CONTACT_PRIVACY_NOTICE_VERSION",
+    "CONTACT_NOTIFICATION_FROM",
+    "CONTACT_NOTIFICATION_TO",
+    "CONTACT_ADMIN_BASE_URL",
+    "MAPIAP_DISPATCH_DATABASE_URL",
+    "MAPIAP_DISPATCH_NEON_BRANCH_ID",
+    "MAPIAP_WEBHOOK_DATABASE_URL",
+    "MAPIAP_WEBHOOK_NEON_BRANCH_ID",
+    "RESEND_API_KEY",
+    "RESEND_WEBHOOK_SECRET",
+    "NEON_AUTH_BASE_URL",
+    "NEON_AUTH_COOKIE_SECRET",
+    "MAPIAP_AUTHZ_DATABASE_URL",
+    "MAPIAP_AUTHZ_NEON_BRANCH_ID",
+    "MAPIAP_MESSAGES_DATABASE_URL",
+    "MAPIAP_MESSAGES_NEON_BRANCH_ID",
+  ];
+  const missing = required.filter((name) => !process.env[name]?.trim());
+  if (missing.length) {
+    addBlocker(
+      "RC-002",
+      "CONTACT_OUTBOX_CONFIGURATION_MISSING",
+      "Missing Neon/Resend configuration: " + missing.join(", ") + ".",
+    );
+  }
+  if (
+    process.env.CONTACT_NOTIFICATIONS_ENABLED !== "true" ||
+    process.env.CONTACT_RECEIPTS_ENABLED !== "true"
+  ) {
+    addBlocker(
+      "RC-002",
+      "CONTACT_EMAILS_DISABLED",
+      "Both internal notifications and visitor acknowledgements must be enabled for the Contact launch.",
+    );
+  }
+  if (
+    process.env.CONTACT_RECEIPT_TEST_TO?.trim() ||
+    /@resend\.dev$/i.test(process.env.CONTACT_NOTIFICATION_TO?.trim() ?? "")
+  ) {
+    addBlocker(
+      "RC-002",
+      "CONTACT_TEST_ROUTING",
+      "The recipient configuration still contains a Preview-only address or restriction.",
+    );
+  }
+  if ((process.env.CRON_SECRET?.length ?? 0) < 32) {
+    addBlocker(
+      "RC-002",
+      "CONTACT_RECOVERY_NOT_CONFIGURED",
+      "A CRON_SECRET of at least 32 characters is required for the Vercel recovery job.",
+    );
+  }
+} else if (!process.env.CONTACT_WEBHOOK_URL?.trim()) {
   addBlocker(
     "RC-002",
     "CONTACT_TRANSPORT_MISSING",
@@ -225,7 +281,7 @@ const legalFiles = [
   {
     id: "RC-013",
     pathname: "src/app/(website)/politique-de-confidentialite/page.tsx",
-    marker: "à finaliser",
+    marker: 'data-release-blocker="RC-013"',
   },
 ];
 
