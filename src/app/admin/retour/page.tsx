@@ -10,16 +10,12 @@ export default async function AdminAuthReturn({
 }: {
   searchParams: Promise<{
     next?: string | string[];
-    neon_auth_session_verifier?: string | string[];
     error?: string | string[];
   }>;
 }) {
   const query = await searchParams;
   const next = adminReturnPath(query.next);
-  if (
-    query.neon_auth_session_verifier !== undefined ||
-    query.error !== undefined
-  ) {
+  if (query.error !== undefined) {
     return (
       <main className="mx-auto max-w-lg space-y-4 p-8">
         <h1 className="text-xl font-semibold">
