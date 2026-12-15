@@ -7,6 +7,7 @@ import { Resend } from "resend";
 import {
   classifyResendError,
   notificationTemplate,
+  receiptTemplate,
 } from "@/features/email/model/dispatch-policy";
 
 export interface DispatchStats {
@@ -17,13 +18,16 @@ export interface DispatchStats {
   unknown: number;
 }
 
-export async function dispatchContactNotifications(): Promise<DispatchStats | null> {
+export async function dispatchContactNotifications(
+  submissionId?: string,
+): Promise<DispatchStats | null> {
   const branch = process.env.MAPIAP_DISPATCH_NEON_BRANCH_ID;
   const connection = process.env.MAPIAP_DISPATCH_DATABASE_URL;
   const key = process.env.RESEND_API_KEY;
   const expectedRecipient = process.env.CONTACT_NOTIFICATION_TO?.trim();
   const expectedSender = process.env.CONTACT_NOTIFICATION_FROM?.trim();
   const base = process.env.CONTACT_ADMIN_BASE_URL;
+  const allowReceipts = process.env.CONTACT_RECEIPTS_ENABLED === "true";
   if (
     process.env.CONTACT_NOTIFICATIONS_ENABLED !== "true" ||
     !branch ||
@@ -38,13 +42,18 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
 
   const batchSize = Math.min(
     10,
-    Math.max(1, Number(process.env.EMAIL_DISPATCH_BATCH_SIZE) || 5),
+    Math.max(
+      submissionId ? 2 : 1,
+      Number(process.env.EMAIL_DISPATCH_BATCH_SIZE) || 5,
+    ),
   );
   const worker = randomUUID();
   const sql = neon(connection);
   const resend = new Resend(key);
   const jobs = await sql`
-    SELECT * FROM public.mapiap_claim_email_outbox(${branch}, ${worker}, ${batchSize})
+    SELECT * FROM public.mapiap_claim_contact_emails(
+      ${branch}, ${worker}, ${batchSize}, ${submissionId ?? null}::uuid, ${allowReceipts}
+    )
   `;
 
   const stats: DispatchStats = {
@@ -62,23 +71,33 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
     let errorCode: string | null = null;
     let retryDelay = 0;
 
-    // The address and template are server-controlled. Never send message bodies.
+    // Neon binds a receipt to the submitting address. Internal mail stays fixed.
+    // Neither template includes the visitor's message or contact details.
     try {
+      const requestId = String(job.payload_json?.requestId ?? "");
+      const receipt = job.message_type === "contact_ack";
+      const idempotencyPrefix = receipt
+        ? "mapiap/contact-ack/"
+        : "mapiap/contact/";
       if (
-        job.recipient !== expectedRecipient ||
+        (receipt
+          ? !allowReceipts
+          : job.message_type !== "contact_notification" ||
+            job.recipient !== expectedRecipient) ||
         job.sender_identity !== expectedSender ||
-        job.idempotency_key !==
-          "mapiap/contact/" + job.payload_json?.requestId ||
+        job.idempotency_key !== idempotencyPrefix + requestId ||
         job.attempt_count > 5
       ) {
         outcome = "failed";
         errorCode = "OUTBOX_CONFIG_MISMATCH";
       } else {
-        const rendered = notificationTemplate(
-          String(job.payload_json.requestId),
-          String(job.payload_json.submittedAt),
-          base,
-        );
+        const rendered = receipt
+          ? receiptTemplate(requestId)
+          : notificationTemplate(
+              requestId,
+              String(job.payload_json.submittedAt),
+              base,
+            );
         const { data, error } = await resend.emails.send(
           {
             from: job.sender_identity,

@@ -60,9 +60,15 @@ export default async function AdminMessageDetails({
           <dd className="mt-1">{request.status}</dd>
         </div>
         <div>
-          <dt className="text-brand-gray">Notification Resend</dt>
+          <dt className="text-brand-gray">Notification interne</dt>
           <dd className="mt-1">
             {request.notification_status || "En attente"}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-brand-gray">Accusé de réception au demandeur</dt>
+          <dd className="mt-1">
+            {request.receipt_status || "Aucun accusé de réception"}
           </dd>
         </div>
       </dl>

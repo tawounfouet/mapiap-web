@@ -50,6 +50,17 @@ describe("B03 atomic Contact persistence", () => {
     expect(await persistContact(input)).toBe("duplicate");
   });
 
+  it("enqueues a receipt only for the allowed address when Preview is restricted", async () => {
+    vi.stubEnv("CONTACT_RECEIPTS_ENABLED", "true");
+    vi.stubEnv("CONTACT_RECEIPT_TEST_TO", "MARIE@example.test");
+    expect(await persistContact(input)).toBe("saved");
+    expect(
+      await persistContact({ ...input, email: "someone@example.test" }),
+    ).toBe("saved");
+    expect(mocks.sql.mock.calls[0]?.at(-1)).toBe(true);
+    expect(mocks.sql.mock.calls[1]?.at(-1)).toBe(false);
+  });
+
   it("refuses incomplete configuration before any database connection", async () => {
     vi.stubEnv("CONTACT_NOTIFICATION_TO", "");
     expect(await persistContact(input)).toBe("unavailable");

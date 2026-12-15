@@ -18,6 +18,11 @@ export async function persistContact(
   const sender = process.env.CONTACT_NOTIFICATION_FROM?.trim() ?? "";
   const privacyVersion =
     process.env.CONTACT_PRIVACY_NOTICE_VERSION?.trim() ?? "";
+  const receiptTestTo =
+    process.env.CONTACT_RECEIPT_TEST_TO?.trim().toLowerCase();
+  const enqueueReceipt =
+    process.env.CONTACT_RECEIPTS_ENABLED === "true" &&
+    (!receiptTestTo || input.email.trim().toLowerCase() === receiptTestTo);
 
   // A missing receiver, sender or privacy notice must not create misleading
   // pending jobs. Real Resend delivery is gated separately at dispatch.
@@ -36,10 +41,10 @@ export async function persistContact(
   try {
     const sql = neon(url);
     const rows = await sql`
-      SELECT * FROM public.mapiap_submit_contact(
+      SELECT * FROM public.mapiap_submit_contact_with_receipt(
         ${branch}, ${input.submissionId}::uuid, ${input.fullName}, ${input.email},
         ${input.organization ?? ""}, ${input.phone ?? ""}, ${input.message},
-        ${privacyVersion}, ${sender}, ${recipient}
+        ${privacyVersion}, ${sender}, ${recipient}, ${enqueueReceipt}
       )
     `;
     if (!rows[0]?.request_id || !rows[0]?.outbox_id) return "error";

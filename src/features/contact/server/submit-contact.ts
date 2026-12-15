@@ -136,7 +136,7 @@ export async function submitContactForm(
             try {
               const { dispatchContactNotifications } =
                 await import("@/features/email/server/dispatcher");
-              await dispatchContactNotifications();
+              await dispatchContactNotifications(result.data.submissionId);
             } catch {
               // The durable outbox remains the source of truth.
             }

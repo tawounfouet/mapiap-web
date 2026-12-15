@@ -1,5 +1,19 @@
 export type DispatchDecision = "retry_pending" | "failed" | "unknown";
 
+export function receiptTemplate(reference: string) {
+  if (!/^[a-f0-9-]{36}$/i.test(reference)) {
+    throw new Error("INVALID_RECEIPT_TEMPLATE");
+  }
+  const subject = "MAPIAP - Confirmation de réception de votre demande";
+  const confirmation =
+    "Nous avons bien reçu votre demande. Le cabinet en prendra connaissance.";
+  return {
+    subject,
+    text: `Bonjour,\n\n${confirmation}\n\nRéférence : ${reference}\n\nMAPIAP Audit & Conseils`,
+    html: `<p>Bonjour,</p><p>${confirmation}</p><p>Référence : ${reference}</p><p>MAPIAP Audit &amp; Conseils</p>`,
+  };
+}
+
 export function classifyResendError(
   error: { name?: string; statusCode?: number | null } | null,
   attempt: number,

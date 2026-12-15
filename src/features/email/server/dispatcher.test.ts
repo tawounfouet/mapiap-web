@@ -19,6 +19,7 @@ const id = "a7e4f29b-9299-467e-9ccd-a5a2c448ea86";
 const job = {
   id: "c0203e29-04eb-445b-ac10-72950a8408aa",
   recipient: "cabinet@example.test",
+  message_type: "contact_notification",
   sender_identity: "notifications@example.test",
   idempotency_key: "mapiap/contact/" + id,
   payload_json: { requestId: id, submittedAt: "2026-12-06T09:00:00Z" },
@@ -41,7 +42,8 @@ describe("B03 email dispatcher", () => {
     vi.stubEnv("CONTACT_ADMIN_BASE_URL", "https://mapiap-conseils.com");
     mocks.neon.mockReturnValue(mocks.sql);
     mocks.sql.mockImplementation(async (strings: TemplateStringsArray) => {
-      if (strings.join("").includes("mapiap_claim_email_outbox")) return [job];
+      if (strings.join("").includes("mapiap_claim_contact_emails"))
+        return [job];
       return [{ done: true }];
     });
     mocks.send.mockResolvedValue({
@@ -75,6 +77,40 @@ describe("B03 email dispatcher", () => {
     vi.stubEnv("CONTACT_NOTIFICATIONS_ENABLED", "false");
     expect(await dispatchContactNotifications()).toBeNull();
     expect(mocks.neon).not.toHaveBeenCalled();
+  });
+
+  it("sends a separate minimal receipt for a scoped submission in a single dispatch", async () => {
+    vi.stubEnv("CONTACT_RECEIPTS_ENABLED", "true");
+    vi.stubEnv("EMAIL_DISPATCH_BATCH_SIZE", "1");
+    mocks.sql.mockResolvedValueOnce([
+      job,
+      {
+        ...job,
+        id: "c0203e29-04eb-445b-ac10-72950a8408ab",
+        message_type: "contact_ack",
+        recipient: "visitor@example.test",
+        idempotency_key: "mapiap/contact-ack/" + id,
+      },
+    ]);
+
+    expect(await dispatchContactNotifications(id)).toMatchObject({
+      accepted: 2,
+    });
+    expect(mocks.sql.mock.calls[0]?.slice(1)).toEqual([
+      "br-test",
+      expect.any(String),
+      2,
+      id,
+      true,
+    ]);
+    expect(mocks.send).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        to: ["visitor@example.test"],
+        text: expect.not.stringContaining("/admin/"),
+      }),
+      { idempotencyKey: "mapiap/contact-ack/" + id },
+    );
   });
 
   it("does not blindly retry after an ambiguous provider timeout", async () => {
