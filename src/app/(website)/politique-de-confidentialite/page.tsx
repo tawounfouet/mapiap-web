@@ -99,10 +99,10 @@ export default function PolitiqueConfidentialitePage() {
             Document préparatoire - validation du cabinet en attente
           </p>
           <p className="text-brand-gray mt-2">
-            Cette version décrit le fonctionnement technique connu du site. Le
-            canal de réception en production, les durées de conservation, les
-            sous-traitants, les éventuels transferts et la base juridique
-            définitive doivent encore être confirmés avant publication.
+            Cette version décrit le parcours de contact préparé pour la
+            production. Les durées de conservation, les conditions des
+            prestataires, les éventuels transferts et la base juridique
+            définitive restent à renseigner dans la version publiée.
           </p>
         </div>
 
@@ -188,18 +188,17 @@ export default function PolitiqueConfidentialitePage() {
             title="4. Destinataires et fonctionnement de l’envoi"
           >
             <p>
-              Lorsqu’un service de réception est configuré, le formulaire
-              transmet au serveur de réception les champs validés (nom, email,
-              organisation et téléphone si renseignés, message, date d’envoi).
-              Le formulaire ne crée pas directement de fichier client ni de base
-              de données de contacts dans le code examiné.
+              Lorsque le formulaire est activé, la demande validée est
+              enregistrée dans la base Neon du cabinet, avec sa référence et sa
+              date de dépôt. Les personnes habilitées peuvent consulter le
+              message dans l’espace d’administration.
             </p>
             <p>
-              Le service destinataire, les personnes habilitées à consulter les
-              demandes et les éventuels prestataires techniques devront être
-              confirmés. Tant que le transport du formulaire n’est pas
-              configuré, l’interface indique que la demande n’a pas été
-              transmise.
+              Lorsque les notifications sont activées, Resend envoie un accusé
+              de réception à l’adresse indiquée dans le formulaire et une
+              notification au cabinet. Le texte de la demande reste dans
+              l’administration. Seule la notification interne contient un lien
+              vers la demande, accessible après connexion à un compte habilité.
             </p>
           </PrivacyTopic>
 
@@ -258,11 +257,11 @@ export default function PolitiqueConfidentialitePage() {
             title="7. Hébergement, sécurité et transferts"
           >
             <p>
-              Le site utilise actuellement des déploiements de prévisualisation
-              sur Vercel. L’identité de l’hébergeur contractuel en production,
-              les sous-traitants, l’emplacement de stockage des données et les
-              transferts éventuels hors de l’Espace économique européen doivent
-              être vérifiés avant publication.
+              Le site est hébergé sur Vercel. Neon est utilisé pour stocker les
+              demandes et Resend pour les emails de suivi. Les conditions
+              contractuelles, les lieux de traitement et les éventuels
+              transferts hors de l’Espace économique européen restent à
+              renseigner dans la version définitive de cette politique.
             </p>
             <p>
               L’application valide les données saisies côté serveur et prévoit
