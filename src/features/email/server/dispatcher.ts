@@ -21,8 +21,8 @@ export async function dispatchContactNotifications(): Promise<DispatchStats | nu
   const branch = process.env.MAPIAP_DISPATCH_NEON_BRANCH_ID;
   const connection = process.env.MAPIAP_DISPATCH_DATABASE_URL;
   const key = process.env.RESEND_API_KEY;
-  const expectedRecipient = process.env.CONTACT_NOTIFICATION_TO;
-  const expectedSender = process.env.CONTACT_NOTIFICATION_FROM;
+  const expectedRecipient = process.env.CONTACT_NOTIFICATION_TO?.trim();
+  const expectedSender = process.env.CONTACT_NOTIFICATION_FROM?.trim();
   const base = process.env.CONTACT_ADMIN_BASE_URL;
   if (
     process.env.CONTACT_NOTIFICATIONS_ENABLED !== "true" ||

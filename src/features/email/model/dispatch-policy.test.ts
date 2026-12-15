@@ -21,6 +21,14 @@ describe("B03 Resend policy", () => {
 
   it("does not blindly retry when provider acceptance is ambiguous", () => {
     expect(classifyResendError(null, 1).status).toBe("unknown");
+    expect(
+      classifyResendError({ name: "application_error", statusCode: null }, 1)
+        .status,
+    ).toBe("unknown");
+    expect(
+      classifyResendError({ name: "internal_server_error", statusCode: 503 }, 1)
+        .status,
+    ).toBe("unknown");
   });
 
   it("never inserts visitor message text into notification email", () => {

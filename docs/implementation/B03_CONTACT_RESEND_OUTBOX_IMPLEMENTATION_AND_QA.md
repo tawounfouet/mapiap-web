@@ -73,3 +73,16 @@ Laisser `CONTACT_NOTIFICATIONS_ENABLED=false` coupe l'envoi sans supprimer les d
 ## Ajustement de sécurité 0005
 
 La fonction de claim d'outbox traite exclusivement `contact_notification` pour l'agrégat `contact_request`. Elle ignore les futures tâches d'invitation ou éditoriales et ne modifie pas leurs leases expirés.
+
+## Reprise des notifications ambiguës
+
+La migration `0011` recalcule le statut d'une notification à partir des événements Resend connus. Un événement `email.failed` renseigne l'échec. Une livraison confirmée est conservée face à un échec tardif. Un rebond ou une suppression est prioritaire. L'acceptation API et le webhook sont sérialisés par identifiant fournisseur.
+
+Une erreur sans statut HTTP ou une réponse 5xx laisse l'envoi en `unknown`. La notification reste associée à la demande. Les réponses 429 et les conflits explicites de concurrence sur la même clé restent éligibles à une reprise bornée. Le dispatcher ne reprend pas une ligne `unknown`.
+
+1. Un opérateur habilité relève la référence interne, l'heure, l'expéditeur, la destination et le motif technique dans l'environnement concerné. Le message du visiteur reste dans l'administration.
+2. Il rapproche la demande des traces Resend et des événements reçus. Une référence introuvable à elle seule ne prouve pas l'absence d'envoi. Consigner le résultat, l'identifiant fournisseur s'il est retrouvé, l'environnement et l'heure du contrôle sans copier de contenu client dans les tickets.
+3. Si l'envoi est confirmé, traiter la demande sans renvoi et faire rapprocher l'état par le responsable technique. Si le résultat demeure inconnu, transmettre la référence en interne par un canal autorisé et conserver `unknown` pour contrôle. Toute réémission exige une preuve d'absence d'envoi ou une décision explicite et tracée du responsable. Le seul statut `unknown` ne justifie jamais la remise en file.
+4. La recette vérifie séparément le traitement du premier envoi, la reprise programmée après rejet temporaire et la procédure opérateur sur un cas ambigu.
+
+Le test `tests/sql/b03-contact-delivery-reconciliation.sql` s'exécute avec PostgreSQL sur une base de test isolée après migration. Ses données synthétiques sont annulées en fin de transaction.

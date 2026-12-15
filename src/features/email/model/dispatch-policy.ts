@@ -7,9 +7,13 @@ export function classifyResendError(
   if (!error)
     return { status: "unknown", code: "AMBIGUOUS_RESPONSE", seconds: 0 };
   const code = error.name || "RESEND_REJECTED";
+  // Resend's SDK returns null after a transport or response parsing failure.
+  // A 5xx can also arrive after the provider has received the message.
+  if (error.statusCode == null || error.statusCode >= 500) {
+    return { status: "unknown", code: code.slice(0, 80), seconds: 0 };
+  }
   const retryable =
     error.statusCode === 429 ||
-    (error.statusCode ?? 0) >= 500 ||
     code === "concurrent_idempotent_requests" ||
     code === "rate_limit_exceeded";
   if (!retryable || attempt >= 5) {
