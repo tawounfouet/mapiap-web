@@ -26,15 +26,15 @@ export function CabinetFounderSection({ content }: CabinetFounderSectionProps) {
                 ? undefined
                 : "Portrait professionnel en attente de validation"
             }
-            className="from-brand-navy to-brand-teal relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br lg:col-span-4 lg:aspect-square"
+            className="from-brand-navy to-brand-teal relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br max-lg:mx-auto max-lg:w-full max-lg:max-w-[420px] lg:col-span-4"
             role={content.person.portraitSrc ? undefined : "img"}
           >
             {content.person.portraitSrc ? (
               <Image
                 alt={`Portrait professionnel de ${content.person.firstName} ${content.person.lastName}`}
-                className="object-cover object-top"
+                className="object-cover object-[50%_35%] lg:object-top"
                 fill
-                sizes="(min-width: 1024px) 33vw, 100vw"
+                sizes="(min-width: 1024px) 33vw, (min-width: 460px) 420px, calc(100vw - 40px)"
                 src={content.person.portraitSrc}
               />
             ) : (
