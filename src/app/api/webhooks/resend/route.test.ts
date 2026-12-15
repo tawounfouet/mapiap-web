@@ -76,6 +76,23 @@ describe("Resend signed webhook", () => {
     expect(mocks.sql).toHaveBeenCalledTimes(1);
   });
 
+  it("acknowledges an unrelated signed event without requiring an email ID", async () => {
+    mocks.verify.mockReturnValue({
+      type: "contact.created",
+      data: { id: "contact-1" },
+    });
+    const response = await POST(
+      request({
+        "svix-id": "event-2",
+        "svix-timestamp": "1796547600",
+        "svix-signature": "v1,valid_mock",
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ignored: true });
+    expect(mocks.sql).not.toHaveBeenCalled();
+  });
+
   it("never acknowledges a verified event if SQL fails", async () => {
     mocks.sql.mockRejectedValue(new Error("DB down"));
     const response = await POST(

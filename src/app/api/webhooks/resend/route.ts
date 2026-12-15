@@ -12,6 +12,17 @@ const eventSchema = z.object({
   data: z.object({ email_id: z.string().min(1).max(120) }).passthrough(),
 });
 
+const eventTypeSchema = z.object({ type: eventSchema.shape.type });
+const monitoredEvents = new Set([
+  "email.sent",
+  "email.delivered",
+  "email.delivery_delayed",
+  "email.failed",
+  "email.bounced",
+  "email.complained",
+  "email.suppressed",
+]);
+
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store" };
   const secret = process.env.RESEND_WEBHOOK_SECRET;
@@ -64,12 +75,16 @@ export async function POST(request: Request) {
     );
   }
 
+  const envelope = eventTypeSchema.safeParse(verified);
+  if (!envelope.success) {
+    return Response.json({ error: "INVALID_EVENT" }, { status: 400, headers });
+  }
+  if (!monitoredEvents.has(envelope.data.type)) {
+    return Response.json({ ignored: true }, { headers });
+  }
   const event = eventSchema.safeParse(verified);
   if (!event.success) {
     return Response.json({ error: "INVALID_EVENT" }, { status: 400, headers });
-  }
-  if (!event.data.type.startsWith("email.")) {
-    return Response.json({ ignored: true }, { headers });
   }
 
   const digest = createHash("sha256").update(raw).digest("hex");
