@@ -49,6 +49,14 @@ export default async function AdminSignInPage({
             process.env.MAPIAP_ADMIN_MAGIC_LINK_ENABLED === "true"
           }
         />
+        {process.env.MAPIAP_USER_ACCOUNTS_ENABLED === "true" && (
+          <Link
+            className="text-brand-teal-dark mt-4 inline-block text-sm underline"
+            href="/compte/mot-de-passe"
+          >
+            Mot de passe oublié ou à définir
+          </Link>
+        )}
         <p className="text-brand-gray mt-6 text-xs">
           Aucun compte ne peut être créé librement depuis cette page.
         </p>
