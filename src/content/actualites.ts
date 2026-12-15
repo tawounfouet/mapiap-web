@@ -36,8 +36,7 @@ export const actualitesIndexContent = {
   contactCta: {
     eyebrow: "Contact",
     title: "Échanger avec MAPIAP",
-    description:
-      "À valider - formulation finale du message reliant les publications à la prise de contact.",
+    description: "Pour échanger avec le cabinet, adressez-nous votre demande.",
     action: {
       label: "Nous contacter",
       href: "/contact",

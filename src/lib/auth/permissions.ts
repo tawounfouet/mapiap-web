@@ -1,4 +1,9 @@
-export const ADMIN_ROLES = ["admin", "editor", "reader"] as const;
+export const ADMIN_ROLES = [
+  "admin",
+  "editor",
+  "reader",
+  "contact_reader",
+] as const;
 
 export type AdminRole = (typeof ADMIN_ROLES)[number];
 
@@ -33,6 +38,7 @@ const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
     "media.write",
   ],
   reader: ["dashboard.read", "articles.read", "pages.read", "media.read"],
+  contact_reader: ["dashboard.read", "contacts.read"],
 };
 
 export function isAdminRole(value: unknown): value is AdminRole {

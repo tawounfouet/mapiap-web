@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { articles, actualitesIndexContent } from "../src/content/actualites.ts";
 
 const strict = process.argv.includes("--strict");
 const jsonOutput = process.argv.includes("--json");
@@ -221,7 +222,6 @@ const contentFiles = [
   { id: "RC-003", pathname: "src/content/home.ts" },
   { id: "RC-004", pathname: "src/content/cabinet.ts" },
   { id: "RC-005", pathname: "src/content/expertises.ts" },
-  { id: "RC-006", pathname: "src/content/actualites.ts" },
   { id: "RC-007", pathname: "src/content/contact.ts" },
 ];
 
@@ -243,7 +243,17 @@ if (await contains("src/content/expertises.ts", "-a-valider")) {
   );
 }
 
-if (await contains("src/content/actualites.ts", "-a-valider")) {
+if (
+  JSON.stringify({ articles, actualitesIndexContent }).includes("À valider")
+) {
+  addBlocker(
+    "RC-006",
+    "PROVISIONAL_CONTENT",
+    "The public editorial index or published content still contains an approval marker.",
+  );
+}
+
+if (articles.some(({ slug }) => slug.endsWith("-a-valider"))) {
   addBlocker(
     "RC-009",
     "PROVISIONAL_ARTICLE_SLUGS",
@@ -259,12 +269,15 @@ if (await contains("src/design-system/tokens.css", "RC-010")) {
   );
 }
 
-if (
-  await contains(
-    "src/components/domain/person-profile.tsx",
-    "Portrait professionnel à intégrer",
-  )
-) {
+const profile = await readRepositoryFile("src/content/yves-tchamo.ts");
+const portrait = profile.match(/portraitSrc:\s*"(\/media\/[^"]+)"/)?.[1];
+const portraitExists = portrait
+  ? await readFile(resolve(root, "public", portrait.slice(1))).then(
+      () => true,
+      () => false,
+    )
+  : false;
+if (!portraitExists) {
   addBlocker(
     "RC-011",
     "PORTRAIT_PENDING",

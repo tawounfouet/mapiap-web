@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("legal notices retain registered company data and disclose missing items", async ({
+test("legal notices retain registered company data and identify the publisher and host", async ({
   page,
 }) => {
   await page.goto("/mentions-legales");
@@ -25,14 +25,15 @@ test("legal notices retain registered company data and disclose missing items", 
   await expect(
     page.getByText("SARL à associé unique", { exact: true }),
   ).toBeVisible();
-  await expect(page.locator('[data-release-blocker="RC-012"]')).toBeVisible();
+  await expect(page.locator('[data-release-blocker="RC-012"]')).toHaveCount(0);
+  await expect(page.getByText("Vercel Inc.", { exact: false })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,
   );
 });
 
-test("privacy draft provides complete disclosure sections with release gate", async ({
+test("privacy information includes the approved retention and the contact workflow", async ({
   page,
 }) => {
   await page.goto("/politique-de-confidentialite");
@@ -58,9 +59,9 @@ test("privacy draft provides complete disclosure sections with release gate", as
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
 
-  await expect(page.locator('[data-release-blocker="RC-013"]')).toBeVisible();
+  await expect(page.locator('[data-release-blocker="RC-013"]')).toHaveCount(0);
   await expect(
-    page.getByText("La durée de conservation des messages", { exact: false }),
+    page.getByText("cinq ans au maximum", { exact: false }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Commission nationale/ }),

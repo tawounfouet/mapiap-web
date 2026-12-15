@@ -21,12 +21,21 @@ describe("RBAC MAPIAP", () => {
     );
   });
 
-  it("réserve la publication et les contacts aux administrateurs", () => {
+  it("réserve la publication et la gestion des contacts aux administrateurs", () => {
     expect(hasAdminPermission(["admin"], "articles.publish")).toBe(true);
     expect(hasAdminPermission(["editor"], "articles.publish")).toBe(false);
     expect(hasAdminPermission(["reader"], "contacts.read")).toBe(false);
     expect(hasAdminPermission(["editor"], "contacts.read")).toBe(false);
     expect(hasAdminPermission(["admin"], "contacts.manage")).toBe(true);
+  });
+
+  it("autorise la consultation des demandes sans donner de droits de gestion", () => {
+    const roles = evaluateMembership("active", ["contact_reader"]);
+    expect(hasAdminPermission(roles, "dashboard.read")).toBe(true);
+    expect(hasAdminPermission(roles, "contacts.read")).toBe(true);
+    expect(hasAdminPermission(roles, "contacts.manage")).toBe(false);
+    expect(hasAdminPermission(roles, "users.manage")).toBe(false);
+    expect(hasAdminPermission(roles, "articles.read")).toBe(false);
   });
 
   it("autorise l'édition non publiée aux éditeurs", () => {
