@@ -9,8 +9,8 @@
       "owner": "WEBTECH",
       "title": "Official production domain",
       "state": "blocked_runtime_configuration",
-      "expectedValue": "https://mapiap-conseils.com",
-      "resolution": "Configure NEXT_PUBLIC_SITE_URL=https://mapiap-conseils.com in production and complete DNS/hosting activation."
+      "expectedValue": "https://www.mapiap-conseils.com",
+      "resolution": "Configure NEXT_PUBLIC_SITE_URL=https://www.mapiap-conseils.com in production, using the existing WebTech domain and apex redirect."
     },
     {
       "id": "RC-002",
@@ -18,7 +18,7 @@
       "owner": "SHARED",
       "title": "Contact delivery transport",
       "state": "blocked_external_input",
-      "resolution": "Choose the production delivery destination/provider and configure CONTACT_WEBHOOK_URL."
+      "resolution": "Confirm the internal mailbox and qualify Neon production, Resend dispatch and signed webhooks, the protected administration link and both Contact emails."
     },
     {
       "id": "RC-003",

@@ -91,21 +91,6 @@ export default function PolitiqueConfidentialitePage() {
           </ul>
         </nav>
 
-        <div
-          className="border-border mt-7 rounded-xl border bg-white p-5 text-sm leading-6"
-          data-release-blocker="RC-013"
-        >
-          <p className="text-brand-navy font-semibold">
-            Document préparatoire - validation du cabinet en attente
-          </p>
-          <p className="text-brand-gray mt-2">
-            Cette version décrit le fonctionnement technique connu du site. Le
-            canal de réception en production, les durées de conservation, les
-            sous-traitants, les éventuels transferts et la base juridique
-            définitive doivent encore être confirmés avant publication.
-          </p>
-        </div>
-
         <div className="border-border mt-7 space-y-9 rounded-2xl border bg-white p-5 sm:p-8 lg:p-10">
           <PrivacyTopic
             id="privacy-controller"
@@ -119,9 +104,8 @@ export default function PolitiqueConfidentialitePage() {
               {legal.registeredOffice}.
             </p>
             <p>
-              La désignation d’un interlocuteur électronique dédié à la
-              confidentialité est en attente de confirmation. Les informations
-              sur l’éditeur figurent dans les{" "}
+              Les coordonnées pour exercer vos droits figurent à la section 8.
+              Les informations sur l’éditeur figurent dans les{" "}
               <Link href="/mentions-legales">mentions légales</Link>.
             </p>
           </PrivacyTopic>
@@ -167,14 +151,10 @@ export default function PolitiqueConfidentialitePage() {
               à une newsletter ou de prospection publicitaire.
             </p>
             <p>
-              <strong className="text-brand-navy">
-                Base juridique à confirmer :
-              </strong>{" "}
-              les mesures précontractuelles prises à votre demande peuvent être
-              pertinentes lorsqu’un échange vise une prestation. L’intérêt
-              légitime de répondre à une sollicitation professionnelle peut
-              s’appliquer dans d’autres cas. Le fondement retenu, par finalité,
-              doit être validé avant publication officielle.
+              Le traitement s’appuie sur les mesures précontractuelles prises à
+              votre demande lorsque votre message concerne une prestation, ou
+              sur l’intérêt légitime du cabinet à traiter les autres
+              sollicitations professionnelles qui lui sont adressées.
             </p>
             <p>
               La case obligatoire du formulaire confirme l’utilisation des
@@ -188,18 +168,19 @@ export default function PolitiqueConfidentialitePage() {
             title="4. Destinataires et fonctionnement de l’envoi"
           >
             <p>
-              Lorsqu’un service de réception est configuré, le formulaire
-              transmet au serveur de réception les champs validés (nom, email,
-              organisation et téléphone si renseignés, message, date d’envoi).
-              Le formulaire ne crée pas directement de fichier client ni de base
-              de données de contacts dans le code examiné.
+              Lorsque le formulaire est activé, la demande validée est
+              enregistrée dans la base Neon du cabinet, avec sa référence et sa
+              date de dépôt. Les personnes habilitées peuvent consulter le
+              message dans l’espace d’administration.
             </p>
             <p>
-              Le service destinataire, les personnes habilitées à consulter les
-              demandes et les éventuels prestataires techniques devront être
-              confirmés. Tant que le transport du formulaire n’est pas
-              configuré, l’interface indique que la demande n’a pas été
-              transmise.
+              Lorsque les notifications sont activées, Resend envoie un accusé
+              de réception à l’adresse indiquée dans le formulaire et une
+              notification à l’adresse de réception désignée par le cabinet.
+              Cette notification comprend les champs renseignés, le message et
+              un lien vers la demande, accessible après connexion à un compte
+              habilité. Une copie est donc conservée dans la messagerie du
+              cabinet.
             </p>
           </PrivacyTopic>
 
@@ -209,10 +190,8 @@ export default function PolitiqueConfidentialitePage() {
           >
             <p>
               La durée de conservation des messages et des informations reçues
-              n’a pas encore été arrêtée par MAPIAP. Elle devra être déterminée
-              en fonction de la finalité du contact, du suivi commercial
-              éventuel et des obligations applicables. Aucune durée fixe n’est
-              présentée ici comme acquise.
+              par ce formulaire est de cinq ans au maximum à compter de la
+              réception de la demande.
             </p>
           </PrivacyTopic>
 
@@ -245,11 +224,8 @@ export default function PolitiqueConfidentialitePage() {
               seul, un registre central de preuve du consentement.
             </p>
             <p>
-              Les outils de mesure d’audience, leur destinataire et leurs
-              éventuelles durées de conservation restent à confirmer pour le
-              fonctionnement final. Les traceurs non nécessaires, s’ils sont
-              ajoutés, devront respecter les règles applicables de consentement
-              préalable.
+              La mesure d’audience facultative est désactivée pour cette mise en
+              service.
             </p>
           </PrivacyTopic>
 
@@ -258,11 +234,12 @@ export default function PolitiqueConfidentialitePage() {
             title="7. Hébergement, sécurité et transferts"
           >
             <p>
-              Le site utilise actuellement des déploiements de prévisualisation
-              sur Vercel. L’identité de l’hébergeur contractuel en production,
-              les sous-traitants, l’emplacement de stockage des données et les
-              transferts éventuels hors de l’Espace économique européen doivent
-              être vérifiés avant publication.
+              Le site est hébergé sur Vercel. Les demandes sont stockées dans la
+              base Neon configurée dans l’Union européenne et les emails de
+              suivi sont acheminés par Resend. Certains prestataires techniques
+              peuvent traiter des données en dehors de l’Espace économique
+              européen. Vous pouvez demander au cabinet des informations sur les
+              garanties applicables à ces transferts.
             </p>
             <p>
               L’application valide les données saisies côté serveur et prévoit
@@ -281,13 +258,13 @@ export default function PolitiqueConfidentialitePage() {
               par les textes.
             </p>
             <p>
-              En attendant la validation d’un contact électronique dédié,
-              adressez votre demande par courrier à{" "}
+              Pour exercer vos droits, utilisez le{" "}
+              <Link href="/contact">formulaire de contact</Link> en précisant
+              l’objet de votre demande, ou écrivez à{" "}
               <strong className="text-brand-navy">
                 {siteConfig.name}, {legal.registeredOffice}
               </strong>
-              . La possibilité d’exercer ces droits par voie électronique sera
-              précisée dans la version définitive.
+              .
             </p>
             <p>
               Vous disposez également du droit d’introduire une réclamation
@@ -344,16 +321,14 @@ export default function PolitiqueConfidentialitePage() {
             title="9. Évolutions de cette politique"
           >
             <p>
-              Cette politique sera adaptée après validation des prestataires,
-              des durées et des responsabilités de traitement, puis mise à jour
-              en cas de changement matériel du fonctionnement du site.
+              Cette politique est mise à jour lorsque le fonctionnement du site
+              ou le traitement des données évolue.
             </p>
           </PrivacyTopic>
         </div>
 
         <p className="text-brand-gray mt-6 text-xs leading-6">
-          Version de travail du 30 novembre 2026. Contrôle de publication RC-013
-          non clôturé.
+          Dernière mise à jour le 15 décembre 2026.
         </p>
       </Container>
     </Section>

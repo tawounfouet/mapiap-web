@@ -1,3 +1,4 @@
+vi.mock("server-only", () => ({}));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { initialContactFormState } from "@/features/contact/model/contact";
@@ -29,6 +30,7 @@ function validFormData(overrides: Record<string, string> = {}) {
 describe("submitContactForm", () => {
   beforeEach(() => {
     vi.stubEnv("CONTACT_WEBHOOK_URL", "");
+    vi.stubEnv("CONTACT_BACKEND_MODE", "legacy_webhook");
   });
 
   afterEach(() => {

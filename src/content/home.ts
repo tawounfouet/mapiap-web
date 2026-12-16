@@ -3,14 +3,6 @@ import { expertiseVisuals } from "@/content/expertise-visuals";
 import { expertises, getExpertiseHref } from "@/content/expertises";
 import type { HomeContent } from "@/types/content";
 
-/**
- * Visual-alignment content for the homepage.
- *
- * The homepage now reflects the approved working visual direction. Client
- * approval is still required for final public copy, founder information and
- * brand master values. Keep the “À valider” markers until RC-003 is actually
- * closed from confirmed client input.
- */
 export const homeContent = {
   hero: {
     eyebrow: "Audit & Conseils",

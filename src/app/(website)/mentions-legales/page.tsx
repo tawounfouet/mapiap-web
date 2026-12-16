@@ -72,21 +72,6 @@ export default function MentionsLegalesPage() {
           nécessaires à la transparence envers ses visiteurs.
         </p>
 
-        <div
-          className="border-border mt-7 rounded-xl border bg-white p-5 text-sm leading-6"
-          data-release-blocker="RC-012"
-        >
-          <p className="text-brand-navy font-semibold">
-            Version de travail - validation juridique en attente
-          </p>
-          <p className="text-brand-gray mt-2">
-            Les renseignements d’entreprise ci-dessous proviennent du
-            référentiel RCS/RNE utilisé pour MAPIAP (25 octobre 2026). Certaines
-            mentions obligatoires doivent encore être confirmées avant
-            publication officielle.
-          </p>
-        </div>
-
         <div className="border-border mt-7 space-y-9 rounded-2xl border bg-white p-5 sm:p-8 lg:p-10">
           <LegalTopic id="legal-editor" title="1. Éditeur du site">
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[minmax(9rem,12rem)_minmax(0,1fr)]">
@@ -111,39 +96,24 @@ export default function MentionsLegalesPage() {
               <strong className="text-brand-navy">
                 Directeur de la publication :
               </strong>{" "}
-              identité et désignation à confirmer par le cabinet. La qualité de
-              gérant ne vaut pas, à elle seule, validation éditoriale de cette
-              mention.
+              {legal.manager}, gérant du cabinet.
             </p>
           </LegalTopic>
 
           <LegalTopic id="legal-contact" title="3. Contact de l’éditeur">
             <p>
-              Les coordonnées professionnelles publiques (adresse électronique
-              et téléphone de contact) restent à confirmer par MAPIAP. Elles ne
-              sont pas remplacées par les coordonnées personnelles de son
-              dirigeant.
-            </p>
-            <p>
-              Pour une demande générale, consultez la{" "}
-              <Link href="/contact">page Contact</Link>. Le fonctionnement
-              effectif de l’envoi sera confirmé avant l’ouverture officielle.
+              Le cabinet peut être contacté au siège social indiqué ci-dessus ou
+              depuis la <Link href="/contact">page Contact</Link>.
             </p>
           </LegalTopic>
 
           <LegalTopic id="legal-hosting" title="4. Hébergement">
             <p>
-              Les prévisualisations du site MAPIAP sont actuellement déployées
-              via Vercel. Cela ne constitue pas encore la validation de
-              l’hébergement du site public définitif.
-            </p>
-            <p>
               <strong className="text-brand-navy">
                 Hébergeur de production :
               </strong>{" "}
-              dénomination sociale, adresse et numéro de téléphone à confirmer
-              après le choix définitif de l’hébergement et de son entité
-              contractuelle.
+              Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723,
+              États-Unis. Téléphone publié par l’hébergeur : +1 559 288 7060.
             </p>
           </LegalTopic>
 
@@ -152,33 +122,17 @@ export default function MentionsLegalesPage() {
             title="5. Activité réglementée et informations professionnelles"
           >
             <p>
-              L’activité déclarée de la société est l’exercice de la profession
-              d’expert-comptable. Les mentions propres à l’exercice d’une
-              profession réglementée doivent être vérifiées sur justificatifs
-              avant la publication définitive.
+              Le cabinet exerce la profession d’expert-comptable en France.
+              MAPIAP Audit &amp; Conseils et Yves Kenmegne Tchamo figurent dans
+              l’
+              <a
+                className="underline"
+                href="https://annuaire.experts-comptables.org/expert-comptable/41057-mapiap-audit-conseils-paris-75007"
+              >
+                annuaire de l’Ordre des experts-comptables
+              </a>
+              .
             </p>
-            <ul className="list-disc space-y-2 pl-5">
-              <li>
-                Confirmation des titres professionnels effectivement détenus et
-                utilisés.
-              </li>
-              <li>
-                Inscription et références au tableau de l’Ordre compétent.
-              </li>
-              <li>
-                État dans lequel le titre a été octroyé et règles
-                professionnelles applicables.
-              </li>
-              <li>
-                Mentions propres au commissariat aux comptes, uniquement si
-                cette activité est confirmée et exercée dans le périmètre
-                concerné.
-              </li>
-              <li>
-                Informations relatives aux assurances professionnelles, si elles
-                doivent être publiées.
-              </li>
-            </ul>
           </LegalTopic>
 
           <LegalTopic id="legal-ip" title="6. Propriété intellectuelle">
@@ -187,11 +141,6 @@ export default function MentionsLegalesPage() {
               photographies présentés sur ce site peuvent être protégés par des
               droits de propriété intellectuelle. Leur réutilisation demeure
               soumise aux droits des titulaires concernés.
-            </p>
-            <p>
-              Les autorisations de publication du portrait professionnel et les
-              crédits des photographies et illustrations tierces sont en cours
-              de vérification avant la mise en ligne officielle.
             </p>
           </LegalTopic>
 
@@ -217,8 +166,7 @@ export default function MentionsLegalesPage() {
         </div>
 
         <p className="text-brand-gray mt-6 text-xs leading-6">
-          Texte préparatoire du 30 novembre 2026. La validation des informations
-          manquantes relève du contrôle RC-012 avant publication.
+          Dernière mise à jour le 15 décembre 2026.
         </p>
       </Container>
     </Section>
